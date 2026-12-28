@@ -1,12 +1,12 @@
 
 ```
 date: 2026-12-27T09:00:00+07:00
-title: Adapters
-group: Next.js API Reference
+title: "Adapters"
+group: "Next.js API Reference"
 sorts: 56
-terms: programing
+terms: "programing"
 owner: Shafiyyah Az Zahra
-description: about Next.js Adapters as a system for integrating Next.js applications with various deployment platforms.
+description: "about Next.js Adapters as a system for integrating Next.js applications with various deployment platforms."
 ```
 
 ## General
