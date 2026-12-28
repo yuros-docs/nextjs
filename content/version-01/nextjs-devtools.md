@@ -1,5 +1,5 @@
 ---
-date: 2026-12-28T10:45:00+07:00
+date: 2026-12-28T10:47:00+07:00
 title: DevTools
 group: Next.js
 sorts: 39
@@ -371,4 +371,92 @@ Dokumentasi Next.js DevTools tidak membahas aspek keamanan dan privasi secara kh
 
 * Diagnostics digunakan untuk menampilkan Issues dan Insights yang ditemukan selama aplikasi berjalan.
 
-* Route Information membantu memeriksa status Static dan Dyn
+* Route Information membantu memeriksa status Static dan Dynamic ketika Cache Components tidak digunakan.
+
+* Navigation Inspector digunakan untuk memeriksa kondisi loading dan navigasi.
+
+* Panel diagnostik menyediakan informasi pesan kesalahan, sumber kode, dan Call Stack.
+
+* Fix Cards memberikan arahan perbaikan melalui pendekatan streaming menggunakan `Suspense` atau caching menggunakan `"use cache"`.
+
+* Preferences memungkinkan pengembang mengatur tema, posisi, ukuran, visibilitas indikator, dan shortcut keyboard.
+
+* Restart Dev Server dapat dilakukan langsung melalui browser tanpa menghapus cache bundler.
+
+* Reset Bundler Cache digunakan untuk menghapus cache sistem file bundler dan memulai ulang development server.
+
+## Specifications
+
+* Framework: Next.js.
+
+* Versi dokumentasi: Next.js 16.5.3.
+
+* Lingkungan penggunaan: Development environment.
+
+* Perintah utama: `next dev`.
+
+* Router: App Router dan Pages Router.
+
+* Bundler: Mendukung bundler seperti Turbopack.
+
+* Bahasa pemrograman: JavaScript dan TypeScript.
+
+* Library terkait: React.
+
+* Komponen terkait: `Suspense`.
+
+* Alat otomatisasi browser: Playwright.
+
+* Konfigurasi: `next.config` dan `devIndicators`.
+
+* Cache: Mendukung pengaturan cache bundler yang persisten pada bundler yang menyediakan kemampuan tersebut.
+
+* Shortcut: Dapat dikonfigurasi melalui Preferences pada browser.
+
+## Compatibility
+
+### App Router
+
+* Navigation Inspector tersedia pada App Router.
+
+* Request Insights tersedia pada App Router.
+
+* Route Info tersedia pada App Router.
+
+* Navigation Inspector membutuhkan fitur Cache Components.
+
+### Pages Router
+
+* Halaman yang menggunakan `getServerSideProps` akan memiliki status Dynamic.
+
+* Halaman yang menggunakan `getInitialProps` juga akan memiliki status Dynamic.
+
+* Pemeriksaan status route dapat dilakukan melalui informasi Route ketika Cache Components tidak digunakan.
+
+### React
+
+* `Suspense` digunakan untuk mengatur batas pemuatan komponen.
+
+* `"use cache"` digunakan untuk melakukan caching terhadap komponen atau data.
+
+* React dapat melakukan rendering ulang pada bagian komponen yang mengalami hydration mismatch.
+
+### Bundler
+
+* DevTools dapat menampilkan informasi bundler yang digunakan, seperti Turbopack.
+
+* Restart Dev Server mempertahankan cache bundler.
+
+* Reset Bundler Cache tersedia pada bundler yang mendukung penyimpanan cache secara persisten.
+
+### Playwright
+
+* Dapat digunakan untuk mengotomatisasi interaksi dengan indikator Next.js DevTools.
+
+* Dokumentasi menyediakan contoh penggunaan `getByRole`, `isVisible()`, dan `click()` untuk menyembunyikan indikator.
+
+* Indikator yang menghalangi tampilan sebaiknya dipindahkan atau disembunyikan daripada menonaktifkan Instant Navigation validation menggunakan `instant = false`.
+
+## Reference
+
+Vercel. (2026, December 2). How to use Next.js DevTools. Next.js Documentation. [https://nextjs.org/docs/app/guides/devtools](https://nextjs.org/docs/app/guides/devtools?utm_source=chatgpt.com)
