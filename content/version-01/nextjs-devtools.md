@@ -4,7 +4,7 @@ title: DevTools
 group: Next.js
 sorts: 39
 terms: programming
-owner: Rafli Fajri Susanto - 1251170116
+owner: Rafli Fajri Susanto
 description: Dokumentasi mengenai penggunaan Next.js DevTools yang membahas pembukaan DevTools, penjelajahan menu, pemeriksaan Issues dan Insights, pengaturan indikator, serta konfigurasi Preferences untuk mendukung proses debugging dan pengembangan aplikasi Next.js.
 ---
 
