@@ -3,18 +3,18 @@ date: 2026-12-24T09:00:00+07:00
 title: Deploying
 group: Next.js
 sorts: 6
-terms: "programing"
+terms: framework
 owner: Nabila Aulia
 description: Deploying merupakan proses menerapkan aplikasi Next.js ke lingkungan produksi melalui server Node.js, Docker, ekspor statis, atau adaptor yang menyesuaikan kebutuhan platform.
 ---
 
 ## General
 
-### Server Node.js
+**Server Node.js**
 
 Aplikasi Next.js dapat diterapkan pada penyedia layanan yang mendukung Node.js. Metode ini memerlukan skrip `build` dan `start` di dalam `package.json`. Setelah aplikasi dibangun menggunakan `npm run build`, server produksi dapat dijalankan dengan `npm run start`. Penerapan melalui server Node.js mendukung seluruh fitur Next.js.
 
-### Docker
+**Docker**
 
 Aplikasi Next.js dapat diterapkan menggunakan kontainer Docker pada berbagai penyedia layanan yang mendukung Docker. Penerapan juga dapat menggunakan pengelola kontainer seperti Kubernetes atau layanan cloud. Metode ini mendukung seluruh fitur Next.js.
 
@@ -22,19 +22,19 @@ Docker cocok digunakan untuk lingkungan produksi. Sementara itu, pengguna Mac da
 
 Next.js menyediakan konfigurasi `output: "standalone"` untuk menghasilkan keluaran mandiri yang berisi file runtime dan dependensi yang diperlukan.
 
-### Ekspor Statis
+**Ekspor Statis**
 
 Next.js dapat menghasilkan situs statis atau Single Page Application (SPA). Hasil ekspor dapat dihosting pada server web yang mampu menyajikan file HTML, CSS, dan JavaScript, seperti AWS S3, Nginx, dan Apache.
 
 Metode ini memiliki keterbatasan karena tidak mendukung fitur Next.js yang membutuhkan server saat aplikasi dijalankan.
 
-### Adaptor
+**Adaptor**
 
 Adaptor memungkinkan aplikasi Next.js dijalankan pada berbagai platform dengan menyesuaikan kemampuan infrastruktur yang tersedia. Melalui Deployment Adapter API, platform dapat menyesuaikan proses pembangunan dan penerapan aplikasi.
 
 Adaptor terverifikasi merupakan proyek open source yang telah menjalani pengujian kompatibilitas Next.js dan dikelola melalui organisasi Next.js di GitHub. Selain itu, terdapat platform lain yang menyediakan integrasi Next.js secara mandiri, tetapi belum melalui proses verifikasi dari tim Next.js.
 
-## Attributes
+## Attribute
 
 | Komponen/Properti      | Fungsi |
 | ---------------------- | ------ |
@@ -110,7 +110,7 @@ Proxy dapat digunakan untuk melakukan pemeriksaan awal (optimistic checks), sepe
 
 Next.js menyediakan empat metode penerapan aplikasi, yaitu server Node.js, Docker, ekspor statis, dan adaptor. Server Node.js dan Docker mendukung seluruh fitur Next.js, sedangkan ekspor statis hanya mendukung fitur yang tidak membutuhkan server. Adaptor memungkinkan platform menyesuaikan proses pembangunan dan penerapan aplikasi berdasarkan kemampuan infrastrukturnya.
 
-## Specifications
+## Spesifications
 
 | Aspek | Spesifikasi |
 | ----- | ----------- |
@@ -129,7 +129,7 @@ Next.js menyediakan empat metode penerapan aplikasi, yaitu server Node.js, Docke
 | Adaptor | Menggunakan Deployment Adapter API |
 | Adaptor terverifikasi | Menjalani pengujian kompatibilitas Next.js |
 
-## Compatibility
+## Compability
 
 | Metode Penerapan | Dukungan Fitur |
 | ---------------- | -------------- |
@@ -142,4 +142,4 @@ Adaptor terverifikasi telah menjalani pengujian kompatibilitas Next.js. Sementar
 
 ## Reference
 
-Vercel. (2026, August 6). *Deploying*. Next.js. https://nextjs.org/docs/app/getting-started/deploying
+Vercel. (2026). *Deploying*. Next.js. https://nextjs.org/docs/app/getting-started/deploying
