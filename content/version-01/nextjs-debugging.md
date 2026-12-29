@@ -4,7 +4,7 @@ title: Debugging
 group: Next.js
 sorts: 37
 terms: programming
-owner: Rafli Fajri Susanto - 1251170116
+owner: Rafli Fajri Susanto
 description: Dokumentasi mengenai debugging pada Next.js yang membahas konfigurasi debugger, penggunaan VS Code dan JetBrains WebStorm, debugging kode sisi klien dan server melalui Browser DevTools, React Developer Tools, serta pemeriksaan kesalahan server.
 ---
 
