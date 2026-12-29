@@ -3,7 +3,7 @@ date: 2026-12-29T09:00:00+07:00
 title: "Rendering-Philosopy"
 group: "nextjs"
 sorts: 9
-terms: "programing"
+terms: "framework"
 owner: Ahlaa Umniyyati
 description: "Penjelasan mengenai filosofi rendering Next.js yang memperlakukan konten statis dan dinamis sebagai spektrum."
 ---
@@ -32,8 +32,127 @@ Perbandingan pendekatan rendering:
 
 ## Example
 
-Contoh codingan tidak tercantum di materi, sehingga tidak ada penerapan codingan yang dapat dibuat.
+### Code Snippet 1 – Menerapkan Static Rendering
 
+Contoh ini digunakan untuk membuat halaman informasi perpustakaan yang memiliki konten tetap. Halaman seperti ini dapat dipersiapkan terlebih dahulu sebelum pengguna mengaksesnya.
+
+```tsx
+
+export default function AboutPage() {
+  return (
+    <main>
+      <h1>Tentang Perpustakaan</h1>
+      <p>Perpustakaan menyediakan berbagai koleksi buku.</p>
+    </main>
+  );
+}
+```
+Penjelasan: Halaman tersebut tidak membutuhkan informasi khusus dari permintaan pengguna. Oleh karena itu, Next.js dapat melakukan prerendering terhadap halaman dan menggunakan hasilnya kembali.
+
+### Code Snippet 2 – Menerapkan Dynamic Rendering
+
+Contoh ini digunakan untuk menampilkan profil pengguna berdasarkan informasi cookie. Data yang ditampilkan dapat berbeda sesuai dengan permintaan pengguna.
+
+```tsx
+
+import { cookies } from 'next/headers';
+
+export default async function ProfilePage() {
+  const cookieStore = await cookies();
+  const username = cookieStore.get('username')?.value;
+
+  return (
+    <main>
+      <h1>Profil Pengguna</h1>
+      <p>Nama: {username ?? 'Belum login'}</p>
+    </main>
+  );
+}
+```
+Penjelasan: Fungsi cookies() membaca informasi cookie dari permintaan pengguna. Karena halaman menggunakan data yang bergantung pada permintaan, Next.js menggunakan Dynamic Rendering.
+
+### Code Snippet 3 – Mengatur Route-level Boundaries
+
+Contoh ini digunakan untuk mengatur satu halaman agar selalu menggunakan Dynamic Rendering. Pengaturan tersebut diterapkan pada tingkat route.
+
+```tsx
+
+export const dynamic = 'force-dynamic';
+
+export default function DashboardPage() {
+  return (
+    <main>
+      <h1>Dashboard</h1>
+      <p>Halaman dashboard menggunakan rendering dinamis.</p>
+    </main>
+  );
+}
+```
+Penjelasan: Pengaturan force-dynamic membuat route dirender pada setiap permintaan. Dengan demikian, keputusan rendering berlaku untuk seluruh halaman dashboard.
+
+### Code Snippet 4 – Menggunakan Component-level Boundaries
+
+Contoh ini menggambarkan halaman yang menggabungkan konten statis dan dinamis dalam satu halaman. Bagian informasi pengguna dipisahkan menggunakan Suspense.
+
+```tsx
+
+import { Suspense } from 'react';
+import { cookies } from 'next/headers';
+
+async function UserGreeting() {
+  const cookieStore = await cookies();
+  const username = cookieStore.get('username')?.value;
+
+  return <p>Halo, {username ?? 'Pengunjung'}!</p>;
+}
+
+export default function HomePage() {
+  return (
+    <main>
+      <h1>Selamat Datang di Website</h1>
+
+      <Suspense fallback={<p>Memuat pengguna...</p>}>
+        <UserGreeting />
+      </Suspense>
+    </main>
+  );
+}
+```
+Penjelasan: Judul halaman tidak membutuhkan data khusus dari pengguna, sedangkan komponen UserGreeting membaca cookie. Suspense digunakan untuk memberikan batas antara bagian yang dapat ditampilkan lebih awal dan bagian yang membutuhkan proses dinamis.
+
+### Code Snippet 5 – Menerapkan Granular Caching
+
+Contoh ini digunakan untuk menyimpan hasil pengambilan data produk menggunakan direktif use cache. Dengan begitu, hasil fungsi dapat digunakan kembali melalui cache.
+
+```tsx
+
+async function getProducts() {
+  'use cache';
+
+  const response = await fetch(
+    'https://fakestoreapi.com/products'
+  );
+
+  return response.json();
+}
+
+export default async function ProductsPage() {
+  const products = await getProducts();
+
+  return (
+    <main>
+      <h1>Daftar Produk</h1>
+
+      {products.map((product: { id: number; title: string }) => (
+        <p key={product.id}>{product.title}</p>
+      ))}
+    </main>
+  );
+}
+```
+Penjelasan: Direktif use cache digunakan untuk menyimpan hasil fungsi getProducts(). Data produk yang sudah diambil dapat digunakan kembali melalui cache sehingga pengambilan data tidak harus selalu dilakukan ulang.
+
+Catatan: Contoh ini membutuhkan Next.js dengan Cache Components yang diaktifkan melalui konfigurasi cacheComponents: true.
 ## Security and Privacy
 
 Penjelasan mengenai keamanan dan privasi tidak tercantum di materi.
