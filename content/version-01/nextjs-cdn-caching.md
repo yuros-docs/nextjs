@@ -3,7 +3,7 @@ date: 2026-12-28T09:00:00+07:00
 title: "CDN Caching"
 group: "Next.js"
 sorts: 7
-terms: "programing"
+terms: "programming"
 owner: Syaqira Putri Hardianti
 description: "Cara kerja cache CDN dengan Next.js: apa yang sudah berjalan, tantangan variasi cache, dan arah ke pathname-based cache keying."
 ---
@@ -23,7 +23,7 @@ Cara kerja cache CDN dengan Next.js: apa yang sudah berjalan, tantangan variasi 
 
 > Halaman sumber tidak memuat blok kode. Contoh di bawah adalah ilustrasi penyusun berdasarkan nilai dan aturan di dokumentasi.
 
-### code snipet 1
+### code snippet 1
 
 **Header halaman statis**
 
@@ -31,7 +31,7 @@ Cara kerja cache CDN dengan Next.js: apa yang sudah berjalan, tantangan variasi 
 Cache-Control: s-maxage=31536000
 ```
 
-### code snipet 2
+### code snippet 2
 
 **Header halaman ISR**
 
@@ -39,7 +39,7 @@ Cache-Control: s-maxage=31536000
 Cache-Control: s-maxage={revalidate}, stale-while-revalidate={expire - revalidate}
 ```
 
-### code snipet 3
+### code snippet 3
 
 **Header halaman dinamis**
 
@@ -47,7 +47,7 @@ Cache-Control: s-maxage={revalidate}, stale-while-revalidate={expire - revalidat
 Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
 ```
 
-### code snipet 4
+### code snippet 4
 
 **Header aset `/_next/static/`**
 
@@ -55,7 +55,7 @@ Cache-Control: private, no-cache, no-store, max-age=0, must-revalidate
 Cache-Control: public, max-age=31536000, immutable
 ```
 
-### code snipet 5
+### code snippet 5
 
 **Revalidasi lalu purge CDN**
 
@@ -82,13 +82,13 @@ export async function publishPost(slug: string) {
 - `next-router-state-tree`, `next-router-segment-prefetch`, `next-url` boleh dihilangkan dalam kasus tertentu dengan konsekuensi (payload lebih besar, atau interception route tidak berjalan).
 - Request RSC dengan `_rsc` yang salah dibalas redirect 307.
 
-## Spesifications
+## Specifications
 
 - Header yang membuat respons bervariasi: `rsc`, `next-router-state-tree`, `next-router-prefetch`, `next-router-segment-prefetch`, `next-url`.
 - Arah pengembangan (masih dirancang): `/my/page.rsc` dan `/my/page.segments/....segment.rsc`.
 - `assetPrefix` untuk menyajikan aset dari domain CDN.
 
-## Compability
+## Compatibility
 
 | Kemampuan CDN | Hasil |
 | --- | --- |
