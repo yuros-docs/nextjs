@@ -1,9 +1,9 @@
 ---
-date: 2026-12-29 01:09:00 +0700
+date : "2026-12-29T01:09:00+07:00"
 title: "Optimasi Lingkungan Development Lokal di Next.js"
 group: "nextjs"
 sorts: 9
-terms: "programming"
+terms: "framework"
 owner: "Artanti Widiastuti"
 description: "Cara mempercepat kompilasi saat development lokal dan menemukan penyebab lambatnya"
 ---
@@ -111,4 +111,4 @@ npx next internal trace .next-profiles/trace-turbopack.bin
 
 ## Reference
 
-- Vercel. (2026, September 2). *How to optimize your local development environment*. Next.js. https://nextjs.org/docs/app/guides/local-development
+- Vercel. (2026). *How to optimize your local development environment*.Retrieved December 28,2026,from https://nextjs.org/docs/app/guides/local-development
