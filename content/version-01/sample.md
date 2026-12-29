@@ -3,7 +3,7 @@ date : 2026-12-24T09:00:00+07:00
 title: Font Optimization
 group: Next.Js
 sorts: 2
-terms: programing
+terms: framework
 owner: Nabila Aulia
 description: Dokumentasi mengenai penggunaan fitur `next/font` untuk mengoptimalkan font, baik dari Google Font maupun file font lokal, agar performa halaman web lebih baik dan privasi pengguna tetap terjaga
 ---
@@ -212,7 +212,8 @@ Font dapat diterapkan melalui properti `className`, baik pada komponen tertentu 
 
 
 ## Compability
--
+Informasi mengenai kompatibilitas tidak dicantumkan pada materi maupun sumber referensi yang digunakan.
+
 ## Reference
 
-Vercel. (2025, May 2). Getting started. Next.js. https://nextjs.org/docs/app/getting-started
+Vercel. (2025). *Getting started*. Next.js. https://nextjs.org/docs/app/getting-started
