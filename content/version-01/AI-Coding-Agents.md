@@ -3,7 +3,7 @@ date: 2026-12-24T09:00:00+07:00
 title: AI Coding Agents
 group: Next.js
 sorts: 9
-terms: "programing"
+terms: framework
 owner: Nabila Aulia
 description: Dokumentasi sesuai versi, instruksi agen, pembaruan, visibilitas runtime, panduan kesalahan, Skills, dan inspeksi komponen React
 ---
@@ -18,7 +18,7 @@ Dalam proses pengembangan, agen dapat melihat pesan kesalahan dan peringatan bro
 
 Untuk pekerjaan yang membutuhkan beberapa tahapan, Next.js menyediakan Skills seperti next-dev-loop, next-performance, dan Skills untuk migrasi serta optimasi Cache Components dan Partial Prefetching. Selain itu, agent-browser dapat digunakan untuk memeriksa pohon komponen React, batas Suspense, dan komponen yang dirender setelah interaksi pengguna.
 
-## Attributes
+## Attribute
 
 | Komponen/Properti | Fungsi |
 |---|---|
@@ -126,7 +126,7 @@ Untuk pekerjaan yang membutuhkan beberapa tahapan, tersedia Skills seperti next-
 
 Selain itu, agent-browser memungkinkan agen memeriksa susunan komponen React, batas Suspense, serta perubahan render setelah interaksi. Dengan dukungan tersebut, agen dapat melakukan perubahan sekaligus memeriksa hasilnya melalui kondisi aplikasi yang sedang berjalan.
 
-## Specifications
+## Spesifications
 
 | Aspek | Spesifikasi |
 |---|---|
@@ -153,7 +153,7 @@ Selain itu, agent-browser memungkinkan agen memeriksa susunan komponen React, ba
 | Inspeksi React | Mendukung pemeriksaan pohon komponen, props, hook, state, batas Suspense, dan hasil render. |
 | Riwayat versi | Pada versi 16.4.0, Skill `next-bundle-optimizer` ditambahkan. |
 
-## Compatibility
+## Compability
 
 Dukungan dokumentasi dan instruksi agen berbeda berdasarkan versi Next.js yang digunakan.
 
@@ -169,7 +169,8 @@ Beberapa fitur lainnya juga memiliki persyaratan tersendiri:
 - Umpan balik otomatis memerlukan Telemetri Next.js yang aktif dan tidak berjalan di lingkungan CI.
 - Pemeriksaan melalui `agent-browser` menggunakan browser dengan inspeksi React yang telah diaktifkan.
 - Pemeriksaan UI yang sudah diprafetch menggunakan Navigation Inspector atau pengujian `instant()` dengan Playwright ketika Cache Components diaktifkan.
+-Didukung agen seperti Claude Code, Codex, Cursor, dan GitHub Copilot.
 
 ## Reference
 
-Vercel. (2026, December 15). *How Next.js supports AI coding agents*. Next.js. https://nextjs.org/docs/app/guides/ai-agents
+Vercel. (2026). *How Next.js supports AI coding agents*. Next.js. https://nextjs.org/docs/app/guides/ai-agents
