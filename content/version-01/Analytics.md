@@ -155,7 +155,12 @@ useReportWebVitals((libraryMetric) => {
   })
 })
 ```
+## Security and Privacy
 
+- **Pelacakan Kesalahan:** Instrumentasi klien dapat digunakan untuk memantau kesalahan aplikasi. Data kesalahan yang dikirim ke layanan pemantauan perlu diperhatikan agar tidak memuat informasi sensitif.
+- **Pengiriman Data Analitik:** Hasil pengukuran Web Vitals dapat dikirim ke endpoint eksternal menggunakan `navigator.sendBeacon()` atau `fetch()`. Pastikan endpoint yang digunakan merupakan tujuan pengiriman data yang tepercaya.
+- **Integrasi Layanan Eksternal:** Penggunaan layanan seperti Google Analytics perlu memperhatikan data metrik yang dikirim, termasuk `metric.id` dan informasi hasil pengukuran lainnya.
+- 
 ## Technical Summary
 
 Penambahan analitik pada aplikasi Next.js dapat dilakukan menggunakan hook `useReportWebVitals` untuk mengukur dan melaporkan metrik kinerja berdasarkan pengalaman pengguna. Pengembang dapat membuat komponen pemantauan sebagai Client Component, kemudian memasangnya pada root layout agar pengukuran berjalan pada aplikasi.
