@@ -1,9 +1,9 @@
 ---
-date: 2026-12-28 21:21:00 +0700
+date : "2026-12-28T21:21:00+07:00"
 title: "Instrumentation di Next.js"
 group: nextjs
 sorts: 3
-terms: "programming"
+terms: "framework"
 owner: "Artanti Widiastuti"
 description: "Cara memasang pemantauan dan pencatatan log di Next.js dengan file instrumentation"
 ---
@@ -61,7 +61,7 @@ export function startTracing() {
 
 ### code snippet 4: Log error tanpa data sensitif
 
-Di sini header dan query string sengaja dilewati biar tidak ikut tercatat ke log. Simpan di `lib/log-error.ts`.
+Disini header dan query string sengaja dilewati biar tidak ikut tercatat ke log. Simpan di `lib/log-error.ts`.
 
 ```ts
 export function logError(err: unknown, path: string, routeType: string) {
@@ -77,7 +77,7 @@ export function logError(err: unknown, path: string, routeType: string) {
 
 ### code snippet 5: Kirim error ke webhook
 
-Dikasih batas waktu 3 detik,  kalau pengiriman gagal pun tidak bakal memicu error baru. Letakkan di `lib/send-error.ts`.
+Dikasih batas waktu 3 detik,  kalau pengiriman gagal tidak memicu error baru. Letakkan di `lib/send-error.ts`.
 
 ```ts
 export async function sendError(entry: object) {
@@ -132,5 +132,5 @@ export async function sendError(entry: object) {
 
 ## Reference
 
-- Vercel. (2026, August 6). *How to set up instrumentation*. Next.js. https://nextjs.org/docs/app/guides/instrumentation
-- Vercel. (2026, December 15). *instrumentation.js*. Next.js. https://nextjs.org/docs/app/api-reference/file-conventions/instrumentation
+- Vercel. (2026). *How to set up instrumentation*. Retrieved December 29,2026,from https://nextjs.org/docs/app/guides/instrumentation
+- Vercel. (2026). *instrumentation.js*. Retrieved December 28,2026,from https://nextjs.org/docs/app/api-reference/file-conventions/instrumentation
