@@ -3,7 +3,7 @@ date: 2026-12-29T09:00:00+07:00
 title: "Public Pages"
 group: "nextjs"
 sorts: 7
-terms: "programing"
+terms: "framework"
 owner: Ahlaa Umniyyati
 description: "Penjelasan mengenai cara membangun halaman publik pada Next.js dengan konten statis, caching, dan streaming."
 ---
@@ -206,4 +206,4 @@ Bagian ini merupakan catatan tambahan di luar materi.
 
 ## Reference
 
-Vercel. (n.d.). *Building public pages*. Next.js Documentation. [https://nextjs.org/docs/app/guides/public-static-pages](https://nextjs.org/docs/app/guides/public-static-pages)
+Vercel. (2026 30 Maret). *Building public pages*. Next.js Documentation. [https://nextjs.org/docs/app/guides/public-static-pages](https://nextjs.org/docs/app/guides/public-static-pages)
