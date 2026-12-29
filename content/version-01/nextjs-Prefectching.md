@@ -3,7 +3,7 @@ date: 2026-12-28T09:00:00+07:00
 title: "Prefetching"
 group: "nextjs"
 sorts: 2
-terms: "programing"
+terms: "framework"
 owner: Ahlaa Umniyyati
 description: "Penjelasan mengenai cara kerja, pengaturan, dan penerapan prefetching pada Next.js untuk mempercepat navigasi antar-rute."
 ---
