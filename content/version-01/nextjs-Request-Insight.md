@@ -1,6 +1,6 @@
 ---
 date: 2026-12-29T09:00:00+07:00
-title: "RequestInsight"
+title: "Request Insight"
 group: "nextjs"
 sorts: 10
 terms: "framework"
