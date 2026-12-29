@@ -3,7 +3,7 @@ date: 2026-12-29T09:00:00+07:00
 title: "RequestInsight"
 group: "nextjs"
 sorts: 10
-terms: "programing"
+terms: "framework"
 owner: Ahlaa Umniyyati
 description: "Penjelasan mengenai cara mendiagnosis permintaan yang lambat pada masa pengembangan Next.js dengan Request Insights."
 ---
@@ -86,7 +86,7 @@ Materi Request Insights tidak menjelaskan secara khusus mengenai aspek keamanan 
 
 Sebagai contoh, materi menunjukkan bahwa proses `generateMetadata` membutuhkan waktu 3,53 detik untuk mengambil data dari `/metadata`, sedangkan keseluruhan permintaan berlangsung selama 3,65 detik. Artinya, proses pengambilan data tersebut menjadi bagian utama yang perlu diperiksa karena menghabiskan sebagian besar waktu pemrosesan.
 
-## Specifications
+## Specification
 
 | Komponen    | Spesifikasi                                  |
 |-------------|----------------------------------------------|
@@ -106,4 +106,4 @@ Sebagai contoh, materi menunjukkan bahwa proses `generateMetadata` membutuhkan w
 
 ## Reference
 
-Vercel. (n.d.). *Request Insights*. Next.js Documentation. https://nextjs.org/docs/app/guides/request-insights
+Vercel. (2026, 30 Maret). *Request Insights*. Next.js Documentation. https://nextjs.org/docs/app/guides/request-insights
