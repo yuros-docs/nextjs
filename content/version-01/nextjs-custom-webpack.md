@@ -4,7 +4,7 @@ title: Custom Webpack
 group: Next.js
 sorts: 35
 terms: programming
-owner: Rafli Fajri Susanto - 1251170116
+owner: Rafli Fajri Susanto
 description: Dokumentasi mengenai penggunaan versi Webpack kustom pada Next.js yang membahas instalasi, konfigurasi, penggunaan opsi --custom-webpack, serta pengaturan pnpm dengan restricted hoisting.
 ---
 
