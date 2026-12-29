@@ -34,4 +34,4 @@ Informasi mengenai spesifikasi tidak tersedia pada Rspack.
 | - | Tidak dibahas dalam materi |
 
 ## Reference
-Vercel. (2025). *Rspack Integration*. Diakses 27 Desember 2026, dari nextjs.org: https://nextjs.org/docs/community/rspack
+Vercel. (2025). *Rspack Integration*. Diakses 28 Desember 2026, dari nextjs.org: https://nextjs.org/docs/community/rspack
