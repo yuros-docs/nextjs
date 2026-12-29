@@ -132,5 +132,5 @@ export async function sendError(entry: object) {
 
 ## Reference
 
-- Vercel. (2026). *How to set up instrumentation*. Retrieved December 29,2026,from https://nextjs.org/docs/app/guides/instrumentation
+- Vercel. (2026). *How to set up instrumentation*. Retrieved December 28,2026,from https://nextjs.org/docs/app/guides/instrumentation
 - Vercel. (2026). *instrumentation.js*. Retrieved December 28,2026,from https://nextjs.org/docs/app/api-reference/file-conventions/instrumentation
