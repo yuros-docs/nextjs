@@ -106,4 +106,4 @@ Sebagai contoh, materi menunjukkan bahwa proses `generateMetadata` membutuhkan w
 
 ## Reference
 
-Vercel. (2026, 30 Maret). *Request Insights*. Next.js Documentation. https://nextjs.org/docs/app/guides/request-insights
+Vercel. (n.d). *Request Insights*. Next.js Documentation. https://nextjs.org/docs/app/guides/request-insights
