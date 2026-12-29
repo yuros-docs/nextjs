@@ -224,4 +224,4 @@ Jika postponed state tidak tersedia atau sudah kedaluwarsa, platform dapat kemba
 
 ## Reference
 
-Vercel. (n.d). *Implementing Partial Prerendering on your platform*. Next.js Documentation. https://nextjs.org/docs/app/guides/ppr-platform-guide
+Vercel. (n.d.). *Implementing Partial Prerendering on your platform*. Next.js Documentation. https://nextjs.org/docs/app/guides/ppr-platform-guide
