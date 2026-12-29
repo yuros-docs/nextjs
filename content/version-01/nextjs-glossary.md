@@ -147,7 +147,7 @@ Glosarium Next.js berisi kumpulan istilah teknis yang menjelaskan konsep dan mek
 ## Spesifications
 Informasi mengenai spesisifikasi tidak tersedia pada glosarium.
 
-## Compability
+## Compatibility
 | Teknologi | Kompatibilitas |
 | --- | --- |
 | - | Tidak dibahas dalam materi |
