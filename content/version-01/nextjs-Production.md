@@ -3,7 +3,7 @@ date: 2026-12-28T09:00:00+07:00
 title: "Production"
 group: "nextjs"
 sorts: 5
-terms: "programing"
+terms: "framework"
 owner: Ahlaa Umniyyati
 description: "Panduan praktik terbaik dan optimasi aplikasi Next.js sebelum diterapkan ke lingkungan produksi."
 ---
@@ -80,7 +80,127 @@ Gunakan TypeScript dan TypeScript Plugin untuk meningkatkan keamanan tipe serta 
 
 ## Example
 
-Materi dokumentasi ini tidak menyediakan contoh kode penerapan secara khusus. Pembahasannya berisi optimasi otomatis, rekomendasi pengembangan, serta langkah pemeriksaan yang perlu dilakukan sebelum aplikasi Next.js diluncurkan ke lingkungan produksi.
+### Code Snippet 1 – Menggunakan Server Components
+
+Contoh ini digunakan untuk menampilkan daftar buku dengan mengambil data dari server. Server Components memungkinkan proses pengambilan data dilakukan tanpa harus memindahkan seluruh proses ke browser.
+
+```tsx
+
+async function getBooks() {
+  const response = await fetch(
+    'https://fakestoreapi.com/products'
+  );
+
+  return response.json();
+}
+
+export default async function BooksPage() {
+  const books = await getBooks();
+
+  return (
+    <main>
+      <h1>Daftar Buku</h1>
+
+      {books.map((book: { id: number; title: string }) => (
+        <p key={book.id}>{book.title}</p>
+      ))}
+    </main>
+  );
+}
+```
+Penjelasan: Fungsi getBooks() mengambil data dari API menggunakan fetch(). Data tersebut kemudian ditampilkan melalui Server Component sehingga proses pengambilan data dilakukan di sisi server.
+
+### Code Snippet 2 – Menggunakan Client-side Navigation dan Prefetching
+
+Contoh ini digunakan pada menu navigasi website. Ketika tautan menuju halaman katalog terlihat di viewport, Next.js dapat melakukan prefetch secara otomatis pada lingkungan production.
+
+```tsx
+
+import Link from 'next/link';
+
+export default function HomePage() {
+  return (
+    <main>
+      <h1>Halaman Utama</h1>
+
+      <Link href="/catalog">
+        Lihat Katalog
+      </Link>
+    </main>
+  );
+}
+```
+Penjelasan: Komponen Link digunakan untuk berpindah dari halaman utama menuju halaman katalog. Next.js dapat mengambil data route tujuan terlebih dahulu melalui prefetching sehingga proses navigasi terasa lebih cepat.
+
+### Code Snippet 3 – Menerapkan Lazy Loading
+
+Contoh ini digunakan untuk memuat komponen grafik hanya ketika dibutuhkan. Teknik ini membantu mengurangi kode JavaScript yang harus dimuat pada awal halaman.
+
+```tsx
+
+import dynamic from 'next/dynamic';
+
+const Chart = dynamic(() => import('./Chart'));
+
+export default function HomePage() {
+  return (
+    <main>
+      <h1>Dashboard Statistik</h1>
+      <Chart />
+    </main>
+  );
+}
+```
+Penjelasan: Fungsi dynamic() digunakan untuk memuat komponen Chart secara terpisah. Dengan demikian, kode komponen tersebut tidak harus dimasukkan ke dalam bundle awal halaman.
+
+### Code Snippet 4 – Mengoptimalkan Gambar Menggunakan Image
+
+Contoh ini digunakan untuk menampilkan gambar pada halaman galeri perpustakaan. Next.js menyediakan komponen Image untuk membantu mengoptimalkan gambar yang digunakan dalam aplikasi.
+
+```tsx
+
+import Image from 'next/image';
+
+export default function HomePage() {
+  return (
+    <main>
+      <h1>Galeri Perpustakaan</h1>
+
+      <Image
+        src="/library.jpg"
+        alt="Ruangan perpustakaan"
+        width={600}
+        height={400}
+      />
+    </main>
+  );
+}
+```
+Penjelasan: Komponen Image membantu mengoptimalkan gambar, termasuk ukuran dan format penyajiannya. File library.jpg harus tersedia di dalam folder public agar dapat ditampilkan.
+
+### Code Snippet 5 – Mengatur Metadata untuk SEO
+
+Contoh ini digunakan untuk memberikan judul dan deskripsi pada halaman website. Informasi metadata membantu mesin pencari memahami isi halaman.
+
+```tsx
+
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Perpustakaan Digital',
+  description: 'Temukan berbagai koleksi buku secara online.',
+};
+
+export default function HomePage() {
+  return (
+    <main>
+      <h1>Perpustakaan Digital</h1>
+      <p>Temukan koleksi buku favoritmu.</p>
+    </main>
+  );
+}
+```
+Penjelasan: Objek metadata digunakan untuk menentukan judul dan deskripsi halaman. Next.js akan menghasilkan informasi tersebut pada bagian metadata HTML sehingga dapat membantu proses pengenalan halaman oleh mesin pencari.
 
 ## Security and Privacy
 
