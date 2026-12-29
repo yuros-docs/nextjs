@@ -1,9 +1,9 @@
 ---
-date: 2026-12-28 23:46:00 +0700
+date : "2026-12-28T23:46:00+07:00"
 title: "Menjaga Halaman Tetap Statis di Next.js"
 group: "nextjs"
 sorts: 7
-terms: "programming"
+terms: "framework"
 owner: "Artanti Widiastuti"
 description: "Panduan menjaga sebagian maupun seluruh halaman agar tetap statis lewat pengaturan ensureStatic"
 ---
@@ -120,4 +120,4 @@ export function generateStaticParams() {
 
 ## Reference
 
-- Vercel. (2026, October 6). *Keeping pages static*. Next.js. https://nextjs.org/docs/app/guides/keeping-pages-static
+- Vercel.(2026). *Keeping pages static*. Retrieved December 28,2026,from https://nextjs.org/docs/app/guides/keeping-pages-static
