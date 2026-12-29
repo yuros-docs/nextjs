@@ -86,7 +86,7 @@ Materi Request Insights tidak menjelaskan secara khusus mengenai aspek keamanan 
 
 Sebagai contoh, materi menunjukkan bahwa proses `generateMetadata` membutuhkan waktu 3,53 detik untuk mengambil data dari `/metadata`, sedangkan keseluruhan permintaan berlangsung selama 3,65 detik. Artinya, proses pengambilan data tersebut menjadi bagian utama yang perlu diperiksa karena menghabiskan sebagian besar waktu pemrosesan.
 
-## Specification
+## Specifications
 
 | Komponen    | Spesifikasi                                  |
 |-------------|----------------------------------------------|
