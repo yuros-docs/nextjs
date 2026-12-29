@@ -1,13 +1,13 @@
 
-```
+---
 date: 2026-12-27T09:00:00+07:00
 title: "Adapters"
-group: "Next.js API Reference"
+group: "Next.js"
 sorts: 56
-terms: "programing"
+terms: "framework"
 owner: Shafiyyah Az Zahra
-description: "about Next.js Adapters as a system for integrating Next.js applications with various deployment platforms."
-```
+description: "about Next.js Adapters as a system for integrating Next.js applications with various deployment platforms"
+---
 
 ## General
 
@@ -200,9 +200,9 @@ Adapter dapat menyatakan kemampuan tertentu yang didukung platform deployment me
 
 ### Code Snippet 1
 
-Mngaktifkan adapter melalui properti `adapterPath` pada file `next.config.js`.
+Mengaktifkan adapter melalui properti `adapterPath` pada file `next.config.js`.
 
-```ts
+```js
     /** @type {import('next').NextConfig} */
     const nextConfig = {
       adapterPath: require.resolve('./my-adapter.js'),
@@ -212,11 +212,11 @@ Mngaktifkan adapter melalui properti `adapterPath` pada file `next.config.js`.
 
 ```
 
-## Code Snippet 2
+### Code Snippet 2
 
 Menunjukkan struktur dasar modul adapter yang menerapkan antarmuka `NextAdapter`.
 
-```ts
+```js
     /** @type {import('next').NextAdapter} */
     const adapter = {
       name: 'my-custom-adapter',
@@ -244,7 +244,7 @@ Menunjukkan struktur dasar modul adapter yang menerapkan antarmuka `NextAdapter`
     module.exports = adapter
 ```
 
-## Code Snippet 3
+### Code Snippet 3
 
 Penggunaan metode `modifyConfig` untuk mengubah konfigurasi berdasarkan tahap proses build.
 ```ts
@@ -264,7 +264,7 @@ Penggunaan metode `modifyConfig` untuk mengubah konfigurasi berdasarkan tahap pr
 
 ```
 
-## Code Snippet 4
+### Code Snippet 4
 
 Menunjukkan cara adapter menyatakan kemampuan yang didukung oleh platform deployment.
 
@@ -278,7 +278,7 @@ Menunjukkan cara adapter menyatakan kemampuan yang didukung oleh platform deploy
 
 ```
 
-## Code Snippet 5
+### Code Snippet 5
 
 Penggunaan metode `onBuildComplete` untuk mengakses informasi hasil build.
 
@@ -312,7 +312,7 @@ Penggunaan metode `onBuildComplete` untuk mengakses informasi hasil build.
 
 ```
 
-## Security dan Privacy
+## Security and Privacy
 Informasi mengenai keamanan dan privasi pada Next.js adapter tidak tersedia.
 
 ## Technical Summary
@@ -323,34 +323,36 @@ Sistem ini membantu penyedia platform menyesuaikan hasil pembangunan aplikasi Ne
 ## Specifications
 Informasi mengenai spesifikasi pada Next.js adapter tidak tersedia.
 
-## Compability
-Informasi mengenai kompabilitas pada Next.js adapter tidak tersedia.
+## Compatibilty
+| Teknologi | Kompatibilitas |
+| --- | --- |
+| - | Tidak dibahas dalam materi |
 
 
 ## Reference
 
-Vercel. (2026). Adapters. nextjs.org. Diakses 26 Desember 2026, dari https://nextjs.org/docs/app/api-reference/adapters
+Vercel. (2026). *Adapters*. Diakses 26 Desember 2026, dari nextjs.org: https://nextjs.org/docs/app/api-reference/adapters
 
-Vercel. (2026). Api Reference. nextjs.org. Diakses 26 Desember 2026, dari https://nextjs.org/docs/app/api-reference/adapters/api-reference
+Vercel. (2026). *Api Reference*. Diakses 26 Desember 2026, dari nextjs.org: https://nextjs.org/docs/app/api-reference/adapters/api-reference
 
-Vercel. (2026). Configuration. nextjs.org. Diakses 26 Desember 2026, dari https://nextjs.org/docs/app/api-reference/adapters/configuration
+Vercel. (2026). *Configuration*. Diakses 26 Desember 2026, dari nextjs.org: https://nextjs.org/docs/app/api-reference/adapters/configuration
 
-Vercel. (2026). Creating an Adapter. nextjs.org. Diakses 26 Desember 2026, dari https://nextjs.org/docs/app/api-reference/adapters/creating-an-adapter
+Vercel. (2026). *Creating an Adapter*. Diakses 26 Desember 2026, dari nextjs.org: https://nextjs.org/docs/app/api-reference/adapters/creating-an-adapter
 
-Vercel. (2026). Implementing PPR in an Adapter. nextjs.org. Diakses 26 Desember 2026, dari https://nextjs.org/docs/app/api-reference/adapters/implementing-ppr-in-an-adapter
+Vercel. (2026). *Implementing PPR in an Adapter*. Diakses 26 Desember 2026, dari nextjs.org: https://nextjs.org/docs/app/api-reference/adapters/implementing-ppr-in-an-adapter
 
-Vercel. (2026). Invoking Entrypoints. nextjs.org. Diakses 26 Desember 2026, dari https://nextjs.org/docs/app/api-reference/adapters/invoking-entrypoints
+Vercel. (2026). *Invoking Entrypoints*. Diakses 26 Desember 2026, dari nextjs.org: https://nextjs.org/docs/app/api-reference/adapters/invoking-entrypoints
 
-Vercel. (2026). Output Types. nextjs.org. Diakses 26 Desember 2026, dari https://nextjs.org/docs/app/api-reference/adapters/output-types
+Vercel. (2026). *Output Types*. Diakses 26 Desember 2026, dari nextjs.org: https://nextjs.org/docs/app/api-reference/adapters/output-types
 
-Vercel. (2026). Routing Information. nextjs.org. Diakses 26 Desember 2026, dari https://nextjs.org/docs/app/api-reference/adapters/routing-information
+Vercel. (2026). *Routing Information*. Diakses 26 Desember 2026, dari nextjs.org: https://nextjs.org/docs/app/api-reference/adapters/routing-information
 
-Vercel. (2026). Routing with @next/routing. nextjs.org. Diakses 26 Desember 2026, dari https://nextjs.org/docs/app/api-reference/adapters/routing-with-next-routing
+Vercel. (2026). *Routing with @next/routing*. Diakses 26 Desember 2026, dari nextjs.org: https://nextjs.org/docs/app/api-reference/adapters/routing-with-next-routing
 
-Vercel. (2026). Runtime Integration. nextjs.org. Diakses 26 Desember 2026, dari https://nextjs.org/docs/app/api-reference/adapters/runtime-integration
+Vercel. (2026). *Runtime Integration*. Diakses 26 Desember 2026, dari nextjs.org: https://nextjs.org/docs/app/api-reference/adapters/runtime-integration
 
-Vercel. (2026). Supporting Immutable Static Assets. nextjs.org. Diakses 26 Desember 2026, dari https://nextjs.org/docs/app/api-reference/adapters/immutable-static-assets
+Vercel. (2026). *Supporting Immutable Static Assets*. Diakses 26 Desember 2026, dari nextjs.org: https://nextjs.org/docs/app/api-reference/adapters/immutable-static-assets
 
-Vercel. (2026). Testing Adapters. nextjs.org. Diakses 26 Desember 2026, dari https://nextjs.org/docs/app/api-reference/adapters/testing-adapters
+Vercel. (2026). *Testing Adapters*. Diakses 26 Desember 2026, dari nextjs.org: https://nextjs.org/docs/app/api-reference/adapters/testing-adapters
 
-Vercel. (2026). Use Cases. nextjs.org. Diakses 26 Desember 2026, dari https://nextjs.org/docs/app/api-reference/adapters/use-cases
+Vercel. (2026). *Use Cases*. Diakses 26 Desember 2026, dari nextjs.org: https://nextjs.org/docs/app/api-reference/adapters/use-cases
