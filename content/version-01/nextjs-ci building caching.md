@@ -3,7 +3,7 @@ date: 2026-12-28T09:00:00+07:00
 title: "CI Build Caching"
 group: "Next.js"
 sorts: 8
-terms: "programing"
+terms: "programming"
 owner: Syaqira Putri Hardianti
 description: "Next.js menyimpan cache di .next/cache yang dipakai antar-build. Di lingkungan CI, folder ini perlu disimpan antar-build."
 ---
@@ -23,7 +23,7 @@ Jika tidak dipertahankan, bisa muncul error **No Cache Detected**. Di Vercel, pe
 
 ## Example
 
-### code snipet 1
+### code snippet 1
 
 **GitHub Actions**
 
@@ -39,7 +39,7 @@ Jika tidak dipertahankan, bisa muncul error **No Cache Detected**. Di Vercel, pe
       ${{ runner.os }}-nextjs-${{ hashFiles('**/package-lock.json') }}-
 ```
 
-### code snipet 2
+### code snippet 2
 
 **GitLab CI**
 
@@ -51,7 +51,7 @@ cache:
     - .next/cache/
 ```
 
-### code snipet 3
+### code snippet 3
 
 **CircleCI**
 
@@ -64,7 +64,7 @@ steps:
         - ./.next/cache
 ```
 
-### code snipet 4
+### code snippet 4
 
 **AWS CodeBuild**
 
@@ -75,7 +75,7 @@ cache:
     - '.next/cache/**/*'
 ```
 
-### code snipet 5
+### code snippet 5
 
 **Heroku**
 
@@ -94,11 +94,11 @@ cache:
 - Cukup pertahankan `.next/cache` (dan cache paket manager bila perlu).
 - Kunci cache sebaiknya mengikuti perubahan lockfile.
 
-## Spesifications
+## Specifications
 
 - Konfigurasi berbentuk YAML atau JSON sesuai penyedia CI.
 
-## Compability
+## Compatibility
 
 | Penyedia CI | Cara |
 | --- | --- |
