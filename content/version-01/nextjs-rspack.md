@@ -1,14 +1,14 @@
-```
+
 ---
-date: 2026-12-28T09:00:00+07:00
+date: 2026-12-28T08:00:00+07:00
 title: "Rspack"
 group: "Next.js Community"
-sorts: "65"
+sorts: 65
 terms: "framework"
-owner: "Shafiyyah Az Zahra"
+owner: Shafiyyah Az Zahra
 description: "Documentation about integrating Rspack with Next.js through community-developed plugins, covering its experimental status, feedback channels, and resources to get started"
 ---
-```
+
 
 ## General
 Tim Rspack telah membuat plugin komunitas untuk Next.js sebagai bagian dari upaya kerja sama dengan tim Rspack. Namun, plugin ini masih dalam tahap eksperimental. Pengguna dapat memanfaatkan *thread* diskusi resmi yang disediakan untuk memberikan masukan terkait masalah yang ditemui saat menggunakannya. Informasi lebih lanjut serta contoh implementasi dapat dipelajari melalui dokumentasi Rspack dan repositori contoh resmi.
@@ -17,7 +17,7 @@ Tim Rspack telah membuat plugin komunitas untuk Next.js sebagai bagian dari upay
 Informasi lebih lanjut mengenai integrasi Rspack dapat ditemukan melalui dokumentasi resmi Rspack. Selain itu, tersedia contoh implementasi plugin Rspack pada repositori Next.js.
 
 ## Example
-Contoh kode tidak tersedia.
+Contoh kode tidak dibahas.
 
 ## Security and Privacy
 Informasi mengenai keamanan dan privasi tidak tersedia pada Rspack.
@@ -29,7 +29,9 @@ Informasi mengenai ringkasan teknis tidak tersedia pada Rspack.
 Informasi mengenai spesifikasi tidak tersedia pada Rspack.
 
 ## Compability
-Informasi mengenai kompabilitas tidak tersedia pada Rspack.
+| Teknologi | Kompatibilitas |
+| --- | --- |
+| - | Tidak dibahas dalam materi |
 
 ## Reference
 Vercel. (2025). *Rspack Integration*. Diakses 27 Desember 2026, dari nextjs.org: https://nextjs.org/docs/community/rspack
