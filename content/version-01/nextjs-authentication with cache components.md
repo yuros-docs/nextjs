@@ -3,7 +3,7 @@ date: 2026-12-28T09:00:00+07:00
 title: "Authentication with Cache Components"
 group: "Next.js"
 sorts: 1
-terms: "programing"
+terms: "programming"
 owner: Syaqira Putri Hardianti
 description: "How to read user sessions, display an authenticated UI without slowing down the page, and cache session-derived data when Cache Components is enabled."
 ---
@@ -25,7 +25,7 @@ Cara membaca sesi pengguna, menampilkan UI terautentikasi tanpa memperlambat hal
 
 Pembacaan sesi terjadi saat request, sehingga tidak bisa masuk ke *static shell*. UI terautentikasi dialirkan (*streaming*) di balik `<Suspense>`.
 
-### code snipet 1
+### code snippet 1
 
 **Aktifkan Cache Components**
 
@@ -39,7 +39,7 @@ const nextConfig: NextConfig = {
 export default nextConfig
 ```
 
-### code snipet 2
+### code snippet 2
 
 **Membaca pengguna saat ini**
 
@@ -62,7 +62,7 @@ export async function getCurrentUser() {
 }
 ```
 
-### code snipet 3
+### code snippet 3
 
 **Tampilkan pengguna tanpa memblokir halaman**
 
@@ -86,7 +86,7 @@ async function Dashboard() {
 }
 ```
 
-### code snipet 4
+### code snippet 4
 
 **Cache data turunan sesi**
 
@@ -112,7 +112,7 @@ async function getNotesByUserId(userId: string) {
 }
 ```
 
-### code snipet 5
+### code snippet 5
 
 **Perbarui data lewat Server Action**
 
@@ -148,13 +148,13 @@ export async function addNote(formData: FormData) {
 - Gunakan `updateTag` setelah mutasi agar data langsung segar.
 - Jaga `stale` minimal 30 detik agar tetap bisa di-*prefetch*.
 
-## Spesifications
+## Specifications
 
 - `use cache: private`: disimpan di browser saja, profil `default` (`stale` 5 menit).
 - `use cache`: disimpan di memori server (*best effort*).
 - `use cache: remote`: penyimpanan bersama antar-instance.
 
-## Compability
+## Compatibility
 
 | Teknologi | Dukungan |
 | --- | --- |
