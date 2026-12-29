@@ -3,7 +3,7 @@ date: 2026-12-24T09:00:00+07:00
 title: Analytics
 group: Next.js
 sorts: 11
-terms: "programing"
+terms: framework
 owner: Nabila Aulia
 description: Dokumentasi pengukuran kinerja, Web Vitals, instrumentasi klien, pelacakan kesalahan, dan integrasi analitik pada Next.js
 ---
@@ -14,7 +14,7 @@ Next.js menyediakan fitur bawaan untuk mengukur dan melaporkan metrik kinerja ap
 
 Selain itu, Vercel menyediakan layanan analitik terkelola yang dapat mengumpulkan dan menampilkan metrik kinerja secara otomatis. Untuk pemantauan lebih mendalam, Next.js juga mendukung instrumentasi klien yang dapat digunakan untuk mengatur analitik global, melacak kesalahan, dan memantau kinerja aplikasi sebelum kode frontend mulai dijalankan.
 
-## Attributes
+## Attribute
 
 | Komponen/Properti | Fungsi |
 |---|---|
@@ -167,7 +167,7 @@ Penambahan analitik pada aplikasi Next.js dapat dilakukan menggunakan hook `useR
 
 Selain itu, Next.js menyediakan instrumentasi klien melalui file `instrumentation-client.js` atau `instrumentation-client.ts` untuk mengatur analitik global dan pelacakan kesalahan. Hasil pengukuran dapat ditampilkan melalui konsol, dikirim ke endpoint eksternal menggunakan `navigator.sendBeacon()` atau `fetch()`, maupun diteruskan ke Google Analytics untuk dianalisis lebih lanjut.
 
-## Specifications
+## Spesifications
 
 | Spesifikasi | Keterangan |
 |---|---|
@@ -184,7 +184,7 @@ Selain itu, Next.js menyediakan instrumentasi klien melalui file `instrumentatio
 | Format data pengiriman | JSON melalui `JSON.stringify()` |
 | Pelacakan kesalahan | `window.addEventListener('error', ...)` |
 
-## Compatibility
+## Compability
 
 | Aspek | Keterangan |
 |---|---|
@@ -195,4 +195,4 @@ Selain itu, Next.js menyediakan instrumentasi klien melalui file `instrumentatio
 
 ## Reference
 
-Vercel. (2026, October 5). *How to add analytics to your Next.js application*. Next.js. https://nextjs.org/docs/app/guides/analytics
+Vercel. (2026). *How to add analytics to your Next.js application*. Next.js. https://nextjs.org/docs/app/guides/analytics
