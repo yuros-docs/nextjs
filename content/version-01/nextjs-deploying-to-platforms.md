@@ -4,7 +4,7 @@ title: Deploying to Platforms
 group: Next.js
 sorts: 38
 terms: programming
-owner: Rafli Fajri Susanto - 1251170116
+owner: Rafli Fajri Susanto
 description: Dokumentasi mengenai penerapan aplikasi Next.js ke berbagai platform yang membahas persyaratan infrastruktur, ketepatan fungsi dan performa, dukungan fitur, kompatibilitas CDN, penggunaan Deployment Adapter API, serta kebutuhan infrastruktur dalam proses deployment.
 ---
 
