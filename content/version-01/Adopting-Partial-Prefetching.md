@@ -3,7 +3,7 @@ date: 2026-12-24T09:00:00+07:00
 title: Adopting Partial Prefetching
 group: Next.js
 sorts: 8
-terms: "programing"
+terms: framework
 owner: Nabila Aulia
 description: Dokumentasi penerapan Partial Prefetching, pengelolaan App Shell, konfigurasi Cache Components, dan pengujian navigasi pada Next.js
 ---
@@ -20,7 +20,7 @@ Dalam proses migrasi, pengembang perlu memeriksa konten yang sebelumnya diambil 
 
 Penerapan juga dapat dilakukan secara bertahap menggunakan `export const prefetch = 'partial'` pada halaman atau tata letak tertentu sebelum mengaktifkan konfigurasi secara global. Selama pengembangan, Next.js menyediakan insight untuk membantu menemukan penggunaan data URL dan data dinamis yang perlu disesuaikan.
 
-## Attributes
+## Attribute
 
 | Komponen/Properti | Fungsi |
 |---|---|
@@ -190,6 +190,10 @@ export default function Page() {
 
 Pengaturan tersebut memungkinkan halaman menerapkan Partial Prefetching secara bertahap melalui ekspor konfigurasi pada file halaman atau tata letak.
 
+## Security and Privacy
+
+keamanan dan privasi pengguna dijaga dengan mengisolasi pembacaan data sesi (cookies() dan headers()) agar hanya diproses per sesi pengguna dan tidak bocor ke App Shell yang digunakan bersama.Data URL (params dan searchParams) serta konten sensitif yang bersifat real-time dipisahkan dari App Shell bersama dan ditangguhkan di dalam batas <Suspense> sehingga baru dimuat setelah pengguna benar-benar melakukan navigasi.
+
 ## Technical Summary
 
 Partial Prefetching merupakan mekanisme pengambilan data yang menggunakan App Shell sebagai bagian utama dari proses prefetch. Konten yang dapat digunakan kembali disiapkan sebelum navigasi, sedangkan konten yang bergantung pada URL dapat diambil melalui prefetching per tautan.
@@ -198,7 +202,7 @@ Penerapannya membutuhkan `cacheComponents` dan `partialPrefetching` yang diaktif
 
 Proses migrasi dapat dilakukan secara bertahap maupun langsung melalui konfigurasi global. Next.js juga menyediakan `instant()` untuk menguji hasil navigasi dan membantu memastikan konten yang dibutuhkan sudah tersedia sebelum pengguna membuka halaman.
 
-## Specifications
+## Spesifications
 
 | Aspek | Spesifikasi |
 |---|---|
@@ -217,7 +221,7 @@ Proses migrasi dapat dilakukan secara bertahap maupun langsung melalui konfigura
 | Pengujian | Menggunakan `instant()` dari `@next/playwright` |
 | Penghapusan konfigurasi bertahap | Codemod `remove-partial-prefetch` |
 
-## Compatibility
+## Compability
 
 | Aspek | Keterangan |
 |---|---|
@@ -231,4 +235,4 @@ Proses migrasi dapat dilakukan secara bertahap maupun langsung melalui konfigura
 
 ## Reference
 
-Vercel. (2026, December 15). *Adopting Partial Prefetching*. Next.js. https://nextjs.org/docs/app/guides/partial-prefetching
+Vercel. (2026). *Adopting Partial Prefetching*. Next.js. https://nextjs.org/docs/app/guides/partial-prefetching
