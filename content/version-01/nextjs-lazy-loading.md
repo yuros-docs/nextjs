@@ -1,9 +1,9 @@
 ---
-date: 2026-12-29 00:39:00 +0700
+date : "2026-12-29T00:39:00+07:00"
 title: "Lazy Loading di Next.js"
 group: "nextjs"
 sorts: 8
-terms: "programming"
+terms: "framework"
 owner: "Artanti Widiastuti"
 description: "Panduan menunda pemuatan Client Component maupun library supaya halaman bisa terbuka lebih cepat"
 ---
@@ -126,4 +126,4 @@ const ReplyBox = dynamic(loadReplyBox)
 
 ## Reference
 
-- Vercel. (2026, December 4). *How to lazy load Client Components and libraries*. Next.js. https://nextjs.org/docs/app/guides/lazy-loading
+- Vercel. (2026). *How to lazy load Client Components and libraries*.Retrieved December 28,2026,from https://nextjs.org/docs/app/guides/lazy-loading
