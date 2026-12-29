@@ -349,4 +349,4 @@ Informasi mengenai spesifikasi tidak tersedia pada Next.js Compiler.
 | - | Tidak dibahas dalam materi |
 
 ## Reference
-Vercel. (2025). *Next.js Compiler*. Diakses 27 Desember 27 2026, dari nextjs.org: https://nextjs.org/docs/architecture/nextjs-compiler
+Vercel. (2025). *Next.js Compiler*. Diakses 28 Desember 27 2026, dari nextjs.org: https://nextjs.org/docs/architecture/nextjs-compiler
