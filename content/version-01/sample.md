@@ -3,7 +3,7 @@ date : 2026-12-24T09:00:00+07:00
 title: Image Optimization
 group: Next.Js
 sorts: 1
-terms: programing
+terms: framework
 owner: Nabila Aulia
 description: Membahas penggunaan komponen Image pada Next.js untuk mengoptimalkan gambar, menjaga kestabilan tata letak, dan mengatur sumber gambar lokal maupun eksternal.
 ---
@@ -14,22 +14,22 @@ Komponen `Image` pada Next.js merupakan pengembangan dari elemen HTML `<img>` ya
 
 - **Optimasi ukuran gambar:** Next.js secara otomatis menyesuaikan ukuran gambar dengan perangkat yang digunakan. Selain itu, gambar dapat disajikan dalam format modern seperti WebP agar lebih efisien.
 - **Menjaga kestabilan tampilan:** Komponen ini membantu mencegah perubahan posisi atau pergeseran tata letak halaman ketika gambar sedang dimuat.
-- **Mempercepat pemuatan halaman:** Gambar hanya akan dimuat ketika mulai terlihat pada layar pengguna melalui fitur *lazy loading*. Next.js juga menyediakan pilihan tampilan sementara berupa efek blur sebelum gambar selesai dimuat.
+- **Mempercepat pemuatan halaman:** Gambar hanya akan dimuat ketika mulai terlihat pada layar pengguna melalui fitur *lazy loading*. Next.js juga menyediakan pilihan tampilan sementara berupa efek blur sebelum gambar selesai dimuat.a
 - **Fleksibilitas penggunaan gambar:** Ukuran gambar dapat disesuaikan sesuai kebutuhan, termasuk untuk gambar yang berasal dari server atau sumber eksternal.
 
-## Penggunaan Komponen Image
+**Penggunaan Komponen Image**
 
 Untuk menggunakan komponen `Image`, langkah pertama yang perlu dilakukan adalah mengimpornya dari `next/image`, kemudian menempatkan komponen tersebut di dalam komponen yang akan digunakan.
 
 Properti `src` digunakan untuk menentukan sumber gambar yang akan ditampilkan. Sumber tersebut dapat berasal dari file gambar yang tersimpan secara lokal maupun dari server atau alamat URL eksternal.
 
-## Gambar Lokal
+**Gambar Lokal**
 
 File statis, seperti gambar dan font, dapat disimpan di dalam folder `public` yang berada pada direktori utama proyek. File yang tersimpan di folder tersebut bisa digunakan dalam kode dengan memanggil alamat URL yang dimulai dari direktori dasar (`/`).
 
 Jika gambar diimpor secara statis, Next.js akan secara otomatis mengenali ukuran asli gambar, yaitu `width` (lebar) dan `height` (tinggi). Informasi tersebut digunakan untuk menentukan perbandingan ukuran gambar sehingga tata letak halaman tetap stabil dan tidak mengalami pergeseran ketika gambar sedang dimuat.
 
-## Gambar Tanpa Impor Statis
+**Gambar Tanpa Impor Statis**
 
 Jika gambar tidak memungkinkan untuk diimpor secara statis, Anda dapat menggunakan `dynamic import()` di dalam Server Component. Cara ini tetap memungkinkan Next.js memperoleh informasi gambar secara otomatis, seperti ukuran lebar (`width`), tinggi (`height`), serta data gambar buram sementara (`blurDataURL`).
 
@@ -37,7 +37,7 @@ Jika proyek menggunakan pengaturan alias jalur (*path alias*), misalnya `@/`, An
 
 Jalur yang digunakan harus memiliki awalan tetap, seperti `../content/blog/images/`. Sebaiknya tentukan lokasi file secara spesifik karena semua file yang sesuai dengan awalan tersebut akan dimasukkan ke dalam proses bundling. Dengan membatasi direktori yang digunakan, file yang dapat diakses hanya berasal dari lokasi yang telah ditentukan sehingga input dari luar direktori tersebut tidak dapat mengakses file lain.
 
-## Gambar Jarak Jauh
+**Gambar Jarak Jauh**
 
 Untuk menampilkan gambar yang berasal dari sumber eksternal, Anda dapat memasukkan alamat URL gambar dalam bentuk teks ke properti `src`. Dengan begitu, gambar dari server atau situs lain dapat ditampilkan pada halaman web.
 
@@ -153,9 +153,8 @@ export default function Page() {
 
 ## Security and Privacy
 
-Pengaturan `remotePatterns` digunakan untuk membatasi sumber gambar eksternal yang diizinkan berdasarkan protokol, hostname, port, pathname, dan search. Pengaturan ini membantu mencegah akses terhadap sumber gambar yang tidak dikenal atau berpotensi membahayakan.
-
-Selain itu, penggunaan awalan jalur dan direktori tertentu pada `dynamic import()` membantu membatasi file yang dapat diakses. Dengan demikian, input dari luar direktori yang telah ditentukan tidak dapat mengakses file lain.
+* **Pembatasan Jalur Dynamic Import:** Jalur pemanggilan gambar dinamis wajib memakai awalan direktori yang spesifik (misalnya `../content/blog/images/`). Cara ini membatasi akses file hanya pada folder tersebut agar input dari luar tidak bisa mengakses file lain di dalam proyek.
+* **Validasi Sumber Eksternal (`remotePatterns`):** Gambar dari URL eksternal wajib didaftarkan polanya di file `next.config.js` (`protocol`, `hostname`, `port`, dan `pathname`) agar aplikasi hanya memuat gambar dari sumber yang diizinkan dan aman.
 
 
 ## Technical Summary
@@ -164,8 +163,18 @@ Komponen `Image` pada Next.js digunakan untuk mengoptimalkan penggunaan gambar p
 
 ## Spesifications
 
+| Spesifikasi | Keterangan |
+|---|---|
+| Komponen & Impor | `<Image>` diimpor dari `next/image` |
+| Optimasi & Pemuatan | Konversi otomatis ke format modern (WebP), *lazy loading* bawaan, dan efek buram (`placeholder="blur"`, `blurDataURL`) |
+| Deteksi Dimensi Otomatis | `width`, `height`, dan `blurDataURL` otomatis terdeteksi pada impor statis dan `dynamic import()` di Server Component |
+| Pengaturan Dimensi Manual | Wajib mengisi `width` dan `height` (atau properti `fill`) untuk gambar di folder `public/` dan URL jarak jauh |
+| Konfigurasi Gambar Jarak Jauh | Properti `images.remotePatterns` pada file `next.config.js` |
+
 ## Compability
+
+Fungsi `dynamic import()` dijalankan di dalam **Server Component**.
 
 ## Reference
 
-Vercel. (2025, May 2). Getting started. Next.js. https://nextjs.org/docs/app/getting-started
+Vercel. (2025). Getting started. Next.js. https://nextjs.org/docs/app/getting-started
