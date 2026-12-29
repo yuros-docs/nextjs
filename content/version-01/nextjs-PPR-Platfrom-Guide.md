@@ -3,7 +3,7 @@ date: 2026-12-28T09:00:00+07:00
 title: "Partial Prerendering (PPR) Platform Guide"
 group: " nextjs"
 sorts: 1
-terms: "programing"
+terms: "framework"
 owner: Ahlaa Umniyyati
 description: "Penjelasan mengenai penerapan Partial Prerendering pada platform Next.js, termasuk proses rendering, penyimpanan cache, CDN, dan Resume Protocol."
 ---
@@ -34,7 +34,6 @@ Karakteristik dan komponen utama Partial Prerendering meliputi:
 
 ## Example
 
-Materi sumber menjelaskan tahapan dan mekanisme penerapan PPR, tetapi tidak menyertakan contoh kode program. Oleh karena itu, bagian ini tidak memuat code snippet tambahan.
 
 ## Security and Privacy
 
@@ -119,4 +118,4 @@ Jika postponed state tidak tersedia atau sudah kedaluwarsa, platform dapat kemba
 
 ## Reference
 
-Vercel. (2026, March 30). *Implementing Partial Prerendering on your platform*. Next.js Documentation. https://nextjs.org/docs/app/guides/ppr-platform-guide
+Vercel. (n.d). *Implementing Partial Prerendering on your platform*. Next.js Documentation. https://nextjs.org/docs/app/guides/ppr-platform-guide
