@@ -34,6 +34,112 @@ Karakteristik dan komponen utama Partial Prerendering meliputi:
 
 ## Example
 
+### Code Snippet 1 – Menampilkan Static Shell
+
+Contoh ini menggambarkan halaman utama perpustakaan yang memiliki konten statis. Bagian ini dapat dipersiapkan terlebih dahulu oleh Next.js sebelum pengguna mengakses halaman.
+
+```tsx
+
+export default function HomePage() {
+  return (
+    <main>
+      <h1>Perpustakaan Digital</h1>
+      <p>Selamat datang di perpustakaan kami.</p>
+      <p>Temukan berbagai koleksi buku di sini.</p>
+    </main>
+  );
+}
+```
+Penjelasan: Kode tersebut membuat halaman perpustakaan dengan informasi yang tidak bergantung pada permintaan pengguna. Konten seperti judul dan deskripsi dapat dipersiapkan sebagai bagian dari static shell.
+
+### Code Snippet 2 – Menampilkan Dynamic Content
+
+Contoh ini digunakan untuk menampilkan informasi pengguna berdasarkan cookie yang tersimpan pada browser. Informasi tersebut dapat berbeda untuk setiap pengguna.
+
+```tsx
+
+import { cookies } from 'next/headers';
+
+export default async function HomePage() {
+  const cookieStore = await cookies();
+  const username = cookieStore.get('username')?.value;
+
+  return (
+    <main>
+      <h1>Selamat Datang</h1>
+      <p>Halo, {username ?? 'Pengunjung'}!</p>
+    </main>
+  );
+}
+```
+Penjelasan: Fungsi cookies() digunakan untuk membaca informasi cookie pada permintaan pengguna. Karena data tersebut bergantung pada permintaan, bagian ini termasuk konten dinamis.
+
+### Code Snippet 3 – Streaming Dynamic Content
+
+Contoh ini menggambarkan penggunaan Suspense untuk menampilkan bagian halaman secara bertahap. Konten utama dapat ditampilkan terlebih dahulu sambil menunggu informasi pengguna selesai diproses.
+
+```tsx
+
+import { Suspense } from 'react';
+import { cookies } from 'next/headers';
+
+async function UserInfo() {
+  const cookieStore = await cookies();
+  const username = cookieStore.get('username')?.value;
+
+  return <p>Pengguna: {username ?? 'Pengunjung'}</p>;
+}
+
+export default function HomePage() {
+  return (
+    <main>
+      <h1>Dashboard Perpustakaan</h1>
+
+      <Suspense fallback={<p>Memuat informasi...</p>}>
+        <UserInfo />
+      </Suspense>
+    </main>
+  );
+}
+```
+Penjelasan: Komponen Suspense memberikan tampilan sementara ketika komponen UserInfo sedang diproses. Setelah data tersedia, informasi pengguna akan ditampilkan. Pendekatan ini menggambarkan pemisahan antara bagian statis dan dinamis.
+
+### Code Snippet 4 – Menyimpan Hasil Static HTML dan Postponed State
+
+Contoh ini menggambarkan bagaimana hasil HTML dan informasi proses rendering yang ditunda dapat disimpan bersama. Konsep tersebut berkaitan dengan kebutuhan penyimpanan hasil prerendering pada PPR.
+
+```tsx
+const pprCache = new Map();
+
+function savePPRArtifacts(route, html, postponedState) {
+  pprCache.set(route, {
+    html,
+    postponedState,
+  });
+}
+
+savePPRArtifacts(
+  '/perpustakaan',
+  '<h1>Halaman Perpustakaan</h1>',
+  'contoh-postponed-state'
+):
+
+console.log(pprCache.get('/perpustakaan'));
+```
+Penjelasan: Kode tersebut menggunakan Map untuk menyimpan HTML dan postponed state berdasarkan alamat halaman. Contoh ini hanya simulasi penyimpanan sederhana, bukan implementasi internal cache PPR Next.js.
+
+### Code Snippet 5 – Menjalankan Aplikasi dalam Mode Production
+
+Contoh ini digunakan untuk menggambarkan proses menjalankan aplikasi Next.js setelah proses build selesai. Dalam penerapan PPR, server dapat menangani permintaan untuk bagian konten yang dinamis.
+```
+# Membuat hasil build aplikasi
+npm run build
+
+# Menjalankan aplikasi dalam mode production
+npm run start
+```
+Penjelasan: Perintah npm run build digunakan untuk membuat hasil build aplikasi Next.js. Selanjutnya, npm run start menjalankan aplikasi menggunakan hasil build tersebut. Contoh ini menggambarkan tahap menjalankan aplikasi, bukan konfigurasi PPR secara khusus.
+
 
 ## Security and Privacy
 
