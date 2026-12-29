@@ -1,9 +1,9 @@
 ---
-date: 2026-12-29 01:27:00 +0700
+date : "2026-12-29T01:27:00+07:00"
 title: "Next.js MCP Server"
 group: "nextjs"
 sorts: 10
-terms: "programming"
+terms: "framework"
 owner: "Artanti Widiastuti"
 description: "Panduan menyambungkan coding agent ke aplikasi Next.js yang sedang jalan melalui MCP"
 ---
@@ -116,4 +116,4 @@ export default {
 
 ## Reference
 
-- Vercel. (2026, October 2). *Connecting coding agents to the Next.js MCP server*. Next.js. https://nextjs.org/docs/app/guides/mcp
+- Vercel. (2026). *Connecting coding agents to the Next.js MCP server*.Retrieved December 29,2026,from https://nextjs.org/docs/app/guides/mcp
