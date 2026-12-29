@@ -1,20 +1,19 @@
-```
-date: 2026-12-27T09:00:00+07:00
-title: Supported Browser
-group: Next.js Architecture
-sorts: 63
-terms: programing
-owner: Shafiyyah Az Zahra
-description: Documentation on browser compatibility in Next.js, covering supported browser versions, Browserslist configuration, polyfills, and JavaScript language features.
-```
 
+
+---
+date: 2026-12-28T19:51:00+07:00
+title: "Supported Browser"
+group: "Next.js"
+sorts: 63
+terms: "framework"
+owner: Shafiyyah Az Zahra
+description: "Documentation on browser compatibility in Next.js, covering supported browser versions, Browserslist configuration, polyfills, and JavaScript language features"
+---
 
 ## General
-
 Next.js mendukung browser modern tanpa memerlukan konfigurasi tambahan. Next.js juga menyediakan dukungan terhadap berbagai fitur JavaScript terbaru dan secara otomatis menyertakan beberapa polyfill yang banyak digunakan untuk membantu memastikan kompatibilitas aplikasi dengan browser target.
 
 ### Polyfills
-
 Next.js secara otomatis menyertakan beberapa polyfill yang banyak digunakan, di antaranya:
 
 * **`fetch()`**: Menggantikan penggunaan `whatwg-fetch` dan `unfetch`.
@@ -34,9 +33,8 @@ import './polyfills'
 ```
 
 * **Pages Router**: Perintah `import` polyfill ditempatkan di bagian paling atas Custom `<App>` atau komponen tertentu.
-Contoh kode typescript:
-
-Contoh kode typescript:
+  
+Contoh kode TypeScript:
 ```ts
 import type { AppProps } from 'next/app'
 
@@ -45,9 +43,9 @@ export default function MyApp({ Component, pageProps }: AppProps) {
 }
 
 ```
-Contoh kode javascript:
+Contoh kode JavaScript:
 
-```ts
+```jsx
 import './polyfills'
 
 export default function MyApp({ Component, pageProps }) {
@@ -58,7 +56,7 @@ export default function MyApp({ Component, pageProps }) {
 
 * **Conditionally Loading Polyfills**: Polyfill dapat dimuat secara kondisional hanya ketika fitur yang dibutuhkan tidak tersedia pada browser.
 
-Contoh kode typescript:
+Contoh kode TypeScript:
 
 ```ts
  import { useCallback } from 'react'
@@ -81,9 +79,9 @@ export const useAnalytics = () => {
 }
 ```
 
-Contoh kode javascript:
+Contoh kode JavaScript:
 
-```ts
+```js
 import { useCallback } from 'react'
 
 export const useAnalytics = () => {
@@ -100,7 +98,6 @@ export const useAnalytics = () => {
   return tracker
 }
 ```
-
 ### JavaScript Language Features
 
 Next.js memungkinkan penggunaan fitur JavaScript terbaru tanpa konfigurasi tambahan. Selain fitur ES6, Next.js juga mendukung:
@@ -114,7 +111,7 @@ Next.js memungkinkan penggunaan fitur JavaScript terbaru tanpa konfigurasi tamba
 * Fitur JavaScript lainnya.
 
 ### TypeScript Features
-
+kn
 Next.js memiliki dukungan bawaan untuk TypeScript.
 
 ### Customizing Babel Config
@@ -123,14 +120,7 @@ Next.js memungkinkan pengembang menyesuaikan konfigurasi Babel sesuai kebutuhan 
 
 ## Attribute
 
-Next.js mendukung browser modern dengan versi minimum berikut:
-
-* **Chrome** 111+
-* **Edge** 111+
-* **Firefox** 111+
-* **Safari** 16.4+
-
-## Browserslist
+### Browserslist
 
 Next.js mendukung konfigurasi Browserslist melalui file `package.json` untuk menentukan browser atau fitur tertentu yang menjadi target. Secara default, Next.js menggunakan konfigurasi berikut:
 
@@ -145,14 +135,14 @@ Next.js mendukung konfigurasi Browserslist melalui file `package.json` untuk men
 ### Code Snippet 1 
 Mengimpor polyfill melalui file instrumentation-client.ts.
 
-```ts
+```js
 import './custom-polyfills'
 ```
 
 ### Code Snippet 2 
 Mengimpor polyfill melalui Custom App.
 
-```ts
+```tsx
 import './custom-polyfills'
 import type { AppProps } from 'next/app'
 
@@ -184,7 +174,7 @@ export const useAnalytics = () => {
 ### Code Snippet 4 
 Menggunakan import() untuk memuat modul secara dinamis.
 
-```tsx
+```js
 async function loadModule() {
   const module = await import('./my-module.js')
   return module
@@ -193,8 +183,8 @@ async function loadModule() {
 
 ### Code Snippet 5
 Memuat polyfill hanya ketika browser belum mendukung `structuredClone`, sehingga kode tambahan tidak perlu dimuat jika fitur sudah tersedia.
-```ts
 
+```js
 import { useCallback } from 'react'
 
 export const useFeature = () => {
@@ -211,20 +201,25 @@ export const useFeature = () => {
 }
 ```
 
-
 ## Security and Privacy
 Informasi mengenai keamanan dan privasi tidak tersedia pada Supported Browser.
 
 ## Technical Summary
-
 Next.js menggunakan konfigurasi Browserslist untuk menentukan browser target dan menyediakan polyfill secara otomatis untuk beberapa fitur JavaScript yang umum digunakan. Polyfill yang sudah tersedia dalam dependensi akan dihapus dari production build untuk menghindari duplikasi. Selain itu, pemuatan polyfill dilakukan hanya pada browser yang membutuhkannya agar ukuran bundle tetap efisien.
 
-## Spesification
-Informasi mengenai spesifikasi tidak tersedia pada Supported Browser.
+## Spesifications
+Next.js mendukung browser modern dengan versi minimum berikut:
 
-## Compability
-Informasi mengenai kompabilitas tidak tersedia pada Supported Browser.
+* *Chrome* 111+
+* *Edge* 111+
+* *Firefox* 111+
+* *Safari* 16.4+
+
+  
+## Compatibility
+| Teknologi | Kompatibilitas |
+| --- | --- |
+| - | Tidak dibahas dalam materi |
 
 ## Reference
-
-Vercel. (2026). Supported browsers. nextjs.org. Diakses 27 Desember 2026, dari https://nextjs.org/docs/architecture/supported-browsers
+Vercel. (2026). *Supported Browsers*. Diakses 28 Desember 2026, dari nextjs.org: https://nextjs.org/docs/architecture/supported-browsers
