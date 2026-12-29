@@ -1,9 +1,9 @@
----
+ ---
 date: 2026-12-24T09:00:00+07:00
 title: AI Models
 group: Next.js
 sorts: 10
-terms: "programing"
+terms: framework
 owner: Nabila Aulia
 description: Dokumentasi pemanggilan model AI, streaming respons, konfigurasi AI Gateway, pengujian endpoint, dan penggunaan model alternatif pada Next.js
 ---
@@ -16,7 +16,7 @@ Panduan ini menggunakan AI SDK, yaitu toolkit TypeScript open-source yang menyed
 
 AI Gateway memungkinkan aplikasi mengakses berbagai model dari penyedia berbeda melalui satu endpoint. Pengembang dapat mengatur autentikasi menggunakan API key atau token OIDC dari Vercel, menguji endpoint, mengganti model, serta menambahkan model cadangan apabila model utama tidak tersedia.
 
-## Attributes
+## Attribute
 
 | Komponen/Properti | Fungsi |
 |---|---|
@@ -159,7 +159,7 @@ AI Gateway memudahkan penggunaan berbagai model AI dari beberapa penyedia tanpa 
 
 Untuk autentikasi, aplikasi dapat menggunakan `AI_GATEWAY_API_KEY` atau token OIDC dari Vercel. Sebelum endpoint digunakan secara publik, perlu ditambahkan autentikasi dan rate limiting agar akses serta penggunaan model berbayar tetap terkendali.
 
-## Specifications
+## Spesifications
 
 | Spesifikasi | Keterangan |
 |---|---|
@@ -182,18 +182,8 @@ Untuk autentikasi, aplikasi dapat menggunakan `AI_GATEWAY_API_KEY` atau token OI
 
 ## Compability
 
-| Aspek | Keterangan |
-|---|---|
-| Persyaratan Node.js | AI SDK versi 7 membutuhkan Node.js versi 22 atau lebih baru. |
-| Dukungan host | Dapat digunakan pada host yang mendukung streaming Next.js. |
-| Penyedia model | Mendukung penyedia resmi, penyedia yang kompatibel dengan OpenAI, dan penyedia komunitas. |
-| Integrasi AI Gateway | Terintegrasi dalam paket `ai` ketika menggunakan ID model berbentuk `provider/model`. |
-| Autentikasi Vercel | Menggunakan token OIDC sementara secara otomatis ketika `AI_GATEWAY_API_KEY` tidak diatur pada deployment Vercel. |
-| Autentikasi host lain | Menggunakan `AI_GATEWAY_API_KEY` di sisi server untuk host lain atau proyek lokal yang tidak terhubung dengan Vercel. |
-| Token OIDC lokal | Berlaku selama 12 jam dan dapat diperbarui melalui `vercel env pull .env.local`. |
-| Model cadangan | Harus mendukung fitur yang digunakan dalam permintaan, seperti tool calling atau output terstruktur. |
-| SDK penyedia lain | AI Gateway mendukung SDK penyedia yang kompatibel melalui endpoint API-nya. |
+AI SDK 7 memerlukan Node.js versi 22 atau yang lebih baru, dapat digunakan pada berbagai host yang mendukung streaming Next.js
 
 ## Reference
 
-Vercel. (2026, December 15). *How to call AI models in your Next.js application*. Next.js. https://nextjs.org/docs/app/guides/ai-models
+Vercel. (2026). *How to call AI models in your Next.js application*. Next.js. https://nextjs.org/docs/app/guides/ai-models
