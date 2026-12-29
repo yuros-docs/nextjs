@@ -4,7 +4,7 @@ title: ISR with Cache Components
 group: Next.js
 sorts: 44
 terms: programming
-owner: Rafli Fajri Susanto - 1251170116
+owner: Rafli Fajri Susanto
 description: Dokumentasi mengenai penerapan Incremental Static Regeneration (ISR) dengan Cache Components pada Next.js yang membahas proses prerendering dan Partial Prefetching, persiapan route menggunakan generateStaticParams, proses build dan runtime, pembaruan hasil rendering, pemilihan halaman untuk prerender, serta perbandingan dengan fitur Pages Router.
 ---
 
