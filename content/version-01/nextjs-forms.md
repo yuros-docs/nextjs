@@ -4,7 +4,7 @@ title: Forms
 group: Next.js
 sorts: 42
 terms: programming
-owner: Rafli Fajri Susanto - 1251170116
+owner: Rafli Fajri Susanto
 description: Dokumentasi mengenai pembuatan formulir menggunakan Server Actions pada Next.js yang membahas cara kerja formulir, penerusan argumen tambahan, validasi formulir, penanganan pesan kesalahan, status menunggu, pembaruan optimistis, elemen formulir bersarang, serta pengiriman formulir secara terprogram.
 ---
 
