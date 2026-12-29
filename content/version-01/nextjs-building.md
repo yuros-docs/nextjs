@@ -1,11 +1,11 @@
 ---
 date: 2026-12-28T09:00:00+07:00
-title: "Building"
+title: "building"
 group: "Next.js"
 sorts: 5
-terms: "programing"
+terms: "programming"
 owner: Syaqira Putri Hardianti
-description: "What happens when the next build is run, and how to interpret the results."
+description: "Apa yang terjadi saat build berikutnya dijalankan, dan bagaimana cara menafsirkan hasilnya."
 ---
 
 ## General
@@ -33,7 +33,7 @@ Simbol tabel route: `○` Static, `●` SSG (tanpa Cache Components), `◐` Part
 
 ## Example
 
-### code snipet 1
+### code snippet 1
 
 **Menjalankan build dan debugging**
 
@@ -47,7 +47,7 @@ next build --debug-prerender
 next build --debug-build-paths="app/products/[id]/page.tsx"
 ```
 
-### code snipet 2
+### code snippet 2
 
 **Fallback streaming**
 
@@ -57,7 +57,7 @@ export default function Loading() {
 }
 ```
 
-### code snipet 3
+### code snippet 3
 
 **Prerender halaman produk yang sudah diketahui**
 
@@ -76,7 +76,7 @@ export default async function Page(props: PageProps<'/products/[id]'>) {
 }
 ```
 
-### code snipet 4
+### code snippet 4
 
 **Meng-cache data produk**
 
@@ -122,12 +122,12 @@ export default async function Page({
 - `next build` bisa berjalan bersamaan dengan `next dev`.
 - `generateStaticParams` pada Cache Components harus mengembalikan minimal satu param.
 
-## Spesifications
+## Specifications
 
 - Profil cache `default`: revalidasi 15 menit; `expireTime` bawaan 1 tahun.
 - `output: 'standalone'` untuk self-hosting; `output: 'export'` untuk situs statis.
 
-## Compability
+## Compatibility
 
 | Mode | Simbol yang muncul |
 | --- | --- |
