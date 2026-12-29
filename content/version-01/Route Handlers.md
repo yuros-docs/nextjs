@@ -172,15 +172,22 @@ Secara default, respons tidak disimpan dalam cache. Namun, metode `GET` dapat me
 
 ## Compability
 
-- **Direktori App:** Route Handlers hanya dapat digunakan di dalam direktori `app`.
-- **Direktori Pages:** Route Handlers memiliki fungsi yang setara dengan API Routes, tetapi keduanya tidak perlu digunakan secara bersamaan.
-- **File Page dan Route:** `page.js` dan `route.js` tidak dapat ditempatkan pada segmen rute yang sama.
-- **Navigasi:** Route Handlers tidak terhubung dengan navigasi sisi klien menggunakan `<Link>`. Gunakan elemen HTML `<a>` untuk menghubungkan rute.
-- **Metode HTTP:** Mendukung GET, POST, PUT, PATCH, DELETE, HEAD, dan OPTIONS.
-- **Caching:** Secara default tidak aktif dan hanya dapat diterapkan pada metode GET.
-- **Cache Components:** Route Handlers dapat menjalani proses prerendering selama tidak mengakses data yang belum di-cache atau data runtime. Penggunaan `use cache` harus ditempatkan pada fungsi terpisah, bukan langsung di dalam fungsi Route Handler.
-- **Route Context Helper:** Tersedia untuk TypeScript dan tipe parameternya dibuat melalui `next dev`, `next build`, atau `next typegen`.
+| Aspek | Keterangan |
+|---|---|
+| **Directeri App** | Route Handlers hanya dapat digunakan di dalam direktori **`App`**. |
+| **Direktori Pages** | Route Handlers memiliki fungsi yang setara dengan**Api Routes**, tetapi keduanya **tidak perlu digunakan** secara bersamaan. |
+| **File Page dan Route** | `page.js` dan `route.js` **tidak dapat ditempatkan** pada segmen ruteyang sama. |
+| **Navigasi** | Route Handlers **tidak terhubung** dengan navigasi sisi klien menggunakan `<Link>`. Gunakan elemen HTML **`<a>`** untukmenghubungan rute. |
+| **Metode HHTP** | Mendukung **GET**, **POST**, **PUT**, **PATCH**, **DELETE**, **HEAD**, dan **OPTIONS**. |
+| **Caching** | Secara default **tidak aktif** dan hanya dapat diterapkan pada metode **GET**. |
+| **Cache Components** | Route Handlers dapat menjalani proses prerenderin selam **tidak mengakses data** yang belum di-cache ataudata runtime. Pengguna `use cache` harus ditempatkan pada **fungsi terpisah**, bukan langsung didalam fungsi Route Handlers. |
+| **Route Context Helper** | Tersedia untuk **TypeScript** dan tipe parameternya dibuat melalui `next dev`, `next build`, atau `next typegen`. |
 
 ## Reference
 
 Vercel. (2026). *Route Handlers*. Next.js. https://nextjs.org/docs/app/getting-started/route-handlers
+
+
+
+
+
