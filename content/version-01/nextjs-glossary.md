@@ -1,17 +1,16 @@
-```
+
 ---
-date: 2026-12-27T09:00:00+07:00
+date: 2026-12-27T20:45:00+07:00
 title: "Glossary"
 group: "Next.js"
-sorts: "59"
+sorts: 59
 terms: "framework"
-owner: "Shafiyyah Az Zahra"
+owner: Shafiyyah Az Zahra
 description: "A glossary of common terms used throughout the Next.js documentation"
 ---
-```
+
 
 ## General
-
 Next.js Glossary merupakan dokumentasi yang menjelaskan berbagai istilah umum dalam pengembangan aplikasi menggunakan Next.js. Glosarium ini mencakup istilah yang berkaitan dengan sistem perutean (*routing*), proses penampilan halaman (*rendering*), penyimpanan sementara data (*caching*), serta berbagai fitur dan teknologi yang digunakan dalam Next.js.
 
 Adapun glosarium disusun berdasarkan urutan abjad dari A hingga V. Istilah-istilah yang dibahas meliputi:
@@ -137,22 +136,21 @@ Adapun glosarium disusun berdasarkan urutan abjad dari A hingga V. Istilah-istil
 Informasi pelengkap pada dokumen ini tidak tersedia.
 
 ## Example
-Contoh kode tidak tersedia.
+Contoh kode tidak dibahas.
 
 ## Security and Privacy
 Informasi mengenai keamanan dan privasi tidak tersedia pada glosarium.
 
 ## Technical Summary
-
 Glosarium Next.js berisi kumpulan istilah teknis yang menjelaskan konsep dan mekanisme kerja Next.js. Pembahasannya mencakup sistem perutean, rendering, caching, pengelolaan komponen React, optimasi aplikasi, serta proses komunikasi antara server dan klien.
 
 ## Spesifications
-Informasi mengenai spesisifikasi tidak tersedia ada glosarium.
+Informasi mengenai spesisifikasi tidak tersedia pada glosarium.
 
 ## Compability
-Informasi mengenai kompabilitas tidak tersedia pada glosarium.
+| Teknologi | Kompatibilitas |
+| --- | --- |
+| - | Tidak dibahas dalam materi |
 
 ## Reference
-
-
 Vercel. (2026). *Glossary*. Diakses 27 Desember 2026, dari nextjs.org: https://nextjs.org/docs/app/glossary
