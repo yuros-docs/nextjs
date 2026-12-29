@@ -3,7 +3,7 @@ date: 2026-12-28T09:00:00+07:00
 title: "Content Security Policy"
 group: "Next.js"
 sorts: 10
-terms: "programing"
+terms: "programming"
 owner: Syaqira Putri Hardianti
 description: "CSP melindungi aplikasi dari cross-site scripting (XSS), clickjacking, dan serangan injeksi kode dengan menentukan sumber konten yang diizinkan."
 ---
@@ -23,7 +23,7 @@ CSP melindungi aplikasi dari *cross-site scripting* (XSS), *clickjacking*, dan s
 
 ## Example
 
-### code snipet 1
+### code snippet 1
 
 **Nonce dengan Proxy**
 
@@ -56,7 +56,7 @@ export function proxy(request: NextRequest) {
 }
 ```
 
-### code snipet 2
+### code snippet 2
 
 **Memaksa dynamic rendering**
 
@@ -69,7 +69,7 @@ export default async function Page() {
 }
 ```
 
-### code snipet 3
+### code snippet 3
 
 **Membaca nonce**
 
@@ -90,7 +90,7 @@ export default async function Page() {
 }
 ```
 
-### code snipet 4
+### code snippet 4
 
 **Tanpa nonce**
 
@@ -119,7 +119,7 @@ module.exports = {
 }
 ```
 
-### code snipet 5
+### code snippet 5
 
 **Subresource Integrity (eksperimental)**
 
@@ -152,7 +152,7 @@ module.exports = nextConfig
 - WebAssembly memerlukan `'wasm-unsafe-eval'`.
 - SRI menambahkan atribut `integrity` berbasis hash saat build.
 
-## Compability
+## Compatibility
 
 | Versi / fitur | Catatan |
 | --- | --- |
