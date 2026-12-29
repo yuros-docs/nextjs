@@ -1,9 +1,9 @@
 ---
-date: 2026-12-28 22:39:00 +0700
+date : "2026-12-28T22:39:00+07:00"
 title: "Internationalization di Next.js"
 group: nextjs
 sorts: 5
-terms: "programming"
+terms: "framework"
 owner: "Artanti Widiastuti"
 description: "Panduan dasar menerapkan banyak bahasa di Next.js lewat pengaturan rute per locale dan file terjemahan"
 ---
@@ -116,4 +116,4 @@ const to = (l: string) => pathname.replace(/^\/[^/]+/, `/${l}`)
 
 ## Reference
 
-- Vercel. (2026, December 15). *Internationalization*. Next.js. https://nextjs.org/docs/app/guides/internationalization
+- Vercel. (2026). *Internationalization*. Retrieved December 29,2026,from https://nextjs.org/docs/app/guides/internationalization
