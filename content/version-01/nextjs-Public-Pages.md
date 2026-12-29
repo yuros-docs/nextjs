@@ -206,4 +206,4 @@ Bagian ini merupakan catatan tambahan di luar materi.
 
 ## Reference
 
-Vercel. (2026 30 Maret). *Building public pages*. Next.js Documentation. [https://nextjs.org/docs/app/guides/public-static-pages](https://nextjs.org/docs/app/guides/public-static-pages)
+Vercel. (n.d). *Building public pages*. Next.js Documentation. [https://nextjs.org/docs/app/guides/public-static-pages](https://nextjs.org/docs/app/guides/public-static-pages)
