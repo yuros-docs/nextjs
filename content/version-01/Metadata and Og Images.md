@@ -247,12 +247,14 @@ Untuk gambar OG, Next.js mendukung penggunaan file gambar statis maupun pembuata
 
 ## Compability
 
-- **Server Component:** Ekspor objek `metadata` dan fungsi `generateMetadata` hanya dapat digunakan pada Server Component.
-- **Bot dan crawler:** Metadata streaming tidak diaktifkan untuk bot dan crawler yang memerlukan metadata langsung di dalam tag `<head>`, seperti Twitterbot, Slackbot, dan Bingbot.
-- **Halaman prerendering:** Tidak menggunakan metadata streaming karena metadata sudah diselesaikan pada tahap build.
-- **File gambar OG:** Mendukung format JPG, JPEG, PNG, dan GIF.
-- **Gambar dinamis:** Dapat dibuat menggunakan file `opengraph-image.js`, `opengraph-image.ts`, atau `opengraph-image.tsx`.
-- **Properti CSS:** `ImageResponse` mendukung Flexbox dan beberapa properti CSS tertentu, tetapi tidak mendukung `display: grid`.
+| Aspek | Keterangan |
+|---|---|
+| **Server Component** | Ekspor objek `metadata` dan fungsi `generateMetadata` hanya dapat digunakan pada **Server Component**. |
+| **Bot dan Crawler** | Metadata streaming **tidak diaktifkan** untuk bot dan crawler yang memerlukan metadata langsung di dalam tag `<head>`, seperti **Twitterbot**, **Slackbot**, dan **Bingbot**. |
+| **Halaman Prerendering** | **Tidak menggunakan** metadata streaming karena metadata sudah diselesaikan pada **tahap build**. |
+| **File Gambar OG** | Mendukung format **JPG**, **JPEG**, **PNG**, dan **GIF**. |
+| **Gambar Dinamis** | Dapat dibuat menggunakan file `opengraph-image.js`, `opengraph-image.ts`, atau `opengraph-image.tsx`. |
+| **Properti CSS** | `ImageResponse` mendukung **Flexbox** dan beberapa properti CSS tertentu, tetapi **tidak mendukung** `display: grid`. |
 
 ## Reference
 
