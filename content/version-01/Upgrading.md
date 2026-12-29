@@ -92,9 +92,12 @@ Next.js menyediakan mekanisme upgrade untuk memperbarui aplikasi ke versi terbar
 
 ## Compability
 
-Perintah upgrade tersedia mulai Next.js versi 16.1.0. Pada versi sebelumnya, pembaruan dilakukan menggunakan paket @next/codemod. Proses upgrade juga dapat dilakukan menggunakan pnpm, npm, Yarn, atau Bun.
-
-Untuk menggunakan versi Canary, Next.js perlu diperbarui ke versi terbaru terlebih dahulu dan dipastikan seluruh fiturnya berjalan dengan baik.
+| Aspek | Keterangan |
+|---|---|
+| **Ketersediaan Perintah Upgrade** | Perintah `upgrade` tersedia mulai **Next.js versi 16.1.0**. |
+| **Versi Sebelumnya** | Pembaruan dilakukan menggunakan paket **`@next/codemod`**. |
+| **Dukungan Package Manager** | Proses upgrade dapat dilakukan menggunakan **pnpm**, **npm**, **Yarn**, atau **Bun**. |
+| **Penggunaan Versi Canary** | Next.js perlu diperbarui ke **versi terbaru** terlebih dahulu dan dipastikan seluruh fiturnya berjalan dengan baik. |
 
 ## Reference
 
