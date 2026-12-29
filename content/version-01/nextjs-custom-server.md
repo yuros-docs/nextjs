@@ -4,7 +4,7 @@ title: Custom Server
 group: Next.js
 sorts: 34
 terms: programing
-owner: Rafli Fajri Susanto - 1251170116
+owner: Rafli Fajri Susanto 
 description: Dokumentasi mengenai Custom Server pada Next.js yang membahas pengertian, konfigurasi, cara kerja, serta penerapannya dalam menjalankan server secara khusus sesuai kebutuhan aplikasi.
 ---
 
