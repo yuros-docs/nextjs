@@ -182,7 +182,10 @@ Untuk autentikasi, aplikasi dapat menggunakan `AI_GATEWAY_API_KEY` atau token OI
 
 ## Compability
 
-AI SDK 7 memerlukan Node.js versi 22 atau yang lebih baru, dapat digunakan pada berbagai host yang mendukung streaming Next.js
+| Aspek | Keterangan |
+|---|---|
+| **Versi Runtime** | **AI SDK 7** memerlukan **Node.js versi 22** atau yang lebih baru. |
+| **Dukungan Hosting** | Dapat digunakan pada berbagai host yang mendukung **streaming Next.js**. |
 
 ## Reference
 
