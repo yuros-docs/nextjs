@@ -144,11 +144,7 @@ export const config = {
 
 ## Security and Privacy
 
-Bagian ini merupakan catatan tambahan di luar materi.
-
-1. Jangan mengambil tujuan redirect langsung dari input pengguna tanpa validasi, karena dapat menimbulkan open redirect.
-2. Pemeriksaan di Proxy tidak cukup. Verifikasi autentikasi dan otorisasi juga di Server Action atau lapisan akses data.
-
+Materi Redirecting tidak menjelaskan aspek keamanan dan privasi secara khusus.
 ## Technical Summary
 
 1. `redirect` melempar error, sehingga dipanggil di luar blok `try`.
