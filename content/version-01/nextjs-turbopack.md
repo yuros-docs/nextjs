@@ -1,12 +1,14 @@
-```
-date: 2026-12-27T09:00:00+07:00
-title: Turbopack
-group: Next.js API Reference
+
+
+---
+date: 2026-12-27T15:36:00+07:00
+title: "Turbopack"
+group: "Next.js"
 sorts: 58
-terms: programing
+terms: "framework"
 owner: Shafiyyah Az Zahra
-description: Turbopack documentation on Next.js explaining how to set the order of CSS Modules based on the order of JavaScript imports, including the differences in behavior compared to Webpack and how to handle CSS order conflicts.
-```
+description: "Turbopack documentation on Next.js explaining how to set the order of CSS Modules based on the order of JavaScript imports, including the differences in behavior compared to Webpack and how to handle CSS order conflicts"
+---
 
 ## General
 Turbopack adalah bundler incremental yang dioptimalkan untuk JavaScript dan TypeScript, ditulis dengan Rust, dan dibangun ke dalam Next.js. Kamu bisa menggunakan Turbopack dengan Pages maupun App Router untuk pengalaman pengembangan lokal yang jauh lebih cepat.
@@ -89,7 +91,7 @@ Turbopack mendukung *magic comments* yang kompatibel dengan Webpack untuk mengat
 
 Pola (*pattern*) dapat menggunakan jalur relatif terhadap file yang mengimpor (`./`, `../`) atau jalur absolut dari root proyek (`/`).
 
-```ts
+```js
 // Relative to the importing file
 const siblings = import.meta.glob('./dir/*.js')
 const parent = import.meta.glob('../docs/*.js')
@@ -108,7 +110,7 @@ Kunci hasil selalu diurutkan secara konsisten berdasarkan perbandingan byte, buk
 
 Secara default, setiap nilai hasil `import.meta.glob` berupa fungsi yang mengembalikan `Promise`, sehingga modul dimuat ketika dibutuhkan.
 
-```ts
+```js
 const modules = import.meta.glob('./dir/*.js')
 
 for (const path in modules) {
@@ -121,7 +123,7 @@ for (const path in modules) {
 
 Gunakan `{ eager: true }` untuk memuat seluruh modul yang cocok secara langsung. Setiap nilai berisi objek modul, bukan fungsi.
 
-```ts
+```js
 const modules = import.meta.glob('./dir/*.js', { eager: true })
 
 for (const path in modules) {
@@ -133,7 +135,7 @@ for (const path in modules) {
 
 Opsi `import` digunakan untuk memilih ekspor tertentu dari setiap modul, baik dalam mode lazy maupun eager.
 
-```ts
+```js
 // Lazy: each value is () => Promise<exportValue>
 const defaults = import.meta.glob('./dir/*.js', { import: 'default' })
 
@@ -145,11 +147,11 @@ const setups = import.meta.glob('./dir/*.js', { import: 'setup', eager: true })
 
 Opsi `query` digunakan untuk menambahkan query string pada setiap permintaan impor. Opsi ini menerima string maupun objek.
 
-```ts
+```js
 const rawFiles = import.meta.glob('./dir/*.txt', { query: '?raw' })
 ```
 
-```ts
+```js
 const modules = import.meta.glob('./*.ts', {
   query: { bar: 'foo', raw: true },
 })
@@ -177,7 +179,7 @@ export default nextConfig
 
 Beberapa pola dapat digunakan sekaligus dengan memberikan array sebagai argumen pertama. Awalan `!` digunakan untuk mengecualikan file yang cocok dengan pola tersebut.
 
-```ts
+```js
 // Combine multiple directories
 const modules = import.meta.glob(['./dir/*.js', './other/*.js'])
 
@@ -189,7 +191,7 @@ const withoutTests = import.meta.glob(['./src/**/*.js', '!**/*.test.js'])
 
 Opsi `base` digunakan untuk menentukan direktori dasar pencarian yang berbeda. Kunci hasil akan menjadi relatif terhadap direktori tersebut.
 
-```ts
+```js
 const modules = import.meta.glob('**/*.md', { base: '../../content' })
 // {
 //   './alpha.md': () => import('../../content/alpha.md'),
@@ -211,7 +213,7 @@ const lazy = import.meta.glob('./dir/*.ts')
 const eager = import.meta.glob('./dir/*.ts', { eager: true })
 ```
 
-Tipe modul juga dapat ditentukan menggunakan generic:
+Tipe modul juga dapat ditentukan menggunakan `generic`:
 
 ```ts
 interface Mod {
@@ -240,7 +242,7 @@ Dependensi yang ditautkan melalui `npm link`, `yarn link`, atau `pnpm link` tida
 
 Turbopack mengatur urutan CSS Module berdasarkan urutan impor JavaScript jika belum ditentukan sebelumnya.
 
-```tsx
+```jsx
 import utilStyles from './utils.module.css'
 import buttonStyles from './button.module.css'
 
@@ -351,17 +353,17 @@ Selain itu, opsi eksperimental berikut tersedia di bawah experimental dalam next
 
 ## Example
 
-### code snipet 1
+### Code Snippet 1
 Mencari file JavaScript dan Markdown menggunakan jalur relatif maupun absolut.
-```ts
+```js
 const jsFiles = import.meta.glob('./dir/*.js')
 const docs = import.meta.glob('../docs/*.js')
 const content = import.meta.glob('/content/*.md')
 ```
 
-### code snipet 2
+### Code Snippet 2
 Memuat modul ketika diperlukan dengan memanggil fungsi yang tersedia pada setiap hasil pencarian.
-```ts
+```js
 const files = import.meta.glob('./dir/*.js')
 
 for (const path in files) {
@@ -370,9 +372,9 @@ for (const path in files) {
 }
 ```
 
-### code snipet 3
+### Code Snippet 3
 Memuat semua modul yang cocok secara langsung menggunakan opsi `eager`.
-```ts
+```js
 const files = import.meta.glob('./dir/*.js', { eager: true })
 
 for (const path in files) {
@@ -380,9 +382,9 @@ for (const path in files) {
 }
 ```
 
-### code snipet 4
+### Code Snippet 4
 Mengambil ekspor tertentu dari setiap modul menggunakan opsi `import`.
-```ts
+```js
 const defaultExports = import.meta.glob('./dir/*.js', {
   import: 'default',
 })
@@ -393,10 +395,10 @@ const setupExports = import.meta.glob('./dir/*.js', {
 })
 ```
 
-### code snipet 5
+### Code Snippet 5
 Menggabungkan beberapa pola pencarian dan mengecualikan file pengujian menggunakan tanda `!`.
 
-```ts
+```js
 const files = import.meta.glob([
   './dir/*.js',
   './other/*.js',
@@ -412,17 +414,12 @@ Turbopack merupakan bundler incremental berbasis Rust yang terintegrasi dengan N
 Turbopack mendukung JavaScript, TypeScript, React, CSS, dan berbagai fitur pengembangan lainnya. Konfigurasinya dapat diatur melalui `next.config.js` atau `next.config.ts`. Selain itu, Turbopack menyediakan API seperti `import.meta.env` dan `import.meta.glob()` untuk mendukung pengelolaan modul dan lingkungan aplikasi.
 
 ## Spesifications
-Informasi mengenai spesifikasi tidak tersedia.
+Turbopack membutuhkan binding native yang disesuaikan dengan platform tertentu. Saat ini, Turbopack mendukung macOS (Darwin) dan Windows dengan arsitektur x64 dan ARM64, serta Linux dengan glibc maupun musl pada arsitektur x64 dan ARM64.
 
-## Compability
-Turbopack membutuhkan binding native yang disesuaikan dengan platform tertentu. Saat ini, Turbopack mendukung platform berikut.
-
-| Platform | Architecture |
+## Compatibility
+| Teknologi | Kompatibilitas |
 | --- | --- |
-| macOS (Darwin) | x64, ARM64 |
-| Windows | x64, ARM64 |
-| Linux (glibc) | x64, ARM64 |
-| Linux (musl) | x64, ARM64 |
+| - | Tidak dibahas dalam materi |
 
 ## Reference
-Vercel. (2026). Turbopack. nextjs.org. Diakses 26 Desember 2026, dari https://nextjs.org/docs/app/api-reference/turbopack
+Vercel. (2026). *Turbopack*. Diakses 26 Desember 2026, dari nextjs.org: https://nextjs.org/docs/app/api-reference/turbopack
