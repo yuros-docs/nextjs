@@ -1,22 +1,22 @@
-```
-date: 2026-12-27T09:00:00+07:00
-title: Contribution Guide
-group: Next.js Architecture
+
+date: 2026-12-28T13:50:00+07:00
+title: "Contribution Guide"
+group: "Next.js"
 sorts: 64
-terms: programing
+terms: "framework"
 owner: Shafiyyah Az Zahra
-description: A guide on how to edit and contribute to Next.js documentation.
-```
+description: "A guide on how to edit and contribute to Next.js documentation"
+---
 
 ## General
 
 Docs Contribution Guide merupakan panduan yang menjelaskan cara berkontribusi dan mengedit dokumentasi Next.js. Panduan ini memberikan kesempatan kepada anggota komunitas untuk membantu meningkatkan kualitas dokumentasi melalui perbaikan kesalahan penulisan, penyempurnaan penjelasan materi, maupun penambahan topik yang belum dibahas.
 
-### Alasan untuk Berkontribusi
+### Why Contribute?
 
 Berkontribusi pada dokumentasi merupakan salah satu cara bagi pemula untuk mulai terlibat dalam proyek *open-source*. Bagi pengembang berpengalaman, kontribusi menjadi kesempatan untuk memperjelas topik yang kompleks dan berbagi pengetahuan dengan komunitas.
 
-### Cara untuk Berkontribusi
+### How to Contribute
 
 Konten dokumentasi Next.js tersedia dalam repositori Next.js. Kontributor dapat mengedit file secara langsung melalui GitHub atau melakukan *clone* repositori untuk mengedit file secara lokal.
 
@@ -56,7 +56,7 @@ Pencarian halaman dapat dilakukan melalui fitur pencarian VSCode dengan menekan 
 
 Dokumentasi App Router dan Pages Router ditempatkan pada bagian terpisah karena sebagian besar fiturnya memiliki perbedaan yang cukup besar. Namun, beberapa fitur digunakan bersama oleh keduanya.
 
-### Shared Pages (Halaman Bersama)
+### Shared Pages 
 
 Untuk menghindari duplikasi konten dan risiko ketidaksesuaian konten, kami menggunakan field `source` untuk mengambil konten dari satu halaman ke halaman lainnya. Sebagai contoh, komponen `<Link>` memiliki perilaku yang hampir sama di App dan Pages. Daripada menggandakan konten, kita dapat mengambil konten dari `app/.../link.mdx` ke dalam `pages/.../link.mdx`:
 
@@ -81,7 +81,7 @@ source: app/api-reference/components/link
 
 Dengan demikian, pengguna cukup mengedit konten di satu tempat agar perubahan tersebut diterapkan pada kedua bagian dokumentasi.
 
-### Shared Content (Konten Bersama)
+### Shared Content 
 
 Pada halaman bersama, terkadang terdapat konten yang secara khusus ditujukan untuk App Router atau Pages Router. Sebagai contoh, komponen `<Link>` memiliki properti `shallow` yang hanya tersedia di Pages, tetapi tidak tersedia di App.
 
@@ -97,7 +97,7 @@ This content will only be shown on the Pages docs.
 This content is shared between App and Pages.
 ```
 
-### Code Blocks (Blok Kode)
+### Code Blocks 
 
 Blok kode harus berisi contoh kerja minimum (*minimum working example*) yang dapat disalin dan ditempel. Artinya, kode tersebut harus dapat dijalankan tanpa konfigurasi tambahan apa pun.
 
@@ -113,7 +113,7 @@ export default function Page() {
 
 Selalu jalankan contoh kode secara lokal sebelum melakukan commit. Hal ini bertujuan untuk memastikan bahwa kode tersebut sudah diperbarui dan berfungsi dengan baik.
 
-### Language and Filename (Bahasa dan Nama File)
+### Language and Filename 
 
 Blok kode harus memiliki header yang mencantumkan bahasa pemrograman dan nama file. Sebagai contoh:
 
@@ -156,7 +156,7 @@ Saat menulis blok kode JavaScript digunakan kombinasi bahasa dan ekstensi beriku
 | File TypeScript dengan JSX | `.tsx` |
 | File TypeScript tanpa JSX | `.ts` |
 
-### TS and JS Switcher (Pengalih TS dan JS)
+### TS and JS Switcher 
 
 Tambahkan pengalih bahasa untuk beralih antara TypeScript dan JavaScript. Blok kode harus menampilkan TypeScript terlebih dahulu, kemudian versi JavaScript untuk mengakomodasi pengguna.
 
@@ -170,7 +170,7 @@ Saat ini, contoh TS dan JS ditulis secara berurutan dan dihubungkan menggunakan 
 ```
 ````
 
-### Line Highlighting (Penyorotan Baris)
+### Line Highlighting
 
 Baris kode dapat diberi sorotan. Fitur ini berguna untuk menarik perhatian pada bagian tertentu dari kode. Kita dapat menyorot baris dengan memberikan nomor pada properti `highlight`.
 
@@ -204,7 +204,7 @@ export default function Page() {
 }
 ```
 
-## Icons (Ikon)
+### Icons 
 
 Ikon berikut tersedia untuk digunakan dalam dokumentasi:
 
@@ -216,16 +216,22 @@ Ikon berikut tersedia untuk digunakan dalam dokumentasi:
 **Output:**
 Ikon yang ditampilkan adalah ikon centang dan silang.
 
-## Notes (Catatan)
+### Notes 
 
 Untuk informasi yang penting tetapi tidak bersifat kritis, gunakan catatan (*notes*). Catatan merupakan cara yang baik untuk menambahkan informasi tanpa mengalihkan perhatian pengguna dari konten utama.
 
-```mdx filename="notes.mdx"
-```
+Contohnya:
 
-### Related Links (Tautan Terkait)
+> **Good to know**: This is a single line note.
 
-**Related Links** membantu mengarahkan perjalanan belajar pengguna dengan menambahkan tautan ke langkah selanjutnya yang relevan.
+> **Good to know**:
+>
+> - We also use this format for multi-line notes.
+> - There are sometimes multiple items worth knowing or keeping in mind.
+
+### Related Links 
+
+Related Links membantu mengarahkan perjalanan belajar pengguna dengan menambahkan tautan ke langkah selanjutnya yang relevan.
 
 * Tautan akan ditampilkan dalam bentuk kartu di bawah konten utama halaman.
 * Tautan akan dibuat secara otomatis untuk halaman yang memiliki halaman turunan (*child pages*).
@@ -241,10 +247,6 @@ related:
     - app/api-reference/file-conventions/page
 ---
 ```
-
-### Notes
-
-Notes atau catatan digunakan untuk menyampaikan informasi tambahan yang penting tanpa mengalihkan perhatian pembaca dari pembahasan utama. Catatan dapat terdiri dari satu baris maupun beberapa baris.
 
 ### Diagrams
 
@@ -264,11 +266,9 @@ Dokumentasi menyediakan beberapa komponen React yang dapat digunakan, yaitu:
 
 Penggunaan HTML secara langsung dalam dokumentasi tidak diperbolehkan, kecuali tag `<details>`. Usulan komponen baru dapat diajukan melalui GitHub *issue*.
 
----
-
 ### Style Guide
 
-**Style Guide** berisi pedoman penulisan dokumentasi agar konten tetap jelas, ringkas, dan konsisten.
+Style Guide berisi pedoman penulisan dokumentasi agar konten tetap jelas, ringkas, dan konsisten.
 
 ### Page Templates
 
@@ -310,10 +310,9 @@ Panduan gaya bahasa dan penulisan meliputi:
 | `description` | Deskripsi halaman yang digunakan dalam tag `<meta name="description">` untuk keperluan SEO. |
 
 Contoh kode:
-```ts
+```yaml
 title: Page Title
 description: Page Description
-
 ```
 
 ### Metadata (Optional Fields)
@@ -325,8 +324,7 @@ description: Page Description
 | `version` | Menunjukkan tahap pengembangan, misalnya `experimental`, `legacy`, `unstable`, atau `RC`. |
 
 Contoh kode:
-```ts
-
+```yaml
 nav_title: Nav Item Title
 source: app/building-your-application/optimizing/images
 related:
@@ -334,7 +332,6 @@ related:
   links:
     - app/api-reference/components/image
 version: experimental
-
 ```
 
 ### Related Links (Nested Fields)
@@ -360,17 +357,17 @@ version: experimental
 
 ## Example
 
-### code snipet 1
+### Code Snippet 1
 Mengatur Metadata Halaman.
-```ts
+```yaml
 title: Getting Started
 description: Learn how to get started with Next.js.
 ```
 
-### code snipet 2
+### Code Snippet 2
 Mengatur metadata navigasi, sumber konten, dan tautan terkait.
 
-```ts
+```yaml
 nav_title: Image Guide
 source: app/building-your-application/optimizing/images
 related:
@@ -380,9 +377,9 @@ related:
 version: experimental
 ```
 
-### code snipet 3
+### Code Snippet 3
 Menggunakan Link untuk membuat navigasi antarhalaman.
-```ts
+```tsx
 import Link from 'next/link'
 
 export default function Page() {
@@ -390,24 +387,24 @@ export default function Page() {
 }
 ```
 
-### code snipet 4
+### Code Snippet 4
 Menggunakan switcher untuk beralih antara kode TypeScript dan JavaScript.
-```ts
+````mdx
 ```tsx filename="app/page.tsx" switcher
 export default function Page() {
   return <h1>Hello, Next.js!</h1>
 }
 ```
-```ts
+
 ```jsx filename="app/page.js" switcher
 export default function Page() {
   return <h1>Hello, Next.js!</h1>
 }
 ```
-
-### code snipet 5
+````
+### Code Snippet 5
 Menggunakan komponen Check dan Cross untuk menampilkan ikon.
-```ts
+```mdx
 <Check size={20} />
 <Cross size={20} />
 ```
@@ -421,8 +418,10 @@ Docs Contribution Guide menggunakan format MDX untuk menyusun dokumentasi Next.j
 ## Spesifications
 Informasi mengenai spesifikasi tidak tersedia pada Contribution Guide.
 
-## Compability
-Informasi mengenai kompatibilitas tidak tersedia pada Contribution Guide.
+## Compatibility
+| Teknologi | Kompatibilitas |
+| --- | --- |
+| - | Tidak dibahas dalam materi |
 
 ## Reference
 Vercel. (2026). Contribution Guide. nextjs.org. Diakses 27 Desember 2026, dari https://nextjs.org/docs/community/contribution-guide
