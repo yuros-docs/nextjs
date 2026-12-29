@@ -3,20 +3,20 @@ date: 2026-12-24T09:00:00+07:00
 title: Route Handlers
 group: Next.js
 sorts: 4
-terms: "programing"
+terms: framework
 owner: Nabila Aulia
 description: Dokumentasi mengenai penggunaan Route Handlers untuk menangani permintaan HTTP pada rute tertentu dalam aplikasi Next.js, termasuk pengaturan metode HTTP, caching, dan konteks rute.
 ---
 
 ## General
 
-### Route Handlers
+**Route Handlers**
 
 Route Handlers merupakan fitur Next.js untuk membuat fungsi khusus dalam menangani permintaan HTTP pada rute tertentu. Fitur ini menggunakan API `Request` dan `Response` dari Web API serta hanya dapat digunakan di dalam direktori `app`.
 
 Route Handlers memiliki fungsi yang setara dengan API Routes pada direktori `pages`, sehingga keduanya tidak perlu digunakan secara bersamaan.
 
-### Konvensi dan Metode HTTP
+**Konvensi dan Metode HTTP**
 
 Route Handlers dibuat menggunakan file `route.js` atau `route.ts` di dalam direktori `app`. File tersebut dapat ditempatkan pada berbagai lokasi, tetapi tidak boleh berada pada segmen rute yang sama dengan `page.js`.
 
@@ -24,7 +24,7 @@ Next.js mendukung tujuh metode HTTP, yaitu `GET`, `POST`, `PUT`, `PATCH`, `DELET
 
 Selain API `Request` dan `Response`, Next.js juga menyediakan `NextRequest` dan `NextResponse` yang memiliki fitur tambahan untuk menangani kebutuhan lebih kompleks.
 
-### Caching
+**Caching**
 
 Secara default, Route Handlers tidak menyimpan respons ke dalam cache. Namun, caching dapat diaktifkan khusus untuk metode `GET` melalui konfigurasi `dynamic = 'force-static'`. Metode HTTP lainnya tidak mendukung caching.
 
@@ -32,23 +32,23 @@ Ketika Cache Components diaktifkan, Route Handlers dengan metode `GET` dapat men
 
 Konfigurasi `dynamic` tidak dapat digunakan ketika Cache Components diaktifkan. Dalam kondisi tersebut, mekanisme caching menggunakan `use cache` dan `cacheLife()`.
 
-### Penangan Rute Khusus
+**Penangan Rute Khusus**
 
 Route Handlers khusus, seperti `sitemap.ts`, `opengraph-image.tsx`, dan `icon.tsx`, serta file metadata lainnya, secara default bersifat statis. Sifat tersebut dapat berubah jika menggunakan API yang bergantung pada waktu permintaan atau konfigurasi dinamis.
 
-### Resolusi Rute
+**Resolusi Rute**
 
 Route Handlers tidak terhubung dengan sistem layout maupun navigasi sisi klien seperti `page`. Untuk menghubungkannya, gunakan elemen HTML biasa seperti `<a>`, bukan komponen `<Link>`.
 
 File `route.js` dan `page.js` tidak boleh berada pada segmen rute yang sama karena salah satunya akan mengambil alih penanganan rute tersebut. Route Handlers dapat digunakan pada rute berbeda, termasuk di dalam segmen dinamis.
 
-### Route Context Helper
+**Route Context Helper**
 
 Dalam TypeScript, helper `RouteContext` dapat digunakan untuk menentukan tipe parameter `context` pada Route Handler. Helper ini membantu memberikan tipe data yang sesuai ketika mengakses parameter rute.
 
 Tipe parameter dapat diakses melalui `ctx.params` yang berbentuk Promise. Tipe tersebut dibuat secara otomatis ketika menjalankan `next dev`, `next build`, atau `next typegen`.
 
-## Attributes
+## Attribute
 
 | Komponen/Properti       | Fungsi |
 | ----------------------- | ------ |
@@ -152,7 +152,7 @@ Route Handlers digunakan untuk menangani permintaan HTTP melalui file `route.js`
 
 Secara default, respons tidak disimpan dalam cache. Namun, metode `GET` dapat menggunakan konfigurasi caching. Ketika Cache Components diaktifkan, proses prerendering dan penggunaan `use cache` pada fungsi terpisah dapat membantu menghasilkan respons statis.
 
-## Specifications
+## Spesifications
 
 | Aspek                         | Spesifikasi |
 | ----------------------------- | ----------- |
@@ -170,7 +170,7 @@ Secara default, respons tidak disimpan dalam cache. Namun, metode `GET` dapat me
 | Route Context Helper           | `RouteContext` untuk menentukan tipe parameter konteks rute. |
 | Proses prerendering             | Berhenti ketika mengakses data runtime atau data yang belum di-cache. |
 
-## Compatibility
+## Compability
 
 - **Direktori App:** Route Handlers hanya dapat digunakan di dalam direktori `app`.
 - **Direktori Pages:** Route Handlers memiliki fungsi yang setara dengan API Routes, tetapi keduanya tidak perlu digunakan secara bersamaan.
@@ -183,4 +183,4 @@ Secara default, respons tidak disimpan dalam cache. Namun, metode `GET` dapat me
 
 ## Reference
 
-Vercel. (2026, December 15). *Route Handlers*. Next.js. https://nextjs.org/docs/app/getting-started/route-handlers
+Vercel. (2026). *Route Handlers*. Next.js. https://nextjs.org/docs/app/getting-started/route-handlers
