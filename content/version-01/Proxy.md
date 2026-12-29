@@ -3,7 +3,7 @@ date: 2026-12-24T09:00:00+07:00
 title: Proxy
 group: Next.js
 sorts: 5
-terms: "programing"
+terms: framework
 owner: Nabila Aulia
 description: Proxy merupakan fitur Next.js yang memungkinkan kode dijalankan sebelum permintaan selesai diproses. Fitur ini dapat digunakan untuk mengatur respons, seperti melakukan rewrite, redirect, mengubah header, atau memberikan respons secara langsung.
 ---
@@ -28,7 +28,7 @@ File Proxy menggunakan nama `proxy.ts` atau `proxy.js` dan ditempatkan di direkt
 
 Fungsi Proxy dapat diekspor menggunakan *named export* atau *default export*. Objek konfigurasi `config` bersifat opsional dan dapat menggunakan properti `matcher` untuk menentukan rute yang akan diproses oleh Proxy.
 
-## Attributes
+## Attribute
 
 | Komponen/Properti       | Fungsi |
 | ----------------------- | ------ |
@@ -136,7 +136,7 @@ Proxy dapat digunakan untuk melakukan pemeriksaan awal (*optimistic checks*), se
 
 Proxy merupakan fitur Next.js yang menjalankan kode sebelum permintaan selesai diproses. Fitur ini dapat mengatur pengalihan, penulisan ulang URL, perubahan header, dan memberikan respons secara langsung. Proxy menggunakan satu fungsi utama dalam file `proxy.ts` atau `proxy.js`, dengan konfigurasi `matcher` untuk menentukan rute yang akan diproses.
 
-## Specifications
+## Spesifications
 
 | Aspek                        | Spesifikasi |
 | ---------------------------- | ----------- |
@@ -163,4 +163,4 @@ Dalam penggunaannya, Proxy memiliki beberapa batasan. Fitur ini tidak dirancang 
 
 ## Reference
 
-Vercel. (2026, October 29). *proxy*. Next.js. https://nextjs.org/docs/app/api-reference/file-conventions/proxy
+Vercel. (2026). *proxy.js*. Next.js. https://nextjs.org/docs/app/api-reference/file-conventions/proxy
