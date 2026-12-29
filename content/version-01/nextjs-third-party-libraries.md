@@ -3,7 +3,7 @@ date: 2026-12-28T09:00:00+07:00
 title: "Third Party Libraries"
 group: "Next.js"
 sorts: 1
-terms: "programing"
+terms: "framework"
 owner: "Hairunisa Aulia Daulay"
 description: "Cara memakai library pihak ketiga secara efisien di Next.js"
 ---
