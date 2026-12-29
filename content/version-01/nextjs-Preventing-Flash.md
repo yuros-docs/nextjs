@@ -3,7 +3,7 @@ date: 2026-12-28T09:00:00+07:00
 title: "Preventing Flash Before Hydration"
 group: "nextjs"
 sorts: 4
-terms: "programing"
+terms: "framework"
 owner: Ahlaa umniyyati
 description: "Panduan mencegah kedipan tampilan sebelum hydration pada Next.js, termasuk pengelolaan stylesheet, font, dan state yang hanya tersedia di sisi client."
 ---
@@ -400,5 +400,5 @@ Preventing Flash bekerja dengan memastikan bahwa aset dan nilai yang diperlukan 
 
 ## Reference
 
-Vercel. (2026, December 15). *How to prevent flash before hydration*. Next.js Documentation. https://nextjs.org/docs/app/guides/preventing-flash-before-hydration
+Vercel. (n.d.). *How to prevent flash before hydration*. Next.js Documentation. https://nextjs.org/docs/app/guides/preventing-flash-before-hydration
 
