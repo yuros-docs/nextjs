@@ -1,9 +1,9 @@
 ---
-date: 2026-12-28 21:58:00 +0700
+date : "2026-12-28T21:58:00+07:00"
 title: "Membangun Aplikasi Interaktif di Next.js"
 group: nextjs
 sorts: 4
-terms: "programming"
+terms: "framework"
 owner: "Artanti Widiastuti"
 description: "Cara membuat respons aplikasi terasa lebih cepat lewat Server Functions, transition, dan optimistic UI"
 ---
@@ -12,7 +12,7 @@ description: "Cara membuat respons aplikasi terasa lebih cepat lewat Server Func
 
 Ketika sebuah aksi pengguna perlu diproses di server, hasilnya tentu tidak langsung muncul detik itu juga. Sambil menunggu respons balik, ada baiknya aplikasi menampilkan semacam umpan balik supaya pengguna tidak kebingungan melihat data lama atau ragu apakah yang mereka klik benar benar masuk
 
-Pendekatan dasarnya:
+Pendekatan dasar:
 
 - Alirkan data yang lambat secara bertahap menggunakan `<Suspense>`.
 - Perbarui tampilan lebih dulu sebelum server selesai merespons (*optimistic UI*).
@@ -134,4 +134,4 @@ Catatan tambahan untuk sisi keamanan:
 
 ## Reference
 
-- Vercel. (2026, December 15). *Building interactive apps*. Next.js. https://nextjs.org/docs/app/guides/interactive-apps
+- Vercel. (2026). *Building interactive apps*. Retrieved December 28,2026,from https://nextjs.org/docs/app/guides/interactive-apps
