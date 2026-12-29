@@ -4,7 +4,7 @@ title: Data Security
 group: Next.js
 sorts: 36
 terms: programming
-owner: Rafli Fajri Susanto - 1251170116
+owner: Rafli Fajri Susanto
 description: Dokumentasi mengenai keamanan data pada Next.js yang membahas pendekatan pengambilan data, pengelolaan akses data, keamanan Server Components dan Client Components, validasi input, autentikasi dan otorisasi, perlindungan Server Actions, enkripsi, serta audit keamanan aplikasi.
 ---
 
