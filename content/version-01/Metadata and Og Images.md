@@ -3,50 +3,50 @@ date: 2026-12-24T09:00:00+07:00
 title: Metadata and OG Images
 group: Next.js
 sorts: 3
-terms: "programing"
+terms: framework
 owner: Nabila Aulia
 description: Dokumentasi mengenai pengaturan metadata dan gambar Open Graph pada aplikasi Next.js, baik secara statis maupun dinamis, untuk membantu meningkatkan SEO dan tampilan pratinjau ketika tautan website dibagikan.
 ---
 
 ## General
 
-### Metadata dan Gambar OG
+**Metadata dan Gambar OG**
 
 Metadata API merupakan fitur Next.js untuk mengatur informasi aplikasi atau halaman web. Fitur ini membantu meningkatkan SEO dan tampilan pratinjau ketika tautan website dibagikan. Pengaturannya dapat dilakukan melalui objek `metadata`, fungsi `generateMetadata`, atau konvensi file khusus. Ekspor `metadata` dan `generateMetadata` hanya dapat digunakan pada Server Component.
 
-### Bidang Default
+**Bidang Default**
 
 Next.js secara otomatis menambahkan dua tag metadata pada setiap halaman, yaitu `meta charset` untuk mengatur pengkodean karakter dan `meta viewport` untuk menyesuaikan tampilan website dengan ukuran layar perangkat.
 
-### Metadata Statis dan Dinamis
+**Metadata Statis dan Dinamis**
 
 Metadata statis diatur melalui objek `metadata` pada file `layout.js` atau `page.js`. Sementara itu, metadata dinamis menggunakan fungsi `generateMetadata` untuk menghasilkan informasi berdasarkan data tertentu, seperti judul dan deskripsi halaman buku atau artikel.
 
-### Metadata Streaming dan Cache
+**Metadata Streaming dan Cache**
 
 Metadata streaming memungkinkan konten halaman ditampilkan lebih dahulu tanpa harus menunggu metadata selesai diproses. Fitur ini tidak berlaku untuk bot dan crawler tertentu serta halaman yang sudah melalui proses prerendering.
 
 Untuk menghindari pengambilan data yang sama secara berulang dalam proses rendering, Next.js dapat menggunakan fungsi `cache` dari React. Fungsi ini membantu menggunakan kembali hasil pengambilan data dalam proses rendering yang sama.
 
-### Metadata Berbasis File
+**Metadata Berbasis File**
 
 Next.js menyediakan file khusus untuk mengatur metadata, seperti `favicon.ico`, `apple-icon.jpg`, `icon.jpg`, `opengraph-image.jpg`, `twitter-image.jpg`, `robots.txt`, dan `sitemap.xml`. File tersebut dapat digunakan untuk mengatur ikon website, gambar pratinjau, serta informasi bagi mesin pencari.
 
-### Favicon
+**Favicon**
 
 Favicon merupakan ikon identitas website yang biasanya muncul pada tab browser, bookmark, dan hasil pencarian. Untuk menggunakannya, tambahkan file `favicon.ico` pada direktori `app` aplikasi.
 
-### Gambar Open Graph
+**Gambar Open Graph**
 
 Gambar Open Graph (OG) digunakan sebagai pratinjau website ketika tautannya dibagikan melalui media sosial atau aplikasi pesan. Gambar statis dapat ditambahkan melalui file `opengraph-image.jpg` pada direktori utama atau direktori halaman tertentu.
 
 Next.js juga mendukung gambar Twitter melalui file `twitter-image.jpg`. Format gambar yang didukung meliputi JPG, JPEG, PNG, dan GIF.
 
-### Gambar Open Graph Dinamis
+**Gambar Open Graph Dinamis**
 
 `ImageResponse` memungkinkan pembuatan gambar berdasarkan data tertentu menggunakan JSX dan CSS. Fitur ini dapat digunakan untuk menghasilkan gambar OG yang berbeda pada setiap halaman. ImageResponse mendukung Flexbox dan beberapa properti CSS lainnya, tetapi tidak mendukung seluruh properti CSS, seperti `display: grid`.
 
-## Attributes
+## Attribute
 
 | Komponen/Properti   | Fungsi |
 | ------------------- | ------ |
@@ -226,7 +226,7 @@ Metadata dapat diproses secara streaming pada halaman dinamis, sedangkan fungsi 
 
 Untuk gambar OG, Next.js mendukung penggunaan file gambar statis maupun pembuatan gambar dinamis menggunakan `ImageResponse`. Hasil gambar dinamis dapat disesuaikan dengan data halaman serta properti CSS yang didukung.
 
-## Specifications
+## Spesifications
 
 | Aspek                                      | Spesifikasi |
 | ------------------------------------------ | ----------- |
@@ -245,7 +245,7 @@ Untuk gambar OG, Next.js mendukung penggunaan file gambar statis maupun pembuata
 | Teknologi pembuatan gambar                 | `@vercel/og`, `satori`, dan `resvg`. |
 | Dukungan CSS                               | Flexbox dan beberapa properti CSS tertentu. `display: grid` tidak didukung. |
 
-## Compatibility
+## Compability
 
 - **Server Component:** Ekspor objek `metadata` dan fungsi `generateMetadata` hanya dapat digunakan pada Server Component.
 - **Bot dan crawler:** Metadata streaming tidak diaktifkan untuk bot dan crawler yang memerlukan metadata langsung di dalam tag `<head>`, seperti Twitterbot, Slackbot, dan Bingbot.
@@ -256,4 +256,4 @@ Untuk gambar OG, Next.js mendukung penggunaan file gambar statis maupun pembuata
 
 ## Reference
 
-Vercel. (2026, Agustus 25). *Metadata and OG images*. Next.js. https://nextjs.org/docs/app/getting-started/metadata-and-og-images
+Vercel. (2026). *Metadata and OG images*. Next.js. https://nextjs.org/docs/app/getting-started/metadata-and-og-images
