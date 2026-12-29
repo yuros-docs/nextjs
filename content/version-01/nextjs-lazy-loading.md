@@ -1,5 +1,5 @@
 ---
-date: 2026-12-28 00:39:00 +0700
+date: 2026-12-29 00:39:00 +0700
 title: "Lazy Loading di Next.js"
 group: "nextjs"
 sorts: 8
