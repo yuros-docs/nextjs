@@ -424,4 +424,4 @@ Informasi mengenai spesifikasi tidak tersedia pada Contribution Guide.
 | - | Tidak dibahas dalam materi |
 
 ## Reference
-Vercel. (2026). *Contribution Guide*. Diakses 27 Desember 2026, dari nextjs.org: https://nextjs.org/docs/community/contribution-guide
+Vercel. (2026). *Contribution Guide*. Diakses 28 Desember 2026, dari nextjs.org: https://nextjs.org/docs/community/contribution-guide
