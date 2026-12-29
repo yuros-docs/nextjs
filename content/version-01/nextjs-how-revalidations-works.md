@@ -4,7 +4,7 @@ title: How Revalidation Works
 group: Next.js
 sorts: 43
 terms: programming
-owner: Rafli Fajri Susanto - 1251170116
+owner: Rafli Fajri Susanto
 description: Dokumentasi mengenai cara kerja revalidasi pada Next.js yang membahas model revalidasi berdasarkan waktu dan sesuai permintaan, bagian yang mengalami revalidasi, arsitektur sistem tag, pertimbangan penggunaan banyak instans, pola penerapan untuk platform, serta penurunan kinerja secara terkendali.
 ---
 
