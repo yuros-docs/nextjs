@@ -1,20 +1,20 @@
 ---
-date: 2026-12-28 15:00:00 +0700
-title: Incremental Static Regeneration (ISR)
-group: next.js
-sorts: 1
-terms: programing
-owner: Artanti Widiastuti
-description: Memperbarui halaman statis tanpa build ulang seluruh situs
+date : "2026-12-28T15:00:00+07:00"
+title: "Incremental Static Regeneration (ISR)"
+group: "next.js"
+sorts: "1"
+terms: "framework"
+owner: "Artanti Widiastuti"
+description: "Memperbarui halaman statis tanpa build ulang seluruh situs"
 ---
 
-# ISR (Incremental Static Regeneration)
-### General
+## General
 ISR dapat membuat halaman statis diperbarui tanpa perlu membangun ulang seluruh situs. Pengunjung menerima halaman langsung dari cache, sementara versi baru dibuat di latar belakang.Prosesnya sebagai berikut: 
 selama tahap pembangunan (build phase), halaman-halaman dibuat terlebih dahulu (pre-generated) dan disimpan di cache. Setelah interval revalidasi berlalu, pengunjung berikutnya tetap menerima versi yang ada di cache (versi lama), sementara versi baru dibuat di latar belakang. Pengunjung selanjutnya kemudian akan melihat konten yang telah diperbarui.Selain pembaruan berbasis waktu, cache dapat divalidasi ulang secara manual—baik untuk jalur halaman tertentu (`revalidatePath`) maupun melalui tag data (`revalidateTag`). Jika proses pembuatan ulang (regeneration) gagal, versi terakhir yang berhasil dibuat akan tetap digunakan.
 
 
-### Atribute 
+## Attribute 
+
 **revalidate**: selang waktu (detik) sebelum halaman boleh dibuat ulang
 
 **generateStaticParams**: daftar halaman yang dibuat saat build
@@ -23,7 +23,7 @@ selama tahap pembangunan (build phase), halaman-halaman dibuat terlebih dahulu (
 
 **revalidateTag**: membatalkan cache berdasarkan label data
 
-### Example
+## Example
 **Code snipet 1**
 
 Halaman dinamis dengan ISR (app/blog/[id]/page.tsx)
@@ -113,16 +113,14 @@ Log fetch untuk memeriksa cache (next.config.ts)
 logging: { fetches: { fullUrl: true } },
 
 ```
-
-### Security and Privacy
+## Security and Privacy
 halaman yang di-cache dapat dilihat oleh siapa saja, halaman tersebut tidak boleh memuat informasi pribadi apa pun. Dalam penerapan di dunia nyata, proses validasi ulang juga harus dibatasi hanya untuk pengguna yang berwenang.
 
-### Technical Summary
-
+## Technical Summary
 
 Selama halaman baru belum siap,yang ditampilkan tetap versi lama.Jika pembaruan gagal,hasil terakhir yang berhasil masih dipakai
 
-### Spesifications
+## Spesifications
 Next.js 16.5.3 (versi yang dipakai)
 
 App Router
@@ -131,7 +129,7 @@ Node.js 20.9 atau lebih baru
 
 Runtime Node.js; cacheComponents tidak aktif
 
-### Compability
+## Compability
 
 | Lingkungan | Dukungan |
 | --- | --- |
@@ -141,7 +139,7 @@ Runtime Node.js; cacheComponents tidak aktif
 
 
 
-### Reference
-- Vercel. (2026, October 14). *How to implement Incremental Static Regeneration (ISR)*. Next.js. https://nextjs.org/docs/app/guides/incremental-static-regeneration
+## Reference
+- Vercel. (2026). *How to implement Incremental Static Regeneration (ISR)*. Retrieved December 27,2026,from  https://nextjs.org/docs/app/guides/incremental-static-regeneration
 
 
