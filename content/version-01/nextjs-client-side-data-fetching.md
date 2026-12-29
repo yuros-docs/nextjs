@@ -1,8 +1,8 @@
 
 ---
 date: 2026-12-24T09:00:00+07:00
-title: "title"
-group: ""
+title: "client-side data fetching"
+group: "next.js"
 sorts: 9
 terms: "programming"
 owner: Syaqira Putri Hardianti 
