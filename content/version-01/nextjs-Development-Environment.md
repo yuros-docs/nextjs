@@ -1,5 +1,5 @@
 ---
-date: 2026-12-28 01:09:00 +0700
+date: 2026-12-29 01:09:00 +0700
 title: "Optimasi Lingkungan Development Lokal di Next.js"
 group: "nextjs"
 sorts: 9
