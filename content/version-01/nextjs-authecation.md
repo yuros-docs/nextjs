@@ -3,7 +3,7 @@ date: 2026-12-28T09:00:00+07:00
 title: "Authentication"
 group: "Next.js"
 sorts: 2
-terms: "programing"
+terms: "programming"
 owner: Syaqira Putri Hardianti
 description: "How to implement authentication in a Next.js application."
 ---
@@ -30,7 +30,7 @@ Untuk keamanan dan kesederhanaan, dokumentasi menyarankan memakai pustaka autent
 
 ## Example
 
-### code snipet 1
+### code snippet 1
 
 **Validasi form pendaftaran**
 
@@ -50,7 +50,7 @@ export const SignupFormSchema = z.object({
 })
 ```
 
-### code snipet 2
+### code snippet 2
 
 **Enkripsi dan dekripsi sesi**
 
@@ -81,7 +81,7 @@ export async function decrypt(session: string | undefined = '') {
 }
 ```
 
-### code snipet 3
+### code snippet 3
 
 **Menyimpan sesi ke cookie**
 
@@ -105,7 +105,7 @@ export async function createSession(userId: string) {
 }
 ```
 
-### code snipet 4
+### code snippet 4
 
 **Data Access Layer (DAL)**
 
@@ -130,7 +130,7 @@ export const verifySession = cache(async () => {
 })
 ```
 
-### code snipet 5
+### code snippet 5
 
 **Pemeriksaan optimistik dengan Proxy**
 
@@ -171,12 +171,12 @@ export const config = {
 - Proxy hanya membaca cookie; jangan query database di sana.
 - `cache` dari React hanya melakukan deduplikasi dalam satu proses render.
 
-## Spesifications
+## Specifications
 
 - Kunci rahasia: `openssl rand -base64 32`, disimpan di `SESSION_SECRET`.
 - Contoh algoritma: HS256, masa berlaku 7 hari.
 
-## Compability
+## Compatibility
 
 | Kategori | Pilihan |
 | --- | --- |
