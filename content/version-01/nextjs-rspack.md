@@ -1,11 +1,13 @@
 ```
-date: 2026-12-28T13:40:00+07:00
-title: Rspack 
-group: Next.js Community
-sorts: 65
-terms: programing
-owner: Shafiyyah Az Zahra
-description: Documentation about integrating Rspack with Next.js through community-developed plugins, covering its experimental status, feedback channels, and resources to get started.
+---
+date: 2026-12-28T09:00:00+07:00
+title: "Rspack"
+group: "Next.js Community"
+sorts: "65"
+terms: "framework"
+owner: "Shafiyyah Az Zahra"
+description: "Documentation about integrating Rspack with Next.js through community-developed plugins, covering its experimental status, feedback channels, and resources to get started"
+---
 ```
 
 ## General
@@ -30,4 +32,4 @@ Informasi mengenai spesifikasi tidak tersedia pada Rspack.
 Informasi mengenai kompabilitas tidak tersedia pada Rspack.
 
 ## Reference
-Vercel. (2025). Rspack Integration. nextjs.org. Diakses 27 Desember 2026, dari https://nextjs.org/docs/community/rspack
+Vercel. (2025). *Rspack Integration*. Diakses 27 Desember 2026, dari nextjs.org: https://nextjs.org/docs/community/rspack
