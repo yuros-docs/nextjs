@@ -3,7 +3,7 @@ date: 2026-12-29T09:00:00+07:00
 title: "Redirecting"
 group: "nextjs"
 sorts: 8
-terms: "programing"
+terms: "Framework"
 owner: Ahlaa Umniyyati
 description: "Penjelasan mengenai cara menangani pengalihan (redirect) pada Next.js."
 ---
