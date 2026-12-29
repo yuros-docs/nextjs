@@ -1,9 +1,9 @@
 ---
-date: 2026-12-29 02:00:00 +0700
+date: 2026-12-29T02:00:00+07:00
 title: Cara menggunakan Markdown dan MDX di Next.js
 group: "nextjs"
 sorts: 11
-terms: "programming"
+terms: "framework"
 owner: "Artanti Widiastuti"
 description: "Panduan mengatur MDX dan merender konten markdown di aplikasi Next.js"
 ---
@@ -131,4 +131,4 @@ declare module '*.mdx' {
 
 ## Reference
 
-- Vercel. (2026, November 23). *How to use markdown and MDX in Next.js*. Next.js. https://nextjs.org/docs/app/guides/mdx
+- Vercel. (2026). *How to use markdown and MDX in Next.js*. Retrieved December 29,2026,from https://nextjs.org/docs/app/guides/mdx
