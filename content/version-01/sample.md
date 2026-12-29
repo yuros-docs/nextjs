@@ -173,7 +173,9 @@ Komponen `Image` pada Next.js digunakan untuk mengoptimalkan penggunaan gambar p
 
 ## Compability
 
-Fungsi `dynamic import()` dijalankan di dalam **Server Component**.
+| Aspek | Keterangan |
+|---|---|
+| Lingkungan Eksekusi | Fungsi `dynamic import()` dijalankan di dalam **Server Component**. |
 
 ## Reference
 
