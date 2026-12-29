@@ -155,11 +155,14 @@ Proxy merupakan fitur Next.js yang menjalankan kode sebelum permintaan selesai d
 
 ## Compability
 
-Proxy tersedia pada Next.js 16 sebagai pengganti Middleware. File Proxy dapat ditempatkan di direktori utama proyek atau direktori `src`, sejajar dengan direktori `app` atau `pages`. Fungsi Proxy mendukung penggunaan *named export* maupun *default export*, serta pengaturan jalur melalui `matcher`.
-
-Proxy menggunakan Node.js Runtime secara default. Pengaturan `runtime` tidak tersedia dalam file Proxy dan akan menghasilkan error jika ditambahkan.
-
-Dalam penggunaannya, Proxy memiliki beberapa batasan. Fitur ini tidak dirancang untuk pengambilan data yang membutuhkan waktu lama, pengelolaan sesi secara menyeluruh, maupun penanganan otorisasi. Direktif `use cache` dan `use server` juga tidak dapat digunakan di dalam Proxy.
+| Aspek | Keterangan |
+|---|---|
+| **Ketersediaan Versi** | **Proxy** tersedia pada **Next.js 16** sebagai pengganti **Middleware**. |
+| **Lokasi File** | Dapat ditempatkan di **direktori utama proyek** atau **direktori `src`**, sejajar dengan direktori `app` atau `pages`. |
+| **Jenis Ekspor & Rute** | Mendukung ***named export*** maupun ***default export***, serta pengaturan jalur melalui **`matcher`**. |
+| **Runtime Default** | Menggunakan **Node.js Runtime** secara default; pengaturan `runtime` **tidak tersedia** dan akan **menghasilkan error** jika ditambahkan. |
+| **Batasan Penggunaan** | **Tidak dirancang** untuk pengambilan data yang membutuhkan waktu lama, pengelolaan sesi secara menyeluruh, maupun penanganan otorisasi. |
+| **Batasan Direktif** | Direktif `use cache` dan `use server` **tidak dapat digunakan** di dalam Proxy. |
 
 ## Reference
 
