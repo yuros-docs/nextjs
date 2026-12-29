@@ -445,4 +445,5 @@ module.exports = {
 | Ekspor statis             | Server Actions perlu diganti API eksternal dan header dipindahkan ke proxy. |
 ## Reference
 
-Vercel. (n.d.). Progressive Web Apps (PWA). Next.js Documentation. https://nextjs.org/docs/app/guides/progressive-web-apps
+Vercel. (n.d.). Progressive Web Apps (PWA). 
+Next.js Documentation. https://nextjs.org/docs/app/guides/progressive-web-apps
