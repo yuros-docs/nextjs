@@ -1,9 +1,9 @@
 ---
-date: 2026-12-28T17:26:31+07:00
+date : "2026-12-28T17:26:31+07:00"
 title: "Instant Navigation Next.js"
 group: nextjs
 sorts: 2
-terms: "programming"
+terms: "framework"
 owner: "Artanti Widiastuti"
 description: "Panduan membuat perpindahan halaman di Next.js ketika menggunakan Cache Components, Suspense, dan Partial Prefetching"
 ---
@@ -147,4 +147,4 @@ await instant(page, async () => {
 
 ## Reference
 
-- Vercel. (2026, December 2). *Ensuring instant navigations*. Next.js. https://nextjs.org/docs/app/guides/instant-navigation
+- Vercel. (2026). *Ensuring instant navigations*.Retrieved December 28,2026,from https://nextjs.org/docs/app/guides/instant-navigation
