@@ -28,7 +28,7 @@ Informasi mengenai ringkasan teknis tidak tersedia pada Rspack.
 ## Spesifications
 Informasi mengenai spesifikasi tidak tersedia pada Rspack.
 
-## Compability
+## Compatibility
 | Teknologi | Kompatibilitas |
 | --- | --- |
 | - | Tidak dibahas dalam materi |
