@@ -1,9 +1,9 @@
 ---
-date: 2026-12-28 23:37:00 +0700
+date : "2026-12-28T23:37:00+07:00"
 title: "JSON-LD di Next.js"
 group: "nextjs"
 sorts: 6
-terms: "programming"
+terms: "framework"
 owner: "Artanti Widiastuti"
 description: "Panduan memasang data terstruktur JSON-LD agar konten halaman mudah dibaca mesin pencari maupun AI"
 ---
@@ -115,4 +115,4 @@ const breadcrumb: WithContext<BreadcrumbList> = {
 
 ## Reference
 
-- Vercel. (2026, March 2). *How to implement JSON-LD in your Next.js application*. Next.js. https://nextjs.org/docs/app/guides/json-ld
+- Vercel. (2026). *How to implement JSON-LD in your Next.js application*.Retrieved December 29,2026,from https://nextjs.org/docs/app/guides/json-ld
