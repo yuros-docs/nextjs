@@ -3,7 +3,7 @@ date: 2026-12-28T09:00:00+07:00
 title: "Directives"
 group: "Next.js"
 sorts: 5
-terms: "programing"
+terms: "framework"
 owner: "Hairunisa Aulia Daulay"
 description: "Penjelasan use client, use server, dan use cache"
 ---
