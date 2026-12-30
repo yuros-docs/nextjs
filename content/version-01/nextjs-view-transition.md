@@ -3,7 +3,7 @@ date: 2026-12-28T09:00:00+07:00
 title: "View Transitions"
 group: "Next.js"
 sorts: 4
-terms: "programing"
+terms: "framework"
 owner: "Hairunisa Aulia Daulay"
 description: "Animasi perpindahan antarhalaman di Next.js"
 ---
