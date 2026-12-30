@@ -3,7 +3,7 @@ date: 2026-12-28T09:00:00+07:00
 title: "Configuration"
 group: "Next.js"
 sorts: 9
-terms: "programing"
+terms: "framework"
 owner: "Hairunisa Aulia Daulay"
 description: "Pengaturan aplikasi lewat next.config.js"
 ---
