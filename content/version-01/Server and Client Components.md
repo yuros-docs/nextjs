@@ -1,9 +1,9 @@
 ---
-date: 2026-12-24T09:00:00+07:00
+date: 2026-12-29T09:00:00+07:00
 title: "Komponen Server dan Klien"
 group: "Next.js"
-sorts: 1
-terms: "programing"
+sorts: 5
+terms: "framework"
 owner: Ika Rahmawati
 description: "Berisi Penjelasan tentang Komponen Server dan Klien"
 ---
