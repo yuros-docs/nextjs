@@ -136,7 +136,20 @@ Adapun glosarium disusun berdasarkan urutan abjad dari A hingga V. Istilah-istil
 Informasi pelengkap pada dokumen ini tidak tersedia.
 
 ## Example
-Contoh kode tidak dibahas karena dokumen ini hanya membahas tentang glosarium istilah yang digunakan pada Next.js.
+###  Code Snippet 1
+null
+
+###  Code Snippet 2
+null
+
+###  Code Snippet 3
+null
+
+###  Code Snipet 4
+null
+
+###  Code Snippet 5
+null
 
 ## Security and Privacy
 Informasi mengenai keamanan dan privasi tidak tersedia pada glosarium.
