@@ -1,10 +1,12 @@
-Date: 2026-12-24T09:00:00+07:00
-Title: Caching
-Group: Next.js
-Sorts: 1
-Terms: 
-Owner: Ika Rahmawati
-Description: Menjelaskan tentang Caching di next js
+---
+date: 2026-12-24T09:00:00+07:00
+title: "Caching"
+group: "Next.js"
+sorts: 1
+terms: "programing"
+owner: Ika Rahmawati
+description: "Menjelaskan tentang Caching di next js"
+---
 
 ## General
 Caching merupakan teknik menyimpan hasil pengambilan data dan komputasi lainnya agar permintaan yang sama dapat dilayani lebih cepat tanpa mengulang prosesnya.
@@ -67,10 +69,13 @@ Pada rute dinamis, URL yang terdaftar di generateStaticParams di-prerender saat 
 Bot dan Crawler
 Dengan Partial Prerendering, metadata dapat bersifat dinamis dan dialirkan setelah shell statis. Sebagian bot dan crawler tidak dapat menangani hal ini karena metadata harus ada di tag <head>. Next.js mengenalinya melalui user agent, lalu merender halaman secara dinamis. Oleh karena itu, sumber data yang tersedia saat build juga harus tersedia saat permintaan agar bot tidak menerima kesalahan 500.
 
-
+## Attribute
+Tidak ada pembahasan khusus pada materi ini.
 
 ## Example
-**code 1 : Menyimpan Cookie dengan Server Action **
+### code snipet 1
+**code 1 : Menyimpan Cookie dengan Server Action**
+```ts
 export async function setFavoriteCategoryAction(formData: FormData): Promise<void> {
   const category = String(formData.get('category') ?? 'Semua')
   const cookieStore = await cookies()
@@ -84,16 +89,22 @@ export async function setFavoriteCategoryAction(formData: FormData): Promise<voi
   revalidatePath('/mutating-data')
   refresh()
 }
+```
 
+### code snipet 2
 **code 2 : Membaca Cookie di Server Component**
+```tsx
 async function FavoriteCategoryPanel() {
   const cookieStore = await cookies()
   const saved = cookieStore.get('perpus_filter')?.value ?? 'Semua'
   const books = listBooks(saved)
   // ...
 }
+```
 
+### code snipet 3
 **code 3 : Penghitung Kunjungan dengan useEffect & useRef**
+```tsx
 export function ViewCounter() {
   const [views, setViews] = useState<number | null>(null)
   const alreadyTracked = useRef(false)
@@ -109,8 +120,11 @@ export function ViewCounter() {
 export async function trackViewAction(): Promise<number> {
   return incrementPageViews()
 }
+```
 
+### code snipet 4
 **code 4 : Server Action (Toggle & Hapus Catatan)**
+```ts
 export async function toggleNoteAction(formData: FormData): Promise<void> {
   toggleNoteDone(String(formData.get('noteId') ?? ''))
   revalidatePath('/mutating-data')
@@ -122,8 +136,11 @@ export async function deleteNoteAction(formData: FormData): Promise<void> {
   revalidatePath('/mutating-data')
   refresh()
 }
+```
 
+### code snipet 5
 **code 5 : Form Tombol Terpisah di Komponen UI**
+```tsx
 <form action={toggleNoteAction}>
   <input type="hidden" name="noteId" value={noteId} />
   <SubmitButton label={done ? 'Tandai Belum' : 'Tandai Selesai'} pendingLabel="Menyimpan..." />
@@ -132,7 +149,25 @@ export async function deleteNoteAction(formData: FormData): Promise<void> {
 <form action={deleteNoteAction}>
   <SubmitButton label="Hapus" pendingLabel="Menghapus..." />
 </form>
+```
 
+## Security and Privacy
+Data sesi dari cookies() atau headers() di App Shell bersifat khusus per sesi dan disimpan di klien, bukan di cache server bersama.
+Hasil use cache: private hanya disimpan di browser.
+Argumen fungsi menjadi bagian dari kunci cache, sehingga input berbeda menghasilkan entri terpisah.
+
+## Technical Summary
+Direktif: use cache, use cache: private, dan use cache: remote.
+Masa berlaku: cacheLife.
+Data yang selalu baru: bungkus dengan <Suspense>.
+Model rendering: Partial Prerendering (PPR).
+Rute dinamis: generateStaticParams dan Regenerasi Statis Inkremental.
+
+## Spesifications
+Tidak ada pembahasan khusus pada materi ini.
+
+## Compability
+Tidak ada pembahasan khusus pada materi ini.
 
 ## Reference
-Vercel. (2026, December 4). Caching. Next.js. https://nextjs.org/docs/app/getting-started/caching
+Vercel. (2026, December 15). Caching. Next.js. https://nextjs.org/docs/app/getting-started/caching
