@@ -1,8 +1,8 @@
 ---
-date: 2026-12-24T09:00:00+07:00
+date: 2026-12-29T09:00:00+07:00
 title: "Revalidating"
 group: "Next.js"
-sorts: 1
+sorts: 9
 terms: "framework"
 owner: Ika Rahmawati
 description: "Berisi penjelasan tentang Revalidating"
