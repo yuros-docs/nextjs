@@ -1,8 +1,8 @@
 ---
-date: 2026-12-24T09:00:00+07:00
+date: 2026-12-29T09:00:00+07:00
 title: "Caching"
 group: "Next.js"
-sorts: 1
+sorts: 8
 terms: "framework"
 owner: Ika Rahmawati
 description: "Menjelaskan tentang Caching di next js"
