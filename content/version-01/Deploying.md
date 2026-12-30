@@ -1,5 +1,5 @@
 ---
-date: 2026-12-24T09:00:00+07:00
+date: 2026-12-2909:00:00+07:00
 title: Deploying
 group: Next.js
 sorts: 6
