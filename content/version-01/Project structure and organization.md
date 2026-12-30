@@ -164,7 +164,7 @@ Membuat Beberapa Root Layout
 File layout.js di tingkat teratas dihapus, kemudian file layout.js ditambahkan di setiap grup rute. Cara ini berguna untuk membagi aplikasi menjadi beberapa bagian dengan UI atau pengalaman yang berbeda sepenuhnya. Setiap root layout harus memiliki tag.
 
 ## Example
--
+Tidak ada pembahasan khusus pada materi ini.
 
 ## Security and Privacy
 - File .env, .env.local, .env.production, dan .env.development jangan sampai ikut masuk ke Git.
@@ -190,7 +190,7 @@ Pada rute bersarang, komponen tersebut dirender secara rekursif, sehingga kompon
 - File konfigurasi: next.config.js, tsconfig.json, jsconfig.json, eslint.config.mjs
 
 ## Compability
--
+Tidak ada pembahasan khusus pada materi ini.
 
 ## Reference
 Vercel. (2026, December 4). Project structure and organization. Next.js. https://nextjs.org/docs/app/getting-started/project-structure 
