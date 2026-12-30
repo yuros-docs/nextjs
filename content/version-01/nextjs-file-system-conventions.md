@@ -3,7 +3,7 @@ date: 2026-12-28T09:00:00+07:00
 title: "File-system Conventions"
 group: "Next.js"
 sorts: 7
-terms: "programing"
+terms: "framework"
 owner: "Hairunisa Aulia Daulay"
 description: "Aturan nama file dan folder di Next.js"
 ---
