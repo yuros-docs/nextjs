@@ -3,7 +3,7 @@ date: 2026-12-28T09:00:00+07:00
 title: "Functions"
 group: "Next.js"
 sorts: 8
-terms: "programing"
+terms: "framework"
 owner: "Hairunisa Aulia Daulay"
 description: "Fungsi dan hook bawaan Next.js"
 ---
