@@ -3,7 +3,7 @@ date: 2026-12-24T09:00:00+07:00
 title: "Caching"
 group: "Next.js"
 sorts: 1
-terms: "programing"
+terms: "framework"
 owner: Ika Rahmawati
 description: "Menjelaskan tentang Caching di next js"
 ---
