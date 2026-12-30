@@ -1,13 +1,17 @@
-Date: 2026-12-24T09:00:00+07:00
-Title: Komponen Server dan Klien
-Group: Next.js
-Sorts: 1
-Terms: 
-Owner: Ika Rahmawati
-Description: Berisi penjelasan tentang Komponen Server dan Klien
+---
+date: 2026-12-24T09:00:00+07:00
+title: "Komponen Server dan Klien"
+group: "Next.js"
+sorts: 1
+terms: "programing"
+owner: Ika Rahmawati
+description: "Berisi Penjelasan tentang Komponen Server dan Klien"
+---
 
 ## General
 Secara default, layout dan halaman merupakan Komponen Server. Dengan komponen ini, data dapat diambil dan sebagian UI dirender di server, hasilnya dapat disimpan dalam cache bila diperlukan, lalu dialirkan ke klien. Apabila dibutuhkan interaktivitas atau API browser, Komponen Klien dapat digunakan untuk menambahkan fungsi tersebut. Bagian ini menjelaskan cara kerja Komponen Server dan Klien di Next.js, waktu penggunaannya, serta contoh cara menggabungkan keduanya dalam aplikasi.
+
+## Attribute
 Kapan Menggunakan Komponen Server dan Klien
 Lingkungan klien dan server memiliki kemampuan yang berbeda, sehingga Komponen Server dan Klien memungkinkan logika dijalankan di masing-masing lingkungan sesuai kebutuhan. Komponen Klien digunakan ketika membutuhkan state dan event handler (misalnya onClick dan onChange), logika siklus hidup (misalnya useEffect), API khusus browser (misalnya localStorage, window, navigator.geolocation, dan lainnya), serta custom hooks.
 Sementara itu, Komponen Server digunakan ketika perlu mengambil data dari basis data atau API di lokasi yang dekat dengan sumbernya, menggunakan kunci API, token, dan data rahasia lainnya tanpa mengeksposnya kepada klien, mengurangi jumlah JavaScript yang dikirim ke browser, serta meningkatkan First Contentful Paint (FCP) dan mengalirkan konten secara bertahap ke klien. Sebagai contoh, komponen <Page> merupakan Komponen Server yang mengambil data sebuah postingan, lalu meneruskannya sebagai props ke komponen <LikeButton> yang menangani interaktivitas di sisi klien.
@@ -42,11 +46,15 @@ Komponen Pihak Ketiga
 Komponen pihak ketiga, misalnya <Carousel /> dari paket acme-carousel, menggunakan useState tetapi belum dilengkapi direktif "use client". Komponen tersebut dapat berfungsi di dalam Komponen Klien, namun akan menimbulkan kesalahan apabila digunakan secara langsung di Komponen Server. Kondisi ini terjadi karena Next.js tidak mengetahui bahwa <Carousel /> menggunakan fitur khusus klien. Solusinya ialah membungkusnya dalam Komponen Klien buatan sendiri sehingga dapat digunakan di Komponen Server.
 
 Mencegah Pencemaran Lingkungan
-Modul JavaScript dapat digunakan bersama sehingga kode server berisiko terimpor ke klien, contohnya fungsi getData() yang memuat API_KEY. Next.js hanya menyertakan variabel lingkungan berawalan NEXT_PUBLIC_ ke dalam bundel klien dan mengganti variabel lainnya dengan string kosong, sehingga getData() tidak akan berjalan sebagaimana mestinya di klien. Untuk mencegah hal tersebut, paket server-only diimpor ke file yang berisi kode server agar muncul kesalahan saat build apabila diimpor ke Komponen Klien. Sebaliknya, client-only menandai modul khusus klien, misalnya kode yang mengakses window. 
+Modul JavaScript dapat digunakan bersama sehingga kode server berisiko terimpor ke klien, contohnya fungsi getData() yang memuat API_KEY. Next.js hanya menyertakan variabel lingkungan berawalan NEXT_PUBLIC_ ke dalam bundel klien dan mengganti variabel lainnya dengan string kosong, sehingga getData() tidak akan berjalan sebagaimana mestinya di klien. Untuk mencegah hal tersebut, paket server-only diimpor ke file yang berisi kode server agar muncul kesalahan saat build apabila diimpor ke Komponen Klien. Sebaliknya, client-only menandai modul khusus klien, misalnya kode yang mengakses window.
 Pemasangan server-only dan client-only bersifat opsional, kecuali diperlukan untuk memenuhi aturan linting terkait dependensi yang tidak tercantum. Next.js menangani keduanya secara internal untuk memperjelas pesan kesalahan tanpa menggunakan isi paket dari NPM, serta menyediakan deklarasi tipe bagi konfigurasi TypeScript yang mengaktifkan noUncheckedSideEffectImports.
 
+
 ## Example
+
+### code snipet 1
 **code 1 : Menghitung Jumlah Buku dengan useState**
+```tsx
 'use client'
 
 import { useState } from 'react'
@@ -61,8 +69,11 @@ export default function BookCounter() {
     </div>
   )
 }
+```
 
+### code snipet 2
 **code 2 : Menyediakan Konteks**
+```tsx
 'use client'
 
 import { createContext } from 'react'
@@ -76,8 +87,11 @@ export default function StoreProvider({
 }) {
   return <StoreContext.Provider value="Kinokuniya">{children}</StoreContext.Provider>
 }
+```
 
+### code snipet 3
 **code 3 : Konteks diimpor ke Komponen Server (Layout)**
+```tsx
 import StoreProvider from './store-provider'
 
 export default function RootLayout({
@@ -93,8 +107,11 @@ export default function RootLayout({
     </html>
   )
 }
+```
 
+### code snipet 4
 **code 4 : Kinokuniya (Komponen Pihak Ketiga)**
+```tsx
 'use client'
 
 import { useState } from 'react'
@@ -111,8 +128,11 @@ export default function BookGallery() {
     </div>
   )
 }
+```
 
+### code snipet 5
 **code 5 : Mencegah Kebocoran Kode Server dengan server-only**
+```ts
 import 'server-only'
 
 export async function getBooks() {
@@ -124,6 +144,27 @@ export async function getBooks() {
 
   return res.json()
 }
+```
+
+## Security and Privacy
+- Komponen Server digunakan untuk memakai kunci API, token, dan data rahasia lainnya tanpa mengeksposnya kepada klien.
+- Next.js hanya menyertakan variabel lingkungan berawalan NEXT_PUBLIC_ ke dalam bundel klien.
+- Paket server-only memunculkan kesalahan saat build apabila kode server diimpor ke Komponen Klien.
+- Data yang dikirim ke Komponen Klien sebaiknya hanya data yang digunakan.
+
+## Technical Summary
+Layout dan halaman secara default merupakan Komponen Server. Komponen Klien dibuat dengan direktif "use client" untuk kebutuhan interaktivitas dan API browser. Data diteruskan dari server ke klien melalui props yang diserialisasikan ke dalam RSC Payload, dan Komponen Server dapat disisipkan ke Komponen Klien melalui children.
+
+## Spesifications
+- Framework: Next.js
+- Library: React (Server Components dan Client Components)
+- Direktif: "use client"
+- Format data: React Server Component Payload (RSC Payload)
+- Variabel lingkungan klien: berawalan NEXT_PUBLIC_
+- Paket opsional: server-only, client-only
+
+## Compability
+Tidak ada pembahasan khusus pada materi ini.
 
 ## Reference
-Vercel. (2026, December 4). Server and Client Components. Next.js. https://nextjs.org/docs/app/getting-started/server-and-client-components 
+- Vercel. (2026, December 4). Server and Client Components. Next.js. https://nextjs.org/docs/app/getting-started/server-and-client-components
