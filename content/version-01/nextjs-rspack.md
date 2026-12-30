@@ -17,7 +17,20 @@ Tim Rspack telah membuat plugin komunitas untuk Next.js sebagai bagian dari upay
 Informasi lebih lanjut mengenai integrasi Rspack dapat ditemukan melalui dokumentasi resmi Rspack. Selain itu, tersedia contoh implementasi plugin Rspack pada repositori Next.js.
 
 ## Example
-Contoh kode tidak dibahas.
+###  Code Snippet 1
+null
+
+###  Code Snippet 2
+null
+
+###  Code Snippet 3
+null
+
+###  Code Snipet 4
+null
+
+###  Code Snippet 5
+null
 
 ## Security and Privacy
 Informasi mengenai keamanan dan privasi tidak tersedia pada Rspack.
