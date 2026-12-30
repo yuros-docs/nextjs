@@ -1,12 +1,14 @@
-Date: 2026-12-24T09:00:00+07:00
-Title: Fetching Data
-Group: Next.js
-Sorts: 1
-Terms: 
-Owner: Ika Rahmawati
-Description: Berisi penjelasan tentang Fetching Data
+---
+date: 2026-12-24T09:00:00+07:00
+title: "Fetching Data"
+group: "Next.js"
+sorts: 1
+terms: "framework"
+owner: Ika Rahmawati
+description: "Berisi penjelasan tentang Fetching Data"
+---
 
-## General 
+## General
 Bagian ini membahas cara pengambilan data pada Komponen Server dan Komponen Klien, serta cara melakukan streaming pada komponen yang bergantung pada data yang tidak di-cache.
 
 Komponen Server
@@ -22,8 +24,7 @@ Streaming
 Data pada Komponen Server diambil dan dirender di server pada setiap permintaan sehingga satu permintaan yang lambat dapat menahan tampilan seluruh rute. Untuk mempercepat pemuatan awal, halaman dapat dipecah menjadi bagian-bagian kecil yang dikirim secara bertahap dari server ke klien. Teknik ini disebut streaming dan dapat diterapkan melalui file loading.js atau <Suspense>. Kontrak HTTP, pertimbangan infrastruktur, dan kompromi kinerjanya dibahas dalam panduan Streaming.
 
 Dengan loading.js
-Seluruh halaman dapat di-streaming dengan membuat file loading.js di folder yang sama dengan halaman, misalnya di app/blog untuk app/blog/page.js. Saat navigasi, layout dan status pemuatan langsung terlihat, kemudian digantikan oleh konten setelah rendering selesai. Di balik layar, loading.js berada di dalam layout.js dan secara otomatis membungkus page.js beserta turunannya dengan <Suspense>.
-Oleh sebab itu, layout yang mengakses data runtime seperti cookies() dan headers(), atau data yang tidak di-cache, tidak ditangani oleh loading.js pada segmen yang sama dan akan memblokir navigasi hingga selesai dirender. Cache Components membantu mencegahnya dengan memunculkan kesalahan saat proses build. Sebagai solusinya, akses tersebut dibungkus dengan <Suspense> tersendiri disertai fallback, atau pengambilan data dialihkan ke page.js. Dengan demikian, loading.js sesuai untuk streaming segmen rute, namun <Suspense> yang berada dekat dengan akses data lebih dianjurkan.
+Seluruh halaman dapat di-streaming dengan membuat file loading.js di folder yang sama dengan halaman, misalnya di app/blog untuk app/blog/page.js. Saat navigasi, layout dan status pemuatan langsung terlihat, kemudian digantikan oleh konten setelah rendering selesai. Di balik layar, loading.js berada di dalam layout.js dan secara otomatis membungkus page.js beserta turunannya dengan <Suspense>. Oleh sebab itu, layout yang mengakses data runtime seperti cookies() dan headers(), atau data yang tidak di-cache, tidak ditangani oleh loading.js pada segmen yang sama dan akan memblokir navigasi hingga selesai dirender. Cache Components membantu mencegahnya dengan memunculkan kesalahan saat proses build. Sebagai solusinya, akses tersebut dibungkus dengan <Suspense> tersendiri disertai fallback, atau pengambilan data dialihkan ke page.js. Dengan demikian, loading.js sesuai untuk streaming segmen rute, namun <Suspense> yang berada dekat dengan akses data lebih dianjurkan.
 
 Dengan <Suspense>
 <Suspense> memungkinkan penentuan bagian halaman yang ditampilkan secara bertahap dengan lebih spesifik. Sebagai contoh, konten di luar batas <Suspense> langsung ditampilkan, sementara daftar postingan blog di dalamnya menyusul.
@@ -35,7 +36,7 @@ Komponen Klien
 Data pada Komponen Klien dapat diambil menggunakan API use dari React atau pustaka komunitas seperti SWR dan React Query.
 
 Streaming Data dengan API use
-Data diambil di Komponen Server, kemudian promise-nya diteruskan sebagai prop ke Komponen Klien untuk dibaca menggunakan API use. Sebagai contoh, komponen <Posts> dibungkus dengan <Suspense> agar fallback ditampilkan selama promise belum selesai. Promise dapat diselesaikan di server dengan `await` atau di Komponen Klien dengan use(). Apabila satu promise dibutuhkan oleh banyak Komponen Klien, promise tersebut dapat dibagikan melalui konteks.
+Data diambil di Komponen Server, kemudian promise-nya diteruskan sebagai prop ke Komponen Klien untuk dibaca menggunakan API use. Sebagai contoh, komponen <Posts> dibungkus dengan <Suspense> agar fallback ditampilkan selama promise belum selesai. Promise dapat diselesaikan di server dengan await atau di Komponen Klien dengan use(). Apabila satu promise dibutuhkan oleh banyak Komponen Klien, promise tersebut dapat dibagikan melalui konteks.
 
 Perpustakaan Komunitas
 SWR dan React Query memiliki mekanisme tersendiri untuk caching, streaming, dan fitur lainnya. Panduan pengambilan data sisi klien menjelaskan pengambilan data langsung dari browser, penyediaan data awal dari Komponen Server, serta koordinasi cache pustaka dengan cache server dan klien Next.js.
@@ -55,8 +56,13 @@ Permintaan data dapat terlambat dimulai apabila komponennya dirender setelah pro
 Fungsi tersebut harus menghilangkan duplikasi panggilan agar permintaan dapat digunakan kembali. Permintaan fetch yang identik telah di-memoize secara otomatis, sementara ORM atau basis data perlu dibungkus menggunakan React.cache. Pada Cache Components, use cache ditambahkan pada fungsi pengambilan data, atau use cache: private apabila fungsi tersebut membaca cookies() atau headers(). Dalam lingkungan produksi, panggilan ke fungsi cache privat yang sesuai dapat menggunakan hasil yang sama dalam satu permintaan tanpa menyimpannya di cache server untuk permintaan lainnya.
 Fungsi preload sebaiknya ditempatkan di dekat komponen yang menggunakan data agar dependensinya mudah dilacak ketika komponen tersebut dipindahkan atau dihapus. Sebagai contoh, preload() dipanggil sebelum permintaan lain yang memblokir, sehingga pemuatan item tetap berlangsung selama checkIsAvailable() diproses. Ketika <Item> dirender, pemanggilan fetch yang sama akan memanfaatkan permintaan yang telah dimulai oleh preload().
 
+## Attribute
+Tidak ada pembahasan khusus pada materi ini.
+
 ## Example
+### code snipet 1
 **code 1 : Fetch di Server Component**
+```tsx
 async function ServerBooks() {
   const books = await fetchBooks()
   return (
@@ -77,13 +83,19 @@ async function ServerBooks() {
 <Suspense fallback={<BookRowsSkeleton />}>
   <ServerBooks />
 </Suspense>
+```
 
-**code 2 : Streaming dengan <Suspense> dan loading.tsx**
+### code snipet 2
+**code 2 : Streaming dengan `<Suspense>` dan `loading.tsx`**
+```tsx
 <Suspense fallback={<RecommendationsSkeleton />}>
   <Recommendations />
 </Suspense>
+```
 
-**code 3 : Client Component dengan hook use()**
+### code snipet 3
+**code 3 : Client Component dengan hook `use()`**
+```tsx
 // Server Component
 async function ClientBooksSection() {
   const booksPromise = fetchBooks()
@@ -93,6 +105,9 @@ async function ClientBooksSection() {
 <Suspense fallback={<BookRowsSkeleton rows={4} />}>
   <ClientBooksSection />
 </Suspense>
+```
+
+```tsx
 // src/app/fetching-data/components/ClientBooksList.tsx
 'use client'
 
@@ -108,10 +123,12 @@ export default function ClientBooksList({ booksPromise }: { booksPromise: Promis
     setBooks(data.books)
   }
 }
+```
 
-Selama Promise belum selesai, use() akan men-suspend komponen dan fallback <Suspense> yang tampil.
+Selama Promise belum selesai, `use()` akan men-suspend komponen dan fallback `<Suspense>` yang tampil.
 Tombol "Muat ulang dari API" mengambil data baru dari route handler:
 
+```ts
 // src/app/api/books/route.ts
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
@@ -124,8 +141,11 @@ export async function GET(request: Request) {
     { headers: { 'cache-control': 'no-store' } },
   )
 }
+```
 
-**code 4 : Paralel (Promise.all) lalu sequential**
+### code snipet 4
+**code 4 : Paralel (`Promise.all`) lalu sequential**
+```tsx
 async function ParallelThenSequential() {
   await connection()
   const parallelStart = performance.now()
@@ -138,8 +158,11 @@ async function ParallelThenSequential() {
   const sequentialMs = Math.round(performance.now() - sequentialStart)
   // ...
 }
+```
 
-**code 5 : Deduplikasi dengan React.cache dan preloadBook**
+### code snipet 5
+**code 5 : Deduplikasi dengan `React.cache` dan `preloadBook`**
+```ts
 const detailCounter = cache(() => ({ runs: 0 }))
 
 export const getCachedBookDetail = cache(async (id: string): Promise<BookDetailResult> => {
@@ -153,10 +176,11 @@ export const getCachedBookDetail = cache(async (id: string): Promise<BookDetailR
 export function preloadBook(id: string): void {
   void getCachedBookDetail(id)
 }
+```
 
-Dengan membungkus detailCounter di dalam cache(), satu kali render hanya memakai satu penghitung yang sama. 
-Setiap kali query benar-benar jalan, runs bertambah satu, tapi kalau panggilannya langsung dijawab dari cache, angkanya akan tetap diam
+Dengan membungkus `detailCounter` di dalam `cache()`, satu kali render hanya memakai satu penghitung yang sama. Setiap kali query benar-benar jalan, `runs` bertambah satu, tapi kalau panggilannya langsung dijawab dari cache, angkanya akan tetap diam.
 
+```tsx
 function DedupDemo() {
   preloadBook('bk-2')
   return (
@@ -168,6 +192,26 @@ function DedupDemo() {
     </div>
   )
 }
+```
+
+## Security and Privacy
+Kredensial dan logika kueri di Komponen Server tidak masuk ke bundel klien.
+Setiap permintaan data tetap harus diautentikasi dan diotorisasi.
+Data yang bergantung pada cookies() atau headers() dapat menggunakan use cache: private saat memakai Cache Components.
+Fitur taint tersedia untuk menandai objek dan nilai (lihat dokumentasi taint).
+
+## Technical Summary
+Komponen Server: fetch, ORM, atau basis data.
+Komponen Klien: API use, SWR, atau React Query.
+Streaming: loading.js atau <Suspense>.
+Pola pengambilan data: berurutan, paralel, dan preloading.
+Penggunaan ulang data: memoisasi fetch dan React.cache.
+
+## Spesifications
+Tidak ada pembahasan khusus pada materi ini.
+
+## Compability
+Tidak ada pembahasan khusus pada materi ini.
 
 ## Reference
-Vercel. (2026, December 4). _Fetching data_. Next.js. https://nextjs.org/docs/app/getting-started/fetching-data
+Vercel. (2026, September 1). _Fetching data_. Next.js. https://nextjs.org/docs/app/getting-started/fetching-data
