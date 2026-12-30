@@ -22,20 +22,29 @@ Dokumen aksesibilitas ini membahas beberapa aspek utama, yaitu:
 
 ## Example
 ###  Code Snippet 1
+```js
 null
+```
 
 ###  Code Snippet 2
+```js
 null
+```
 
 ###  Code Snippet 3
+```js
 null
+```
 
 ###  Code Snipet 4
+```js
 null
+```
 
 ###  Code Snippet 5
+```js
 null
-
+```
 ## Security and Privacy
 Informasi mengenai keamanan dan privasi tidak tersedia pada Next.js accessibility.
 
