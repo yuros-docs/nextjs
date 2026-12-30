@@ -1,0 +1,129 @@
+---
+date: 2026-12-28T09:00:00+07:00
+title: "Caching and Revalidating (Previous Model)"
+group: "Next.js"
+sorts: 6
+terms: "programing"
+owner: Syaqira Putri Hardianti
+description: "How to cache and revalidate data in projects that do not use Cache Components."
+---
+
+## General
+
+Cara meng-cache dan me-revalidasi data pada proyek yang **tidak** memakai Cache Components.
+
+## Attribute
+
+| Atribut | Nilai |
+| --- | --- |
+| Framework | Next.js (App Router) |
+| Alat | opsi `fetch`, `unstable_cache`, route segment config, React `cache` |
+
+Secara bawaan, `fetch` **tidak** di-cache.
+
+## Example
+
+### code snipet 1
+
+**Cache `fetch` dengan revalidasi waktu dan tag**
+
+```ts filename="app/lib/fetch-user.ts"
+export async function getUsers() {
+  const res = await fetch('https://api.example.com/users', {
+    cache: 'force-cache',
+    next: { revalidate: 3600, tags: ['user'] },
+  })
+  return res.json()
+}
+```
+
+### code snipet 2
+
+**`unstable_cache` untuk query database**
+
+```ts filename="app/lib/data.ts"
+import { unstable_cache } from 'next/cache'
+import { db } from '@/lib/db'
+
+export const getCachedUser = unstable_cache(
+  async (id: string) => {
+    return db
+      .select()
+      .from(users)
+      .where(eq(users.id, id))
+      .then((res) => res[0])
+  },
+  ['user'], // prefix kunci cache
+  { tags: ['user'], revalidate: 3600 }
+)
+```
+
+### code snipet 3
+
+**Route segment config**
+
+```ts filename="app/blog/page-config.ts"
+// Letakkan di page.tsx, layout.tsx, atau route.ts
+export const dynamic = 'auto' // 'auto' | 'force-dynamic' | 'error' | 'force-static'
+export const revalidate = 600 // harus angka langsung, bukan 60 * 10
+```
+
+### code snipet 4
+
+**Revalidasi on-demand**
+
+```ts filename="app/lib/actions.ts"
+'use server'
+import { revalidateTag, revalidatePath } from 'next/cache'
+
+export async function updateUser(id: string) {
+  // ubah data di sini
+  revalidateTag('user', 'max')
+  revalidatePath('/profile')
+}
+```
+
+### code snipet 5
+
+**Deduplikasi dan preload**
+
+```ts filename="utils/get-item.ts"
+import { cache } from 'react'
+import 'server-only'
+
+export const getItem = cache(async (id: string) => {
+  // ambil data
+})
+
+export const preload = (id: string) => {
+  void getItem(id)
+}
+```
+
+## Security and Privacy
+
+- Cache dipakai bersama; jangan meng-cache data pribadi pengguna tanpa kunci yang membedakan pengguna. (Saran penyusun, bukan bagian dari halaman sumber.)
+- Gunakan paket `server-only` agar fungsi data tidak ikut ke bundle klien.
+
+## Technical Summary
+
+- `force-dynamic` merender setiap request; `force-static` membuat `cookies()`, `headers()`, `useSearchParams()` bernilai kosong.
+- Nilai `revalidate` terendah di satu route menentukan frekuensi seluruh route.
+- Di mode development, halaman selalu dirender on-demand.
+
+## Spesifications
+
+- `revalidate`: `false` (bawaan) | `0` | angka detik.
+- `fetchCache` (opsi lanjutan): `auto`, `default-cache`, `only-cache`, `force-cache`, `force-no-store`, `default-no-store`, `only-no-store`.
+
+## Compability
+
+| Kondisi | Dukungan |
+| --- | --- |
+| Tanpa `cacheComponents` | Ya (model yang dibahas) |
+| Dengan `cacheComponents` | Gunakan panduan Caching yang baru |
+| `runtime = 'edge'` (deprecated) | `revalidate` tidak tersedia |
+
+## Reference
+
+- Vercel. (n.d.). *Caching and revalidating (previous model)*. Next.js. Diakses 27 Desember 2026, dari https://nextjs.org/docs/app/guides/caching-without-cache-components
