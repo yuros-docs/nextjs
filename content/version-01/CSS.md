@@ -1,10 +1,12 @@
-Date: 2026-12-24T09:00:00+07:00
-Title: CSS
-Group: Next.js
-Sorts: 1
-Terms: 
-Owner: Ika Rahmawati
-Description: Menjelaskan CSS
+---
+date: 2026-12-24T09:00:00+07:00
+title: "CSS"
+group: "Next.js"
+sorts: 1
+terms: "programming"
+owner: Ika Rahmawati
+description: "Menjelaskan CSS"
+---
 
 ## General
 Next.js menyediakan beberapa cara untuk mengatur tampilan aplikasi menggunakan CSS, di antaranya ada Tailwind CSS, CSS Modules, Global CSS, External Stylesheets, Sass, dan CSS-in-JS.
@@ -12,11 +14,11 @@ Next.js menyediakan beberapa cara untuk mengatur tampilan aplikasi menggunakan C
 Tailwind CSS
 Tailwind CSS merupakan framework CSS dengan pendekatan utility-first yang menyediakan berbagai utility class dasar untuk menyusun desain sesuai kebutuhan.
 Langkah pemasangannya sebagai berikut:
-1.	Pasang Tailwind CSS beserta loader Turbopack-nya
-2.	Daftarkan loader tersebut ke turbopack.rules di file next.config
-3.	Jika proses build menggunakan webpack (--webpack) atau Rspack, ganti @tailwindcss/turbopack dengan @tailwindcss/postcss, lewati pengaturan turbopack.rules, lalu tambahkan plugin PostCSS ke file postcss.config.mjs
-4.	Impor Tailwind di file CSS global
-5.	Impor file CSS tersebut di root layout
+1. Pasang Tailwind CSS beserta loader Turbopack-nya
+2. Daftarkan loader tersebut ke turbopack.rules di file next.config
+3. Jika proses build menggunakan webpack (--webpack) atau Rspack, ganti @tailwindcss/turbopack dengan @tailwindcss/postcss, lewati pengaturan turbopack.rules, lalu tambahkan plugin PostCSS ke file postcss.config.mjs
+4. Impor Tailwind di file CSS global
+5. Impor file CSS tersebut di root layout
 Setelah langkah tersebut selesai, utility class Tailwind dapat digunakan di dalam aplikasi
 
 CSS Modules
@@ -33,24 +35,33 @@ Saat build produksi, Next.js mengoptimalkan CSS dengan memecah atau menggabungka
 
 Rekomendasi
 Agar urutan CSS mudah diprediksi, beberapa hal berikut dapat diterapkan:
-1.	Upayakan impor CSS terpusat di satu file entri JavaScript atau TypeScript
-2.	Impor gaya global dan stylesheet Tailwind di root aplikasi
-3.	Gunakan Tailwind CSS untuk sebagian besar kebutuhan styling karena pola desain umum sudah tersedia di utility class
-4.	Gunakan CSS Modules untuk gaya khusus komponen apabila utilitas Tailwind tidak mencukupi
-5.	Gunakan aturan penamaan yang konsisten untuk CSS Modules, misalnya <name>.module.css daripada <name>.tsx
-6.	Pindahkan gaya yang digunakan bersama ke komponen bersama agar tidak terjadi impor ganda
-7.	Nonaktifkan linter atau formatter yang mengurutkan impor secara otomatis, seperti sort-imports pada ESLint
-8.	Gunakan opsi cssChunking di next.config.js untuk mengatur cara CSS dipecah
+1. Upayakan impor CSS terpusat di satu file entri JavaScript atau TypeScript
+2. Impor gaya global dan stylesheet Tailwind di root aplikasi
+3. Gunakan Tailwind CSS untuk sebagian besar kebutuhan styling karena pola desain umum sudah tersedia di utility class
+4. Gunakan CSS Modules untuk gaya khusus komponen apabila utilitas Tailwind tidak mencukupi
+5. Gunakan aturan penamaan yang konsisten untuk CSS Modules, misalnya <name>.module.css daripada <name>.tsx
+6. Pindahkan gaya yang digunakan bersama ke komponen bersama agar tidak terjadi impor ganda
+7. Nonaktifkan linter atau formatter yang mengurutkan impor secara otomatis, seperti sort-imports pada ESLint
+8. Gunakan opsi cssChunking di next.config.js untuk mengatur cara CSS dipecah
 
 Development dan Production
-1.	Pada mode development (next dev), perubahan CSS langsung diterapkan melalui Fast Refresh
-2.	Pada mode production (next build), seluruh file CSS otomatis digabungkan menjadi sejumlah file .css yang sudah diperkecil (minified) dan dipecah (code-split), sehingga setiap rute hanya memuat CSS seminimal mungkin
-3.	Di production, CSS tetap dimuat meskipun JavaScript dinonaktifkan. Namun, di development, JavaScript diperlukan agar Fast Refresh berfungsi
-4.	Urutan CSS di development dapat berbeda, sehingga urutan akhirnya perlu diperiksa melalui hasil build (next build)
+1. Pada mode development (next dev), perubahan CSS langsung diterapkan melalui Fast Refresh
+2. Pada mode production (next build), seluruh file CSS otomatis digabungkan menjadi sejumlah file .css yang sudah diperkecil (minified) dan dipecah (code-split), sehingga setiap rute hanya memuat CSS seminimal mungkin
+3. Di production, CSS tetap dimuat meskipun JavaScript dinonaktifkan. Namun, di development, JavaScript diperlukan agar Fast Refresh berfungsi
+4. Urutan CSS di development dapat berbeda, sehingga urutan akhirnya perlu diperiksa melalui hasil build (next build)
 Stylesheet yang diimpor akan ditautkan di bagian <head> pada HTML hasil render server, sehingga browser menerapkannya sebelum tampilan pertama muncul (first paint).
 
+## Attribute
+- .module.css: ekstensi file CSS Modules
+- app/global.css: file gaya global
+- next.config: tempat pengaturan turbopack.rules
+- postcss.config.mjs: tempat plugin PostCSS
+- cssChunking: opsi untuk mengatur cara CSS dipecah
+
 ## Example
+### code snipet 1
 **code 1 : Tailwind CSS**
+```ts
 const mataKuliah = [
   {
     nama: 'Pemrograman Web',
@@ -58,7 +69,7 @@ const mataKuliah = [
     badge: 'Wajib',
     badgeClass: 'bg-blue-50 text-blue-700',
     ringkasan: 'Server Components, Server Actions, dan routing App Router dengan studi kasus PerpusMini.',
-  }, 
+  },
   {
     nama: 'Struktur Data',
     sks: 3,
@@ -79,10 +90,13 @@ const mataKuliah = [
     badge: 'Wajib',
     badgeClass: 'bg-blue-50 text-blue-700',
     ringkasan: 'Penulisan kebutuhan, pengujian, dan tata kelola rilis proyek tim berukuran kecil.',
-    
+  },
 ]
+```
 
+### code snipet 2
 **code 2 : CSS Modules**
+```css
 .kartuModul {
   border: 1px solid #cbd5e1;
   border-radius: 0.75rem;
@@ -113,8 +127,11 @@ const mataKuliah = [
   line-height: 1.6;
   color: #475569;
 }
+```
 
+### code snipet 3
 **code 3 : Pemakaian CSS Module di Halaman**
+```tsx
 <div className="mt-4 grid gap-4 md:grid-cols-2">
   <div className={styles.kartuModul}>
     <span className={styles.lencanaModul}>Pengumuman</span>
@@ -137,8 +154,11 @@ const mataKuliah = [
     </ul>
   </div>
 </div>
+```
 
+### code snipet 4
 **code 4 : Stylesheet eksternal**
+```css
 .ext-strip {
   display: flex;
   flex-wrap: wrap;
@@ -166,18 +186,29 @@ const mataKuliah = [
   background-color: #78350f;
   color: #fef3c7;
 }
+```
 
+### code snipet 5
 **code 5 : Pemakaian di Halaman**
+```tsx
 <div className="mt-4 ext-strip">
   <span className="ext-pill ext-pill--dark">Stylesheet terpisah</span>
-  <span className="ext-pill">v1.0</span>
-  <span>
-</div>
+  <span className="ext-pill">v1.0
+
+## Security and Privacy
+Halaman referensi tidak memuat informasi khusus tentang keamanan dan privasi.
+
+## Technical Summary
+CSS Modules membuat nama class unik, sedangkan build produksi menggabungkan, memperkecil, dan memecah file CSS secara otomatis.
+
+## Spesifications
+- Tailwind CSS: framework utility-first
+- CSS Modules: CSS dengan cakupan lokal
+- Global CSS: gaya untuk seluruh aplikasi
+- External Stylesheets: stylesheet dari paket eksternal
+
+## Compability
+Tidak ada pembahasan khusus pada materi ini.
 
 ## Reference
-Vercel. (2026, December 4). CSS. Next.js. https://nextjs.org/docs/app/getting-started/css 
-
-
-
-
-
+- Vercel. (2026, December 4). CSS. Next.js. https://nextjs.org/docs/app/getting-started/css
