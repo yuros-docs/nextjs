@@ -21,7 +21,20 @@ Dokumen aksesibilitas ini membahas beberapa aspek utama, yaitu:
 - **Accessibility Resources:** Next.js menyediakan sejumlah sumber referensi untuk membantu pengembang menerapkan aksesibilitas, seperti WebAIM WCAG checklist, WCAG 2.2 Guidelines, The A11y Project, Pemeriksaan rasio kontras warna antara elemen latar depan dan latar belakang, Penggunaan `prefers-reduced-motion` saat bekerja dengan animasi.
 
 ## Example
-Contoh kode tidak tersedia pada dokumen.
+###  Code Snippet 1
+null
+
+###  Code Snippet 2
+null
+
+###  Code Snippet 3
+null
+
+###  Code Snipet 4
+null
+
+###  Code Snippet 5
+null
 
 ## Security and Privacy
 Informasi mengenai keamanan dan privasi tidak tersedia pada Next.js accessibility.
