@@ -3,7 +3,7 @@ date: 2026-12-28T09:00:00+07:00
 title: "Upgrading"
 group: "Next.js"
 sorts: 2
-terms: "programing"
+terms: "framework"
 owner: "Hairunisa Aulia Daulay"
 description: "Cara memperbarui Next.js ke versi terbaru"
 ---
