@@ -416,7 +416,7 @@ Turbopack mendukung JavaScript, TypeScript, React, CSS, dan berbagai fitur penge
 ## Spesifications
 Turbopack membutuhkan binding native yang disesuaikan dengan platform tertentu. Saat ini, Turbopack mendukung macOS (Darwin) dan Windows dengan arsitektur x64 dan ARM64, serta Linux dengan glibc maupun musl pada arsitektur x64 dan ARM64.
 
-## Compatibility
+## Compability
 | Teknologi | Kompatibilitas |
 | --- | --- |
 | - | Tidak dibahas dalam materi |
