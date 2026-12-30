@@ -1,64 +1,66 @@
-Date: 2026-12-24T09:00:00+07:00
-Title: Revalidating
-Group: Next.js
-Sorts: 1
-Terms: 
-Owner: Ika Rahmawati
-Description: Berisi penjelasan tentang Revalidating
+---
+date: 2026-12-24T09:00:00+07:00
+title: "Revalidating"
+group: "Next.js"
+sorts: 1
+terms: "framework"
+owner: Ika Rahmawati
+description: "Berisi penjelasan tentang Revalidating"
+---
 
 ## General
 Revalidasi adalah proses untuk memperbarui data yang sudah tersimpan di cache. Lewat proses ini, respons tetap bisa disajikan dengan cepat dari cache, tapi isinya tetap terjaga supaya tidak usang. Ada dua strategi revalidasi, yaitu:
-1.	Revalidasi berbasis waktu: data di cache diperbarui otomatis setelah jangka waktu tertentu dengan cacheLife 
-2.	Revalidasi sesuai permintaan: data di cache dibatalkan secara manual setelah ada mutasi dengan revalidateTag, updateTag, atau revalidatePath
+1. Revalidasi berbasis waktu: data di cache diperbarui otomatis setelah jangka waktu tertentu dengan cacheLife
+2. Revalidasi sesuai permintaan: data di cache dibatalkan secara manual setelah ada mutasi dengan revalidateTag, updateTag, atau revalidatePath
 
 cacheLife
 **default**
-stale: 5 menit 
-revalidate: 15 menit 
+stale: 5 menit
+revalidate: 15 menit
 expire: tidak pernah
 **seconds**
-stale: 30 detik 
-revalidate: 1 detik 
+stale: 30 detik
+revalidate: 1 detik
 expire: 60 detik
 **minutes**
-stale: 5 menit 
-revalidate: 1 menit 
+stale: 5 menit
+revalidate: 1 menit
 expire: 1 jam
 **hours**
-stale: 5 menit 
-revalidate: 1 jam 
+stale: 5 menit
+revalidate: 1 jam
 expire: 1 hari
 **days**
-stale: 5 menit 
-revalidate: 1 hari 
+stale: 5 menit
+revalidate: 1 hari
 expire: 1 minggu
 **weeks**
-stale: 5 menit 
-revalidate: 1 minggu 
+stale: 5 menit
+revalidate: 1 minggu
 expire: 30 hari
-**max** 
-stale: 5 menit 
-revalidate: 30 hari 
+**max**
+stale: 5 menit
+revalidate: 30 hari
 expire: 1 tahun
 
 cacheTag
 cacheTag dipakai untuk memberi tag pada data di cache, supaya nanti bisa dibatalkan sesuai kebutuhan. Fungsi ini juga dipasang di dalam scope use cache. Setelah data diberi tag, cache-nya bisa dibatalkan lewat revalidateTag atau updateTag.
 
-revalidateTag 
+revalidateTag
 Kalau revalidateTag dipakai dengan profil 'max' (profil yang direkomendasikan), entri cache dengan tag tersebut akan ditandai usang dengan pola "stale-while-revalidate". Artinya, konten lama tetap langsung tampil, sementara konten baru dimuat di latar belakang. Cara ini cocok untuk konten yang masih aman kalau pembaruannya sedikit terlambat, misalnya postingan blog atau katalog produk. Tag yang sama juga bisa dipakai di beberapa fungsi, jadi semuanya bisa direvalidasi sekaligus. revalidateTag bisa dipanggil di Server Action maupun Route Handler.
 
-updateTag 
+updateTag
 updateTag langsung menghapus masa berlaku data di cache untuk skenario read-your-own-writes, sehingga pengguna bisa langsung melihat perubahan yang dibuatnya, bukan konten lama. Beda dengan revalidateTag, fungsi ini hanya bisa dipakai di Server Action.
 Penggunaan updateTag dan revalidateTag(tag, 'max')
 
 updateTag
-Di mana: hanya Server Action 
-Perilaku: cache langsung kedaluwarsa 
-Kasus penggunaan: fitur read-your-own-writes (pengguna melihat perubahan yang dibuatnya). 
+Di mana: hanya Server Action
+Perilaku: cache langsung kedaluwarsa
+Kasus penggunaan: fitur read-your-own-writes (pengguna melihat perubahan yang dibuatnya).
 
-revalidateTag(tag, 'max') 
-Di mana: Server Action dan Route Handler 
-Perilaku: stale-while-revalidate 
+revalidateTag(tag, 'max')
+Di mana: Server Action dan Route Handler
+Perilaku: stale-while-revalidate
 Kasus penggunaan: penyegaran di latar belakang (sedikit penundaan tidak masalah).
 
 revalidatePath
@@ -68,10 +70,13 @@ Data yang Sebaiknya Disimpan di Cache
 Data yang layak masuk cache adalah data yang tidak bergantung pada kondisi saat runtime dan aman kalau beberapa waktu disajikan langsung dari cache. Pengaturan ini bisa dilakukan lewat use cache yang dipasang bersama cacheLife.
 Khusus konten yang tidak butuh revalidasi berbasis waktu, misalnya data dari CMS, pakai saja cacheTag dengan cacheLife berdurasi panjang, yaitu max, supaya datanya ikut tersimpan di static shell. Lalu sumber kontennya diatur agar memicu webhook atau notifikasi lain yang memanggil revalidateTag setiap kali konten berubah. Dengan cara ini, konten yang memang tidak berubah tidak perlu direvalidasi berulang kali mengikuti waktu.
 
+## Attribute
+Tidak ada pembahasan khusus pada materi ini.
 
 ## Example
-*code 1 : Profil Kustom cacheLife({ stale, revalidate, expire })*
-ts
+### code snipet 1
+**code 1 : Profil Kustom cacheLife({ stale, revalidate, expire })**
+```ts
 // src/lib/cached-queries.ts
 export const CUSTOM_CACHE_PROFILE = {
   stale: 60,
@@ -80,7 +85,7 @@ export const CUSTOM_CACHE_PROFILE = {
 } as const
 
 export async function getCachedCustomCatalog(): Promise<CachedBooksResult> {
-  use cache
+  'use cache'
   cacheLife(CUSTOM_CACHE_PROFILE)
   cacheTag('katalog-kustom')
 
@@ -91,15 +96,16 @@ export async function getCachedCustomCatalog(): Promise<CachedBooksResult> {
     cachedAt: new Date().toISOString(),
   }
 }
+```
 
-
-**code 2 : Penandaan Data dengan cacheTag(katalog-buku)**
-ts
+### code snipet 2
+**code 2 : Penandaan Data dengan cacheTag('katalog-buku')**
+```ts
 // src/lib/cached-queries.ts
 export async function getTaggedBooks(): Promise<TaggedBooksResult> {
-  use cache
-  cacheLife(minutes)
-  cacheTag(katalog-buku)
+  'use cache'
+  cacheLife('minutes')
+  cacheTag('katalog-buku')
 
   const meta = getCatalogMeta()
   return {
@@ -109,43 +115,46 @@ export async function getTaggedBooks(): Promise<TaggedBooksResult> {
     cachedAt: new Date().toISOString(),
   }
 }
+```
 
-
-tsx
+```tsx
 const tagged = await getTaggedBooks()
+```
 
-**code 3 : updateTag(catatan-cepat)**
-ts
+### code snipet 3
+**code 3 : updateTag('catatan-cepat')**
+```ts
 export async function getTaggedNotes(): Promise<TaggedNotesResult> {
-  use cache
-  cacheLife(minutes)
-  cacheTag(catatan-cepat)
+  'use cache'
+  cacheLife('minutes')
+  cacheTag('catatan-cepat')
 
   return {
     notes: listNotes(),
     cachedAt: new Date().toISOString(),
   }
 }
+```
 
-
-ts
+```ts
 export async function addNoteWithUpdateTagAction(formData: FormData): Promise<void> {
-  const judul = String(formData.get(title) ?? '').trim()
-  const mataKuliah = String(formData.get(course) ?? '').trim()
+  const judul = String(formData.get('title') ?? '').trim()
+  const mataKuliah = String(formData.get('course') ?? '').trim()
 
   if (!judul) return
 
-  addNote(judul, mataKuliah || Umum)
+  addNote(judul, mataKuliah || 'Umum')
   updateTag('catatan-cepat')
 }
+```
 
-
-*code 4 : revalidatePath(/revalidating)*
-ts
+### code snipet 4
+**code 4 : revalidatePath('/revalidating')**
+```ts
 export async function revalidateRevalidatingPathAction(): Promise<void> {
-  revalidatePath(/revalidating)
+  revalidatePath('/revalidating')
 }
-
+```
 
 ```tsx
 <form action={revalidateRevalidatingPathAction}>
@@ -155,15 +164,18 @@ export async function revalidateRevalidatingPathAction(): Promise<void> {
     labelSibuk="Menyegarkan rute..."
   />
 </form>
+```
 
-
-code 5 : revalidatePath(Kinokuniya)
-
+### code snipet 5
+**code 5 : revalidatePath (Kinokuniya)**
+```ts
 // src/app/shop/actions.ts
 export async function revalidateCatalogPathAction(): Promise<void> {
-  revalidatePath(/shop)
+  revalidatePath('/shop')
 }
+```
 
+```tsx
 <form action={revalidateCatalogPathAction}>
   <TombolAksi
     variant="secondary"
@@ -171,6 +183,22 @@ export async function revalidateCatalogPathAction(): Promise<void> {
     labelSibuk="Menyegarkan katalog..."
   />
 </form>
+```
+
+## Security and Privacy
+Halaman referensi ini tidak membahas keamanan dan privasi secara khusus.
+
+## Technical Summary
+Berbasis waktu: cacheLife di dalam scope use cache.
+Sesuai permintaan: revalidateTag, updateTag, atau revalidatePath.
+Penandaan data: cacheTag.
+Revalidasi berbasis tag lebih dianjurkan daripada berbasis jalur bila memungkinkan.
+
+## Spesifications
+Tidak ada pembahasan khusus pada materi ini.
+
+## Compability
+Tidak ada pembahasan khusus pada materi ini.
 
 ## Reference
-Vercel. (2026, December 4). _Revalidating_. Next.js. https://nextjs.org/docs/app/getting-started/revalidating 
+Vercel. (2026, December 4). _Revalidating_. Next.js. https://nextjs.org/docs/app/getting-started/revalidating
