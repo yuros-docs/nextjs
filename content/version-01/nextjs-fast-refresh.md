@@ -40,7 +40,20 @@ Fast Refresh berusaha mempertahankan state komponen ketika terjadi perubahan kod
 Informasi pelengkap tidak tersedia pada dokumen ini.
 
 ## Example
-Contoh kode tidak tersedia pada dokumen ini.
+###  Code Snippet 1
+null
+
+###  Code Snippet 2
+null
+
+###  Code Snippet 3
+null
+
+###  Code Snipet 4
+null
+
+###  Code Snippet 5
+null
 
 ## Privacy and Security
 Informasi mengenai keamanan dan privasi tidak tersedia pada Fast Refresh.
