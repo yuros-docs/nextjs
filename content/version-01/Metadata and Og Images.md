@@ -12,7 +12,6 @@ description: Dokumentasi mengenai pengaturan metadata dan gambar Open Graph pada
 
 **Metadata dan Gambar OG**
 
-
 Metadata API merupakan fitur Next.js untuk mengatur informasi aplikasi atau halaman web. Fitur ini membantu meningkatkan SEO dan tampilan pratinjau ketika tautan website dibagikan. Pengaturannya dapat dilakukan melalui objek `metadata`, fungsi `generateMetadata`, atau konvensi file khusus. Ekspor `metadata` dan `generateMetadata` hanya dapat digunakan pada Server Component.
 
 **Bidang Default**
