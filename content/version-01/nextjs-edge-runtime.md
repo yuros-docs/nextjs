@@ -1,14 +1,14 @@
 
-```
 
-date: 2026-12-27T09:00:00+07:00
-title: Edge Runtime
-group: Next.js API Reference
+---
+date: 2026-12-27T12:00:00+07:00
+title: "Edge Runtime"
+group: "Next.js"
 sorts: 57
-terms: programing
+terms: "framework"
 owner: Shafiyyah Az Zahra
-description: explaining about the edge runtime, including the list of supported APIs and Node.js API limitations.
-```
+description: "explaining about the edge runtime, including the list of supported APIs and Node.js API limitations"
+---
 
 ## General
 Next.js mempunyai dua runtime server yang dapat digunakan dalam aplikasi, yaitu sebagai berikut.
@@ -178,7 +178,7 @@ export const config = {
 
 ## Example
 
-### code snipet 1
+### Code Snippet 1
 
 Menggunakan fetch() untuk mengambil data dari sumber eksternal.
 
@@ -189,7 +189,7 @@ const result = await response.json()
 console.log(result)
 ```
 
-### code snipet 2
+### Code Snippet 2
 Mengubah teks menjadi kumpulan byte menggunakan TextEncoder.
 
 ```ts
@@ -198,7 +198,7 @@ const apiKey = process.env.API_KEY
 console.log(apiKey)
 ```
 
-### code snipet 3
+### Code Snippet 3
 Menggunakan Response untuk mengembalikan respons HTTP.
 
 ```ts
@@ -210,7 +210,7 @@ export async function GET() {
 
 ```
 
-### code snipet 4
+### Code Snippet 4
 Mengakses variabel lingkungan menggunakan process.env.
 
 ```ts
@@ -220,7 +220,7 @@ const apiKey = process.env.API_KEY
 console.log(apiKey)
 ```
 
-### code snipet 5
+### Code Snippet 5
 
 Mengizinkan pemeriksaan dynamic code evaluation dilewati pada file tertentu.
 
@@ -237,15 +237,16 @@ export const config = {
 Informasi mengenai keamanan dan privasi tidak tersedia di pembahasan edge runtime. 
 
 ## Technical Summary
-
 Edge Runtime merupakan runtime server Next.js dengan kumpulan API yang lebih terbatas dibandingkan Node.js runtime. Runtime ini mendukung API standar web, ES Modules, serta akses variabel lingkungan melalui `process.env`.
 
 ## Spesifications
 Informasi mengenai spesifikasi tidak tersedia pada edge runtime.
 
-## Compability
-Informasi mengenai kompabilitas tidak tersedia pada edge runtime.
+## Compatibility
+| Teknologi | Kompatibilitas |
+| --- | --- |
+| - | Tidak dibahas dalam materi |
 
 ## Reference
 
-Vercel. (2026). Edge Runtime. nextjs.org. Diakses 26 Desember 2026, dari https://nextjs.org/docs/app/api-reference/edge
+Vercel. (2026). *Edge Runtime.* Diakses 26 Desember 2026, dari nextjs.org: https://nextjs.org/docs/app/api-reference/edge
