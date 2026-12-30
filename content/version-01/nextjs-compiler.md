@@ -343,7 +343,7 @@ Next.js Compiler menggunakan SWC sebagai mesin kompilasi berbasis Rust untuk men
 ## Spesifications
 Informasi mengenai spesifikasi tidak tersedia pada Next.js Compiler.
 
-## Compatibility
+## Compability
 | Teknologi | Kompatibilitas |
 | --- | --- |
 | - | Tidak dibahas dalam materi |
