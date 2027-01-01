@@ -1,74 +1,72 @@
 ---
 date : 2026-12-24T09:00:00+07:00
-title: Metadata and OG Images
+title: Font Optimization
 group: Next.Js
-sorts: 3
-terms: programing
+sorts: 2
+terms: framework
 owner: Nabila Aulia
-description: Dokumentasi mengenai pengaturan metadata dan gambar Open Graph pada aplikasi Next.js, baik secara statis maupun dinamis, untuk membantu meningkatkan SEO dan tampilan pratinjau ketika tautan website dibagikan.
+description: Dokumentasi mengenai penggunaan fitur `next/font` untuk mengoptimalkan font, baik dari Google Font maupun file font lokal, agar performa halaman web lebih baik dan privasi pengguna tetap terjaga
 ---
 
 ## General
 
-### ** Metadata dan Gambar OG**
+Modul `next/font` merupakan fitur Next.js yang digunakan untuk mengoptimalkan penggunaan font secara otomatis. Fitur ini dapat mengurangi kebutuhan koneksi ke jaringan eksternal sehingga privasi pengguna lebih terjaga dan performa halaman web menjadi lebih baik.
 
-API Metadata merupakan fitur Next.js untuk mengatur informasi aplikasi atau halaman web. Fitur ini membantu meningkatkan SEO dan tampilan pratinjau ketika tautan website dibagikan. Pengaturannya dapat dilakukan melalui objek `metadata`, fungsi `generateMetadata`, atau konvensi file khusus. Ekspor `metadata` dan `generateMetadata` hanya dapat digunakan pada Server Component.
+Next.js menyediakan fitur *self-hosting* bawaan untuk berbagai jenis file font. Dengan fitur ini, file font dapat disimpan dan digunakan langsung melalui aplikasi tanpa bergantung pada server eksternal. Penggunaan font secara langsung juga membantu mencegah pergeseran tata letak ketika halaman dimuat.
 
-### ** Bidang Default**
+Untuk mulai menggunakan `next/font`, impor modul yang sesuai:
 
-Next.js secara otomatis menambahkan dua tag metadata pada setiap halaman, yaitu `meta charset` untuk mengatur pengkodean karakter dan `meta viewport` untuk menyesuaikan tampilan website dengan ukuran layar perangkat.
+- `next/font/local` untuk menggunakan font lokal.
+- `next/font/google` untuk menggunakan font dari Google.
 
-### ** Metadata Statis dan Dinamis**
+Setelah mengimpor modul, panggil fungsi font dengan pengaturan yang diperlukan. Font kemudian dapat diterapkan pada elemen menggunakan properti `className`.
 
-Metadata statis diatur melalui objek `metadata` pada file `layout.js` atau `page.js`. Sementara itu, metadata dinamis menggunakan fungsi `generateMetadata` untuk menghasilkan informasi berdasarkan data tertentu, seperti judul dan deskripsi postingan blog.
+Font akan diterapkan sesuai dengan komponen tempat font tersebut dipasang. Jika ingin menggunakan font yang sama di seluruh halaman aplikasi, letakkan pengaturannya pada *Root Layout* atau tata letak utama aplikasi.
 
-### ** Metadata Streaming dan Cache**
+Penggunaan font juga berkaitan dengan masalah *Flash of Unstyled Text* (FOUT), yaitu kondisi ketika teks sementara muncul dengan tampilan yang belum sesuai saat font sedang dimuat. Untuk mencegah kondisi tersebut, Next.js menyediakan fitur pencegahan kedipan sebelum proses hidrasi (*hydration*).
 
-*Metadata streaming* memungkinkan konten halaman ditampilkan lebih dahulu tanpa harus menunggu metadata selesai diproses. Fitur ini tidak berlaku untuk bot dan crawler tertentu serta halaman yang sudah melalui proses *prerendering*. Untuk menghindari pengambilan data berulang, Next.js dapat menggunakan fungsi `cache` dari React.
+###  Google Font
 
-### ** Metadata Berbasis File**
+Next.js memungkinkan berbagai jenis Google Font digunakan dengan menyimpan file font secara langsung di dalam aplikasi (*self-hosting*). File tersebut akan menjadi aset statis dan disajikan melalui domain yang sama dengan aplikasi.
 
-Next.js menyediakan file khusus untuk mengatur metadata, seperti `favicon.ico`, `opengraph-image.jpg`, `twitter-image.jpg`, `robots.txt`, dan `sitemap.xml`. File tersebut dapat digunakan untuk mengatur ikon website, gambar pratinjau, serta informasi bagi mesin pencari.
+Dengan cara ini, browser pengguna tidak perlu mengirimkan permintaan langsung ke server Google ketika mengunjungi situs web.
 
-### ** Favicon**
+Untuk menggunakan Google Font, impor jenis font yang diinginkan melalui modul `next/font/google`, kemudian panggil fungsi font dengan pengaturan yang diperlukan.
 
-Favicon merupakan ikon identitas website yang biasanya muncul pada tab browser, bookmark, dan hasil pencarian. Untuk menggunakannya, tambahkan file `favicon.ico` pada folder utama aplikasi.
+Penggunaan *variable font* atau font variabel lebih disarankan karena memberikan performa dan fleksibilitas yang lebih baik. Jika jenis font tersebut tidak tersedia atau tidak dapat digunakan, ketebalan huruf (*font weight*) perlu ditentukan secara manual sesuai kebutuhan.
 
-### ** Gambar Open Graph**
+### Font Lokal
 
-Gambar OG digunakan sebagai pratinjau website ketika tautannya dibagikan melalui media sosial. Gambar statis dapat ditambahkan melalui file `opengraph-image.jpg` pada folder utama atau folder halaman tertentu. Next.js juga mendukung pembuatan gambar OG secara dinamis menggunakan `ImageResponse` dari `next/og`.
+Font lokal merupakan font yang file-nya sudah tersimpan di dalam proyek. Untuk menggunakannya, impor fungsi `localFont` dari modul `next/font/local`, kemudian tentukan lokasi file font melalui properti `src`.
 
-### ** 
-Gambar Open Graph Dinamis**
+Lokasi file dihitung berdasarkan direktori tempat fungsi tersebut dipanggil. File font dapat disimpan di berbagai bagian proyek, seperti folder `public` atau folder khusus di dalam direktori `app`. Salah satu contohnya adalah menyimpan file font pada folder `app/fonts/`.
 
-`ImageResponse` memungkinkan pembuatan gambar berdasarkan data tertentu menggunakan JSX dan CSS. Fitur ini mendukung Flexbox dan beberapa properti CSS lainnya, tetapi tidak mendukung seluruh properti CSS, seperti `display: grid`.
+Jika ingin menggunakan beberapa file font yang masih termasuk dalam satu keluarga font (*font family*), seluruh file tersebut dapat dimasukkan ke dalam bentuk array pada properti `src`. Setiap file dapat memiliki pengaturan ketebalan huruf (*weight*) dan gaya huruf (*style*) yang berbeda.
 
-## Attributes
+## Attribute
 
-| Komponen/Properti   | Fungsi                                                                                                           |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| `metadata`          | Objek yang digunakan untuk menentukan informasi metadata secara statis pada halaman atau layout.                 |
-| `generateMetadata`  | Fungsi untuk menghasilkan metadata secara dinamis berdasarkan data atau kondisi tertentu.                        |
-| `Metadata`          | Tipe yang digunakan untuk menentukan struktur pengaturan metadata pada TypeScript.                               |
-| `ResolvingMetadata` | Tipe yang digunakan sebagai parameter untuk mengakses metadata dari parent dalam fungsi `generateMetadata`.      |
-| `params`            | Properti yang berisi parameter rute, misalnya `slug`, yang dapat digunakan untuk mengambil data halaman.         |
-| `searchParams`      | Properti yang berisi parameter pencarian pada URL.                                                               |
-| `title`             | Properti untuk menentukan judul halaman atau metadata.                                                           |
-| `description`       | Properti untuk menentukan deskripsi halaman.                                                                     |
-| `htmlLimitedBots`   | Opsi konfigurasi Next.js untuk mengatur bot dan crawler yang memerlukan metadata langsung di dalam tag `<head>`. |
-| `cache`             | Fungsi React yang digunakan untuk menyimpan hasil pengambilan data agar tidak dilakukan berulang kali.           |
-| `size`              | Ekspor yang digunakan untuk menentukan ukuran gambar yang dihasilkan melalui `ImageResponse`.                    |
-| `contentType`       | Ekspor yang digunakan untuk menentukan jenis konten gambar yang dihasilkan.                                      |
-| `ImageResponse`     | Konstruktor dari `next/og` yang digunakan untuk menghasilkan gambar secara dinamis menggunakan JSX dan CSS.      |
+| Atribut/Properti | Fungsi                                                                                 |
+| ---------------- | -------------------------------------------------------------------------------------- |
+| `subsets`        | Menentukan subset karakter yang digunakan pada font, misalnya `latin`.                 |
+| `className`      | Menerapkan font pada elemen HTML atau komponen tertentu.                               |
+| `weight`         | Menentukan ketebalan huruf yang digunakan, misalnya `400` atau `700`.                  |
+| `src`            | Menentukan sumber atau lokasi file font yang digunakan.                                |
+| `path`           | Menentukan lokasi file font ketika menggunakan beberapa file dalam satu keluarga font. |
+| `style`          | Menentukan gaya huruf, misalnya `normal` atau `italic`.                                |
+
 
 ## Example
 
-###  code snipet 1 (Menambahkan Meta Charset dan Viewport)
+###  code snipet 1 (Menggunakan Google Font pada Root Layout)
 
-Next.js secara otomatis menambahkan meta charset dan viewport pada setiap halaman. Bentuk tag HTML yang dihasilkan adalah sebagai berikut.
+Font Google dapat diimpor melalui `next/font/google`, kemudian diterapkan pada elemen HTML menggunakan `className`.
 
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
+```javascript
+import { Inter } from 'next/font/google'
+
+const inter = Inter({
+  subsets: ['latin'],
+})
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -79,130 +77,143 @@ export default function Layout({ children }: { children: React.ReactNode }) {
 }
 ```
 
-###  code snipet 2 (Mengatur Metadata Statis)
+###  code snipet 2 (Menggunakan Google Font pada Root Layout)
 
-Metadata statis dapat ditentukan dengan mengekspor objek metadata dari file layout atau halaman.
+Contoh berikut menggunakan Google Font lain dengan pengaturan subset karakter yang sama.
 
-import type { Metadata } from 'next'
+```javascript
+import { Poppins } from 'next/font/google'
 
-export const metadata: Metadata = {
-  title: 'Library Website',
-  description: 'Website informasi dan layanan perpustakaan.',
-}
-
-export default function Layout() {}
-
-
-###  code snipet 3 (Menghasilkan Metadata secara Dinamis)
-
-Fungsi generateMetadata dapat digunakan untuk mengambil informasi halaman berdasarkan parameter rute. Contoh berikut mengambil judul dan deskripsi artikel berdasarkan slug.
-import type { Metadata, ResolvingMetadata } from 'next'
-
-type Props = {
-  params: Promise<{ slug: string }>
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
-}
-
-export async function generateMetadata(
-  { params, searchParams }: Props,
-  parent: ResolvingMetadata
-): Promise<Metadata> {
-  const slug = (await params).slug
-
-  // fetch article information
-  const post = await fetch(`https://api.vercel.app/articles/${slug}`).then((res) =>
-    res.json()
-  )
-
-  return {
-    title: post.title,
-    description: post.description,
-  }
-}
-
-export default function Page({ params, searchParams }: Props) {}
-
-###  code snipet 4 (Menggunakan Fungsi Cache)
-
-Fungsi cache dari React dapat digunakan agar pengambilan data yang sama tidak dilakukan berulang kali.
-import { cache } from 'react'
-import { db } from '@/app/lib/db'
-
-// getArticle will be used twice, but execute only once
-export const getArticle = cache(async (slug: string) => {
-  const res = await db.query.articles.findFirst({ where: eq(articles.slug, slug) })
-  return res
+const poppins = Poppins({
+  subsets: ['latin'],
 })
 
-###  code snipet 5 (Menggunakan Data yang Sama untuk Metadata dan Konten Halaman)
-
-Fungsi yang telah menggunakan cache dapat dipanggil kembali dalam generateMetadata dan komponen halaman. Hasil pengambilan data yang sama dapat digunakan untuk kedua kebutuhan tersebut.
-import { getArticle } from '@/app/lib/data'
-
-export async function generateMetadata({
-  params,
+export default function RootLayout({
+  children,
 }: {
-  params: Promise<{ slug: string }>
+  children: React.ReactNode
 }) {
-  const { slug } = await params
-  const post = await getArticle(slug)
-  return {
-    title: post.title,
-    description: post.description,
-  }
+  return (
+    <html lang="en" className={poppins.className}>
+      <body>{children}</body>
+    </html>
+  )
 }
+```
 
-export default async function Page({
-  params,
+
+###  code snipet 3 (Menentukan Ketebalan Huruf secara Manual)
+
+Jika menggunakan font yang tidak menyediakan *variable font*, ketebalan huruf dapat ditentukan secara manual melalui properti `weight`.
+
+```javascript
+import { Open_Sans } from 'next/font/google'
+
+const openSans = Open_Sans({
+  weight: '400',
+  subsets: ['latin'],
+})
+
+export default function RootLayout({
+  children,
 }: {
-  params: Promise<{ slug: string }>
+  children: React.ReactNode
 }) {
-  const { slug } = await params
-  const post = await getArticle(slug)
-  return <div>{post.title}</div>
+  return (
+    <html lang="en" className={openSans.className}>
+      <body>{children}</body>
+    </html>
+  )
 }
+```
+
+###  code snipet 4 (Menggunakan Satu File Font Lokal)
+
+Untuk menggunakan font lokal, impor `localFont` dari `next/font/local`, kemudian tentukan lokasi file melalui properti `src`.
+
+```javascript
+import localFont from 'next/font/local'
+
+const myFont = localFont({
+  src: './my-font.woff2',
+})
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="en" className={myFont.className}>
+      <body>{children}</body>
+    </html>
+  )
+}
+```
+
+###  code snipet 5 (Menggunakan Beberapa File dalam Satu Keluarga Font)
+
+Beberapa file font dapat digunakan dalam satu keluarga font dengan memasukkannya ke dalam array pada properti `src`. Setiap file dapat memiliki ketebalan dan gaya huruf yang berbeda.
+
+```javascript
+const roboto = localFont({
+  src: [
+    {
+      path: './OpenSans-Regular.woff2',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: './OpenSans-Italic.woff2',
+      weight: '400',
+      style: 'italic',
+    },
+    {
+      path: './OpenSans-Bold.woff2',
+      weight: '700',
+      style: 'normal',
+    },
+    {
+      path: './OpenSans-BoldItalic.woff2',
+      weight: '700',
+      style: 'italic',
+    },
+  ],
+})
+```
+
 
 ## Security and Privacy
 
-## **E. Security and Privacy**
-
-Pengaturan metadata pada Next.js memiliki beberapa ketentuan terkait pemrosesan dan akses informasi. Ekspor objek `metadata` dan fungsi `generateMetadata` hanya dapat digunakan pada Server Component. File `robots.txt` dapat dimanfaatkan untuk memberikan arahan kepada mesin pencari mengenai halaman yang boleh atau tidak boleh diakses. Next.js juga mengatur pemrosesan metadata untuk bot dan crawler tertentu agar informasi metadata tersedia langsung di dalam tag `<head>`.
+Penggunaan `next/font` membantu menjaga privasi pengguna karena file font disimpan langsung di dalam aplikasi melalui fitur *self-hosting*. Khusus untuk Google Font, file font akan disajikan melalui domain yang sama dengan aplikasi sehingga browser tidak perlu mengirimkan permintaan langsung ke server Google ketika pengguna mengakses situs web.
 
 ## Technical Summary
 
-API Metadata pada Next.js menyediakan pengaturan metadata melalui objek statis, fungsi dinamis generateMetadata, dan konvensi file khusus.
+Modul `next/font` menyediakan dua cara utama untuk menggunakan font, yaitu melalui Google Font dan font lokal. Google Font diimpor menggunakan `next/font/google`, sedangkan font lokal menggunakan `next/font/local`.
 
-Metadata dapat diproses secara streaming pada halaman dinamis, sedangkan fungsi cache dari React dapat digunakan untuk menghindari pengambilan data yang sama secara berulang.
+Font dapat diterapkan melalui properti `className`, baik pada komponen tertentu maupun pada *Root Layout* agar digunakan di seluruh halaman aplikasi. Pengaturan font juga dapat mencakup subset karakter, ketebalan, dan gaya huruf.
 
-Untuk gambar OG, Next.js mendukung penggunaan file gambar statis maupun pembuatan gambar dinamis menggunakan ImageResponse. Hasil gambar dinamis dapat disesuaikan dengan data halaman serta properti CSS yang didukung.
 
-## Specifications
+## Spesifications
 
-| Aspek                                      | Spesifikasi                                                                                                               |
-| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| API metadata                               | Metadata API Next.js                                                                                                      |
-| Pengaturan metadata                        | Objek `metadata`, fungsi `generateMetadata`, dan konvensi file khusus.                                                    |
-| Jenis metadata                             | Statis dan dinamis.                                                                                                       |
-| Komponen yang didukung                     | Server Component untuk ekspor `metadata` dan `generateMetadata`.                                                          |
-| Tag metadata default                       | Meta charset dan meta viewport.                                                                                           |
-| Pengolahan metadata                        | Mendukung metadata streaming pada halaman dinamis.                                                                        |
-| Pengambilan data                           | Dapat menggunakan fungsi `cache` dari React untuk menghindari permintaan data berulang.                                   |
-| File metadata                              | `favicon.ico`, `apple-icon.jpg`, `icon.jpg`, `opengraph-image.jpg`, `twitter-image.jpg`, `robots.txt`, dan `sitemap.xml`. |
-| Format gambar OG statis                    | JPG, JPEG, PNG, dan GIF.                                                                                                  |
-| Pembuatan gambar dinamis                   | Menggunakan `ImageResponse` dari `next/og`.                                                                               |
-| Ukuran gambar pada contoh                  | 1200 × 630 piksel.                                                                                                        |
-| Format keluaran gambar dinamis pada contoh | PNG (`image/png`).                                                                                                        |
-| Teknologi pembuatan gambar                 | `@vercel/og`, `satori`, dan `resvg`.                                                                                      |
-| Dukungan CSS                               | Flexbox dan beberapa properti CSS tertentu. `display: grid` tidak didukung.                                               |
+
+| Aspek                | Spesifikasi                                                                                   |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| Modul font           | `next/font`                                                                                   |
+| Sumber font          | Google Font dan font lokal                                                                    |
+| Google Font          | Diimpor melalui `next/font/google`                                                            |
+| Font lokal           | Diimpor melalui `next/font/local`                                                             |
+| Penyimpanan font     | Menggunakan metode *self-hosting* sehingga file font disimpan dan disajikan melalui aplikasi. |
+| Format file lokal    | Contoh yang digunakan dalam sumber adalah `.woff2`.                                           |
+| Pengaturan karakter  | Menggunakan properti `subsets`, misalnya `latin`.                                             |
+| Pengaturan ketebalan | Menggunakan properti `weight`, misalnya `400` dan `700`.                                      |
+| Pengaturan gaya      | Menggunakan properti `style`, misalnya `normal` dan `italic`.                                 |
+| Penerapan font       | Menggunakan `className` pada elemen atau *Root Layout*.                                       |
+
 
 ## Compability
-
-- ** Server Component: ** Ekspor objek metadata dan fungsi generateMetadata hanya dapat digunakan pada Server Component.
-- ** Bot dan crawler: ** Metadata streaming tidak diaktifkan untuk bot dan crawler yang memerlukan metadata langsung di dalam tag <head>, seperti Twitterbot, Slackbot, dan Bingbot.
-- ** Halaman prerendering: **Tidak menggunakan metadata streaming karena metadata sudah diselesaikan pada tahap build.
-- ** File gambar OG: ** Mendukung format JPG, JPEG, PNG, dan GIF.
-- ** Properti CSS: ** ImageResponse mendukung Flexbox dan beberapa properti CSS tertentu, tetapi tidak mendukung display: grid.
+Informasi mengenai kompatibilitas tidak dicantumkan pada materi maupun sumber referensi yang digunakan.
 
 ## Reference
 
-Vercel. (2025, May 2). Getting started. Next.js. https://nextjs.org/docs/app/getting-started
+Vercel. (2025). *Getting started*. Next.js. https://nextjs.org/docs/app/getting-started
