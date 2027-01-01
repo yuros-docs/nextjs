@@ -1,182 +1,219 @@
 ---
 date : 2026-12-24T09:00:00+07:00
-title: Image Optimization
+title: Font Optimization
 group: Next.Js
-sorts: 1
+sorts: 2
 terms: framework
 owner: Nabila Aulia
-description: Membahas penggunaan komponen Image pada Next.js untuk mengoptimalkan gambar, menjaga kestabilan tata letak, dan mengatur sumber gambar lokal maupun eksternal.
+description: Dokumentasi mengenai penggunaan fitur `next/font` untuk mengoptimalkan font, baik dari Google Font maupun file font lokal, agar performa halaman web lebih baik dan privasi pengguna tetap terjaga
 ---
 
 ## General
 
-Komponen `Image` pada Next.js merupakan pengembangan dari elemen HTML `<img>` yang dirancang untuk meningkatkan pengelolaan dan performa gambar pada halaman web. Komponen ini memiliki beberapa keunggulan, yaitu:
+Modul `next/font` merupakan fitur Next.js yang digunakan untuk mengoptimalkan penggunaan font secara otomatis. Fitur ini dapat mengurangi kebutuhan koneksi ke jaringan eksternal sehingga privasi pengguna lebih terjaga dan performa halaman web menjadi lebih baik.
 
-- **Optimasi ukuran gambar:** Next.js secara otomatis menyesuaikan ukuran gambar dengan perangkat yang digunakan. Selain itu, gambar dapat disajikan dalam format modern seperti WebP agar lebih efisien.
-- **Menjaga kestabilan tampilan:** Komponen ini membantu mencegah perubahan posisi atau pergeseran tata letak halaman ketika gambar sedang dimuat.
-- **Mempercepat pemuatan halaman:** Gambar hanya akan dimuat ketika mulai terlihat pada layar pengguna melalui fitur *lazy loading*. Next.js juga menyediakan pilihan tampilan sementara berupa efek blur sebelum gambar selesai dimuat.a
-- **Fleksibilitas penggunaan gambar:** Ukuran gambar dapat disesuaikan sesuai kebutuhan, termasuk untuk gambar yang berasal dari server atau sumber eksternal.
+Next.js menyediakan fitur *self-hosting* bawaan untuk berbagai jenis file font. Dengan fitur ini, file font dapat disimpan dan digunakan langsung melalui aplikasi tanpa bergantung pada server eksternal. Penggunaan font secara langsung juga membantu mencegah pergeseran tata letak ketika halaman dimuat.
 
-**Penggunaan Komponen Image**
+Untuk mulai menggunakan `next/font`, impor modul yang sesuai:
 
-Untuk menggunakan komponen `Image`, langkah pertama yang perlu dilakukan adalah mengimpornya dari `next/image`, kemudian menempatkan komponen tersebut di dalam komponen yang akan digunakan.
+- `next/font/local` untuk menggunakan font lokal.
+- `next/font/google` untuk menggunakan font dari Google.
 
-Properti `src` digunakan untuk menentukan sumber gambar yang akan ditampilkan. Sumber tersebut dapat berasal dari file gambar yang tersimpan secara lokal maupun dari server atau alamat URL eksternal.
+Setelah mengimpor modul, panggil fungsi font dengan pengaturan yang diperlukan. Font kemudian dapat diterapkan pada elemen menggunakan properti `className`.
 
-**Gambar Lokal**
+Font akan diterapkan sesuai dengan komponen tempat font tersebut dipasang. Jika ingin menggunakan font yang sama di seluruh halaman aplikasi, letakkan pengaturannya pada *Root Layout* atau tata letak utama aplikasi.
 
-File statis, seperti gambar dan font, dapat disimpan di dalam folder `public` yang berada pada direktori utama proyek. File yang tersimpan di folder tersebut bisa digunakan dalam kode dengan memanggil alamat URL yang dimulai dari direktori dasar (`/`).
+Penggunaan font juga berkaitan dengan masalah *Flash of Unstyled Text* (FOUT), yaitu kondisi ketika teks sementara muncul dengan tampilan yang belum sesuai saat font sedang dimuat. Untuk mencegah kondisi tersebut, Next.js menyediakan fitur pencegahan kedipan sebelum proses hidrasi (*hydration*).
 
-Jika gambar diimpor secara statis, Next.js akan secara otomatis mengenali ukuran asli gambar, yaitu `width` (lebar) dan `height` (tinggi). Informasi tersebut digunakan untuk menentukan perbandingan ukuran gambar sehingga tata letak halaman tetap stabil dan tidak mengalami pergeseran ketika gambar sedang dimuat.
+###  Google Font
 
-**Gambar Tanpa Impor Statis**
+Next.js memungkinkan berbagai jenis Google Font digunakan dengan menyimpan file font secara langsung di dalam aplikasi (*self-hosting*). File tersebut akan menjadi aset statis dan disajikan melalui domain yang sama dengan aplikasi.
 
-Jika gambar tidak memungkinkan untuk diimpor secara statis, Anda dapat menggunakan `dynamic import()` di dalam Server Component. Cara ini tetap memungkinkan Next.js memperoleh informasi gambar secara otomatis, seperti ukuran lebar (`width`), tinggi (`height`), serta data gambar buram sementara (`blurDataURL`).
+Dengan cara ini, browser pengguna tidak perlu mengirimkan permintaan langsung ke server Google ketika mengunjungi situs web.
 
-Jika proyek menggunakan pengaturan alias jalur (*path alias*), misalnya `@/`, Anda dapat memanfaatkannya untuk memanggil file atau modul tanpa harus menuliskan alamat direktori relatif secara lengkap.
+Untuk menggunakan Google Font, impor jenis font yang diinginkan melalui modul `next/font/google`, kemudian panggil fungsi font dengan pengaturan yang diperlukan.
 
-Jalur yang digunakan harus memiliki awalan tetap, seperti `../content/blog/images/`. Sebaiknya tentukan lokasi file secara spesifik karena semua file yang sesuai dengan awalan tersebut akan dimasukkan ke dalam proses bundling. Dengan membatasi direktori yang digunakan, file yang dapat diakses hanya berasal dari lokasi yang telah ditentukan sehingga input dari luar direktori tersebut tidak dapat mengakses file lain.
+Penggunaan *variable font* atau font variabel lebih disarankan karena memberikan performa dan fleksibilitas yang lebih baik. Jika jenis font tersebut tidak tersedia atau tidak dapat digunakan, ketebalan huruf (*font weight*) perlu ditentukan secara manual sesuai kebutuhan.
 
-**Gambar Jarak Jauh**
+### Font Lokal
 
-Untuk menampilkan gambar yang berasal dari sumber eksternal, Anda dapat memasukkan alamat URL gambar dalam bentuk teks ke properti `src`. Dengan begitu, gambar dari server atau situs lain dapat ditampilkan pada halaman web.
+Font lokal merupakan font yang file-nya sudah tersimpan di dalam proyek. Untuk menggunakannya, impor fungsi `localFont` dari modul `next/font/local`, kemudian tentukan lokasi file font melalui properti `src`.
 
-Karena Next.js tidak dapat mengakses file gambar dari server eksternal selama proses pembangunan (*build*), informasi ukuran gambar seperti `width` dan `height` perlu ditentukan secara manual. Anda juga dapat menambahkan `blurDataURL` sebagai tampilan sementara ketika gambar sedang dimuat. Kedua ukuran tersebut berfungsi untuk menentukan rasio aspek gambar agar tata letak halaman tidak bergeser selama proses pemuatan.
+Lokasi file dihitung berdasarkan direktori tempat fungsi tersebut dipanggil. File font dapat disimpan di berbagai bagian proyek, seperti folder `public` atau folder khusus di dalam direktori `app`. Salah satu contohnya adalah menyimpan file font pada folder `app/fonts/`.
 
-Sebagai pilihan lain, Anda dapat menggunakan properti `fill` agar gambar menyesuaikan dan memenuhi ukuran elemen induknya.
-
-Untuk menjaga keamanan penggunaan gambar dari server eksternal, Next.js mengharuskan Anda mengatur daftar pola URL yang diizinkan melalui file `next.config.js`. Pengaturan ini sebaiknya dibuat secara spesifik agar sumber gambar yang tidak dikenal atau berpotensi membahayakan tidak dapat diakses.
+Jika ingin menggunakan beberapa file font yang masih termasuk dalam satu keluarga font (*font family*), seluruh file tersebut dapat dimasukkan ke dalam bentuk array pada properti `src`. Setiap file dapat memiliki pengaturan ketebalan huruf (*weight*) dan gaya huruf (*style*) yang berbeda.
 
 ## Attribute
 
-| Atribut | Fungsi |
-|---|---|
-| `src` | Menentukan sumber gambar yang akan ditampilkan, baik dari file lokal maupun URL eksternal. |
-| `alt` | Memberikan teks alternatif untuk gambar. |
-| `width` | Menentukan lebar gambar. |
-| `height` | Menentukan tinggi gambar. |
-| `blurDataURL` | Menyediakan data gambar buram yang dapat digunakan sebagai tampilan sementara. |
-| `placeholder` | Menentukan tampilan sementara gambar, misalnya menggunakan efek blur. |
-| `fill` | Membuat gambar menyesuaikan dan memenuhi ukuran elemen induknya. |
-| `remotePatterns` | Mengatur pola URL sumber gambar eksternal yang diizinkan. |
-| `protocol` | Menentukan protokol URL yang diizinkan. |
-| `hostname` | Menentukan nama host sumber gambar yang diizinkan. |
-| `port` | Menentukan port sumber gambar. |
-| `pathname` | Menentukan jalur atau lokasi gambar berdasarkan pola URL. |
-| `search` | Mengatur bagian query pada URL yang diizinkan. |
+| Atribut/Properti | Fungsi                                                                                 |
+| ---------------- | -------------------------------------------------------------------------------------- |
+| `subsets`        | Menentukan subset karakter yang digunakan pada font, misalnya `latin`.                 |
+| `className`      | Menerapkan font pada elemen HTML atau komponen tertentu.                               |
+| `weight`         | Menentukan ketebalan huruf yang digunakan, misalnya `400` atau `700`.                  |
+| `src`            | Menentukan sumber atau lokasi file font yang digunakan.                                |
+| `path`           | Menentukan lokasi file font ketika menggunakan beberapa file dalam satu keluarga font. |
+| `style`          | Menentukan gaya huruf, misalnya `normal` atau `italic`.                                |
+
 
 ## Example
 
-###  code snipet 1 (Menggunakan Komponen Image)
+###  code snipet 1 (Menggunakan Google Font pada Root Layout)
 
-```jsx
-import Image from 'next/image'
+Font Google dapat diimpor melalui `next/font/google`, kemudian diterapkan pada elemen HTML menggunakan `className`.
 
-export default function Page() {
-  return <Image src="/cover.png" alt="Cover buku" />
-}
-```
+```javascript
+import { Inter } from 'next/font/google'
 
-###  code snipet 2 (Menampilkan Gambar Lokal dari Folder Public)
+const inter = Inter({
+  subsets: ['latin'],
+})
 
-```jsx
-import Image from 'next/image'
-
-export default function Page() {
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <Image
-      src="/library.png"
-      alt="Gedung perpustakaan"
-      width={600}
-      height={600}
-    />
+    <html lang="en" className={inter.className}>
+      <body>{children}</body>
+    </html>
   )
 }
 ```
 
-###  code snipet 3 (Menggunakan Impor Gambar Statis)
+###  code snipet 2 (Menggunakan Google Font pada Root Layout)
 
-```jsx
-import Image from 'next/image'
-import BookImage from './book.png'
+Contoh berikut menggunakan Google Font lain dengan pengaturan subset karakter yang sama.
 
-export default function Page() {
-  return (
-    <Image
-      src={BookImage}
-      alt="Sampul buku"
-      // width={600} automatically provided
-      // height={600} automatically provided
-      // blurDataURL="data:..." automatically provided
-      // placeholder="blur" // Optional blur-up while loading
-    />
-  )
-}
-```
+```javascript
+import { Poppins } from 'next/font/google'
 
-###  code snipet 4 (Menggunakan Dynamic Import pada Gambar Lokal)
+const poppins = Poppins({
+  subsets: ['latin'],
+})
 
-```tsx
-import Image from 'next/image'
-
-async function ArticleImage({
-  imageFilename,
-  alt,
+export default function RootLayout({
+  children,
 }: {
-  imageFilename: string
-  alt: string
+  children: React.ReactNode
 }) {
-  const { default: image } = await import(
-    `../content/articles/images/${imageFilename}`
-  )
-  // image contains width, height, and blurDataURL
-  return <Image src={image} alt={alt} />
-}
-```
-
-###  code snipet 5 (Menampilkan Gambar dari Sumber Eksternal)
-
-```jsx
-import Image from 'next/image'
-
-export default function Page() {
   return (
-    <Image
-      src="https://s3.amazonaws.com/library-assets/book.png"
-      alt="Sampul buku koleksi"
-      width={600}
-      height={600}
-    />
+    <html lang="en" className={poppins.className}>
+      <body>{children}</body>
+    </html>
   )
 }
 ```
+
+
+###  code snipet 3 (Menentukan Ketebalan Huruf secara Manual)
+
+Jika menggunakan font yang tidak menyediakan *variable font*, ketebalan huruf dapat ditentukan secara manual melalui properti `weight`.
+
+```javascript
+import { Open_Sans } from 'next/font/google'
+
+const openSans = Open_Sans({
+  weight: '400',
+  subsets: ['latin'],
+})
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="en" className={openSans.className}>
+      <body>{children}</body>
+    </html>
+  )
+}
+```
+
+###  code snipet 4 (Menggunakan Satu File Font Lokal)
+
+Untuk menggunakan font lokal, impor `localFont` dari `next/font/local`, kemudian tentukan lokasi file melalui properti `src`.
+
+```javascript
+import localFont from 'next/font/local'
+
+const myFont = localFont({
+  src: './my-font.woff2',
+})
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
+  return (
+    <html lang="en" className={myFont.className}>
+      <body>{children}</body>
+    </html>
+  )
+}
+```
+
+###  code snipet 5 (Menggunakan Beberapa File dalam Satu Keluarga Font)
+
+Beberapa file font dapat digunakan dalam satu keluarga font dengan memasukkannya ke dalam array pada properti `src`. Setiap file dapat memiliki ketebalan dan gaya huruf yang berbeda.
+
+```javascript
+const roboto = localFont({
+  src: [
+    {
+      path: './OpenSans-Regular.woff2',
+      weight: '400',
+      style: 'normal',
+    },
+    {
+      path: './OpenSans-Italic.woff2',
+      weight: '400',
+      style: 'italic',
+    },
+    {
+      path: './OpenSans-Bold.woff2',
+      weight: '700',
+      style: 'normal',
+    },
+    {
+      path: './OpenSans-BoldItalic.woff2',
+      weight: '700',
+      style: 'italic',
+    },
+  ],
+})
+```
+
 
 ## Security and Privacy
 
-* **Pembatasan Jalur Dynamic Import:** Jalur pemanggilan gambar dinamis wajib memakai awalan direktori yang spesifik (misalnya `../content/blog/images/`). Cara ini membatasi akses file hanya pada folder tersebut agar input dari luar tidak bisa mengakses file lain di dalam proyek.
-* **Validasi Sumber Eksternal (`remotePatterns`):** Gambar dari URL eksternal wajib didaftarkan polanya di file `next.config.js` (`protocol`, `hostname`, `port`, dan `pathname`) agar aplikasi hanya memuat gambar dari sumber yang diizinkan dan aman.
-
+Penggunaan `next/font` membantu menjaga privasi pengguna karena file font disimpan langsung di dalam aplikasi melalui fitur *self-hosting*. Khusus untuk Google Font, file font akan disajikan melalui domain yang sama dengan aplikasi sehingga browser tidak perlu mengirimkan permintaan langsung ke server Google ketika pengguna mengakses situs web.
 
 ## Technical Summary
-Komponen `Image` pada Next.js digunakan untuk mengoptimalkan penggunaan gambar pada halaman web. Komponen ini mendukung gambar lokal dan eksternal, impor gambar statis maupun dinamis, serta pengaturan sumber gambar eksternal melalui `remotePatterns`. Penggunaannya juga membantu menjaga kestabilan tata letak selama proses pemuatan gambar.
+
+Modul `next/font` menyediakan dua cara utama untuk menggunakan font, yaitu melalui Google Font dan font lokal. Google Font diimpor menggunakan `next/font/google`, sedangkan font lokal menggunakan `next/font/local`.
+
+Font dapat diterapkan melalui properti `className`, baik pada komponen tertentu maupun pada *Root Layout* agar digunakan di seluruh halaman aplikasi. Pengaturan font juga dapat mencakup subset karakter, ketebalan, dan gaya huruf.
 
 
 ## Spesifications
 
-| Spesifikasi | Keterangan |
-|---|---|
-| Komponen & Impor | `<Image>` diimpor dari `next/image` |
-| Optimasi & Pemuatan | Konversi otomatis ke format modern (WebP), *lazy loading* bawaan, dan efek buram (`placeholder="blur"`, `blurDataURL`) |
-| Deteksi Dimensi Otomatis | `width`, `height`, dan `blurDataURL` otomatis terdeteksi pada impor statis dan `dynamic import()` di Server Component |
-| Pengaturan Dimensi Manual | Wajib mengisi `width` dan `height` (atau properti `fill`) untuk gambar di folder `public/` dan URL jarak jauh |
-| Konfigurasi Gambar Jarak Jauh | Properti `images.remotePatterns` pada file `next.config.js` |
+
+| Aspek                | Spesifikasi                                                                                   |
+| -------------------- | --------------------------------------------------------------------------------------------- |
+| Modul font           | `next/font`                                                                                   |
+| Sumber font          | Google Font dan font lokal                                                                    |
+| Google Font          | Diimpor melalui `next/font/google`                                                            |
+| Font lokal           | Diimpor melalui `next/font/local`                                                             |
+| Penyimpanan font     | Menggunakan metode *self-hosting* sehingga file font disimpan dan disajikan melalui aplikasi. |
+| Format file lokal    | Contoh yang digunakan dalam sumber adalah `.woff2`.                                           |
+| Pengaturan karakter  | Menggunakan properti `subsets`, misalnya `latin`.                                             |
+| Pengaturan ketebalan | Menggunakan properti `weight`, misalnya `400` dan `700`.                                      |
+| Pengaturan gaya      | Menggunakan properti `style`, misalnya `normal` dan `italic`.                                 |
+| Penerapan font       | Menggunakan `className` pada elemen atau *Root Layout*.                                       |
+
 
 ## Compability
-
-| Aspek | Keterangan |
-|---|---|
-| Lingkungan Eksekusi | Fungsi `dynamic import()` dijalankan di dalam **Server Component**. |
+Informasi mengenai kompatibilitas tidak dicantumkan pada materi maupun sumber referensi yang digunakan.
 
 ## Reference
 
-Vercel. (2025). Getting started. Next.js. https://nextjs.org/docs/app/getting-started
+Vercel. (2025). *Getting started*. Next.js. https://nextjs.org/docs/app/getting-started
